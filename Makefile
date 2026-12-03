@@ -1,0 +1,88 @@
+# QNX Smart Irrigation - root Makefile (contract v1, section 1)
+#
+#   make all        cross-build build/qnx/{irrigation_edge,ipc_security_broker,
+#                   telemetry_genai_client,qnx_tests} with qcc (QNX SDP sourced)
+#   make test-qnx   build build/qnx/qnx_tests (run it on the target)
+#   make test-host  build and run portable logic tests with the host compiler
+#                   (NOT QNX evidence). On Windows/MinGW: mingw32-make test-host
+#   make clean
+#
+# Sources are picked up by wildcard so each owner can add files in their own
+# directory without editing this file. Files named *_main.c are entry points
+# and are excluded from qnx_tests. Files named *_core.c must be portable
+# (no QNX headers) and are linked into host tests.
+
+QCC          ?= qcc
+QNX_VARIANT  ?= gcc_ntox86_64
+HOSTCC       ?= gcc
+
+COMMON_FLAGS := -std=gnu11 -Wall -Wextra -Wno-unused-parameter -O2 -g -Iinclude
+QNX_CFLAGS   ?= -V$(QNX_VARIANT) $(COMMON_FLAGS) -D_QNX_SOURCE
+# P3 adds -lcrypto (HMAC) after the G0 crypto probe confirms the library.
+QNX_LDLIBS   ?=
+TELEMETRY_LDLIBS ?= -lsocket
+HOST_CFLAGS  ?= $(COMMON_FLAGS) -DIRR_HOST_TEST
+HOST_LDLIBS  ?= -lpthread
+
+ifeq ($(OS),Windows_NT)
+EXE := .exe
+HOST_CFLAGS += -D__USE_MINGW_ANSI_STDIO=1
+else
+EXE :=
+endif
+
+QNX_OUT  := build/qnx
+HOST_OUT := build/host
+
+COMMON_SRCS    := $(wildcard src/common/*.c)
+SENSOR_SRCS    := $(wildcard src/edge/sensor/*.c)
+CONTROL_SRCS   := $(wildcard src/edge/control/*.c)
+BROKER_SRCS    := $(wildcard src/broker/*.c)
+TELEMETRY_SRCS := $(wildcard src/telemetry/*.c)
+STRESS_SRCS    := $(wildcard src/stress/*.c)
+QNX_TEST_SRCS  := $(wildcard tests/qnx/*.c)
+
+EDGE_SRCS      := $(COMMON_SRCS) $(SENSOR_SRCS) $(CONTROL_SRCS)
+BROKER_ALL     := $(COMMON_SRCS) $(BROKER_SRCS)
+TELEMETRY_ALL  := $(COMMON_SRCS) $(TELEMETRY_SRCS) $(STRESS_SRCS)
+QNX_TESTS_ALL  := $(QNX_TEST_SRCS) $(COMMON_SRCS) \
+                  $(filter-out %_main.c,$(SENSOR_SRCS) $(CONTROL_SRCS) $(STRESS_SRCS))
+
+HOST_LIB_SRCS  := src/common/config.c src/common/clock.c \
+                  $(wildcard src/*/*_core.c src/*/*/*_core.c)
+HOST_TEST_SRCS := $(wildcard tests/unit/test_*.c)
+HOST_TESTS     := $(patsubst tests/unit/%.c,$(HOST_OUT)/%$(EXE),$(HOST_TEST_SRCS))
+
+.PHONY: all test-qnx test-host clean
+
+all: $(QNX_OUT)/irrigation_edge $(QNX_OUT)/ipc_security_broker \
+     $(QNX_OUT)/telemetry_genai_client $(QNX_OUT)/qnx_tests
+
+$(QNX_OUT):
+	mkdir -p $@
+
+$(HOST_OUT):
+	mkdir -p $@
+
+$(QNX_OUT)/irrigation_edge: $(EDGE_SRCS) | $(QNX_OUT)
+	$(QCC) $(QNX_CFLAGS) -o $@ $(EDGE_SRCS) $(QNX_LDLIBS)
+
+$(QNX_OUT)/ipc_security_broker: $(BROKER_ALL) | $(QNX_OUT)
+	$(QCC) $(QNX_CFLAGS) -o $@ $(BROKER_ALL) $(QNX_LDLIBS)
+
+$(QNX_OUT)/telemetry_genai_client: $(TELEMETRY_ALL) | $(QNX_OUT)
+	$(QCC) $(QNX_CFLAGS) -o $@ $(TELEMETRY_ALL) $(QNX_LDLIBS) $(TELEMETRY_LDLIBS)
+
+$(QNX_OUT)/qnx_tests: $(QNX_TESTS_ALL) | $(QNX_OUT)
+	$(QCC) $(QNX_CFLAGS) -o $@ $(QNX_TESTS_ALL) $(QNX_LDLIBS) $(TELEMETRY_LDLIBS)
+
+test-qnx: $(QNX_OUT)/qnx_tests
+
+$(HOST_OUT)/%$(EXE): tests/unit/%.c $(HOST_LIB_SRCS) | $(HOST_OUT)
+	$(HOSTCC) $(HOST_CFLAGS) -o $@ $< $(HOST_LIB_SRCS) $(HOST_LDLIBS)
+
+test-host: $(HOST_TESTS)
+	@set -e; for t in $(HOST_TESTS); do echo "== $$t"; ./$$t; done
+
+clean:
+	rm -rf build
