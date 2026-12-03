@@ -13,9 +13,9 @@ separately and never count as the QNX verdict.
 | T03 | FR01/02 | Seeded streams, ranges, median/context fixture, invalid sample rejected | P1 | NOT RUN | | | |
 | T04 | FR02 | Ring overflow policy, concurrent publish/read consistency | P1 | NOT RUN | | | |
 | T05 | FR01/02 | Moisture stops, ambient continues, last_valid unchanged, anomaly pulse observed | P1 | NOT RUN | | | |
-| T06 | FR03 | Boot OFF, <=20% ON, middle retains, >=80% OFF, both boundaries | P2 | NOT RUN | | | |
-| T07 | FR04/05 | Stale latch, local safe OFF by 100 ms after onset; task deadlines separately | P2 | NOT RUN | | | |
-| T08 | FR05 | Three distinct fresh valid samples recover; duplicates/invalid do not; no stale ON race | P2 | NOT RUN | | | |
+| T06 | FR03 | Boot OFF, <=20% ON, middle retains, >=80% OFF, both boundaries | P2 | NOT RUN | | |  tests/unit/test_pump_core.c (host logic only) |
+| T07 | FR04/05 | Stale latch, local safe OFF by 100 ms after onset; task deadlines separately | P2 | NOT RUN | | |  tests/unit/test_pump_core.c (host logic only) |
+| T08 | FR05 | Three distinct fresh valid samples recover; duplicates/invalid do not; no stale ON race | P2 | NOT RUN | | |  tests/unit/test_pump_core.c (host logic only) |
 | T09 | FR04 | Real FIFO priorities, condition wait, timer and preemption visible | P2 | NOT RUN | | | |
 | T10 | FR06 | Native PING, sensor/pump reports, snapshot, signed response | P3 | NOT RUN | | | |
 | T11 | FR07 | HMAC known vector, corruption/wrong key rejected, no state mutation | P3 | NOT RUN | | | |
