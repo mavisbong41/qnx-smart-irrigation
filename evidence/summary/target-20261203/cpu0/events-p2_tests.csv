@@ -1,0 +1,4 @@
+run_id,mode,mono_ns,pid,tid,task,event,job_id,sample_seq,detail
+1-p2-tests,baseline,2017533457055,2338842,2,stress,PRIO_OK,0,,policy=FIFO want=20 got=20 rc=0
+1-p2-tests,baseline,2017533458310,2338842,2,stress,STRESS_START,1,,trial=1 budget_cpu_ns=50000000 cpu_clock=1
+1-p2-tests,baseline,2017583871547,2338842,2,stress,STRESS_END,1,,trial=1 cpu_ns=50002610 wall_ns=50410583 completed=1
