@@ -6,14 +6,14 @@ is git-ignored until curated). Do not tick an item without actual target evidenc
 | # | Item | Who | Status | Evidence |
 |---|---|---|---|---|
 | 1 | QNX account + non-commercial licence, QSC, SDP 8.0 installed | each | NOT DONE | |
-| 2 | x86_64 virtual target boots (hypervisor, 1 vCPU), SSH/qconn reachable | all | NOT DONE | P2 VM boots, SSH key login works, but `pidin info` shows 2 vCPUs: set VMware to 1 processor/1 core | `evidence/summary/target-20261203/target-info.txt` |
+| 2 | x86_64 virtual target boots (hypervisor, 1 vCPU), SSH/qconn reachable | all | DONE (P2 SSH/CPU); qconn not rechecked | 2026-12-03 `uname -a`, `pidin info` and syspage `#Cpu=1`; SSH key login succeeded | `evidence/summary/target-20261203-singlecore/target-info.txt` |
 | 3 | `qcc` builds Hello World, deploy, run; `uname -a`, `pidin info` saved | all | DONE (P2) | Hello World via Momentics (reported by P2); `uname`/`pidin info` saved | `evidence/summary/target-20261203/target-info.txt` |
 | 4 | `make all` on fresh clone of `main` (placeholders build) | all | NOT DONE | |
-| 5 | `qnx_tests g0 --out g0-results.csv` on target, all automatic probes PASS | all | DONE (P2, 2 vCPU) | G0-01..08 PASS, unpinned and under `on -C 0`; repeat on the 1-vCPU VM | `evidence/summary/target-20261203/g0-results.csv` |
+| 5 | `qnx_tests g0 --out g0-results.csv` on target, all automatic probes PASS | all | DONE (P2, 1 vCPU) | G0-01..08 PASS on one-core VM; G0-09/10 remain BLOCKED, so suite exit code 1 | `evidence/summary/target-20261203-singlecore/g0-results.csv` |
 | 6 | UDP target -> host received (`IRR_HOST_ADDR`/`IRR_HOST_PORT`), host address verified, `config/experiment.conf` updated | P3 | NOT DONE | |
 | 7 | Crypto library on target (HMAC-SHA256 known vector), link flag added to `QNX_LDLIBS` | P3 | NOT DONE | |
 | 8 | `MsgRegisterEvent` / `MsgDeliverEvent` probe | P3 | NOT DONE | |
-| 9 | Kernel trace captured (`tracelogger` or IDE) and `.kev` opened in System Profiler | all | NOT DONE | |
+| 9 | Kernel trace captured (`tracelogger` or IDE) and `.kev` opened in System Profiler | all | BLOCKED | `tracelogger` as `qnxuser`: `tracelog_start: Operation not permitted`; privileged trace setup or Momentics access and review required | `evidence/summary/target-20261203-singlecore/target-info.txt` |
 | 10 | All three owners reviewed `include/irrigation/*.h` and `config/experiment.conf`; tag `contract-v1` | all | NOT DONE | |
 
 ## Build and deploy commands (verified 2026-12-03 on the P2 VM)

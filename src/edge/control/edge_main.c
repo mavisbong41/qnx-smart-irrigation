@@ -157,8 +157,8 @@ int main(int argc, char **argv)
         return 4;
     }
     t_start = mono_now_ns();
-    snprintf(d, sizeof d, "mode=%s nonce=%llu pid=%d config=%s", run_mode_name(cfg.mode),
-             (unsigned long long)cfg.run_nonce, (int)getpid(), cfg.config_path);
+    snprintf(d, sizeof d, "mode=%s nonce=%llu pid=%d", run_mode_name(cfg.mode),
+             (unsigned long long)cfg.run_nonce, (int)getpid());
     evlog_event_at(log, t_start, 1, "edge_main", "RUN_START", 0, EVLOG_NO_SEQ, d);
 
     rc = anomaly_start(&arx, log);

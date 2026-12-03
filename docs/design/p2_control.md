@@ -4,9 +4,18 @@ Owner: P2 (B). Scope: `src/edge/control/`, `src/stress/`, `scripts/run_experimen
 `scripts/analyze_run.py`, `scripts/summarize_trials.py`, `scripts/rta.py`,
 `tests/qnx/p2_tests.c`, `tests/unit/test_pump_core.c`, `tests/unit/test_analyze_run.py`.
 
-Status: built with `qcc` (SDP 8.0, 0 warnings) and the P2 target suite run on QNX 8.0
-x86_64 on 2026-12-03 (`evidence/summary/target-20261203/`). The integrated three-process experiment is still blocked on
-the P1 sensor and P3 IPC/broker. Note: that VM has 2 vCPUs; recorded runs need 1.
+Status: built with `qcc` (SDP 8.0) and the P2 target suite run on QNX 8.0
+x86_64 on 2026-12-03 (`evidence/summary/target-20261203/`). The one-core rerun is in
+`evidence/summary/target-20261203-singlecore/`: syspage reports `#Cpu=1`, G0-01..08
+PASS, and all six `qnx_tests p2` probes PASS. G0 remains BLOCKED on host UDP,
+P3 crypto/event and kernel trace review. `tracelogger` as `qnxuser` returned
+`tracelog_start: Operation not permitted`, so no `.kev` was captured. The integrated
+three-process experiment is still blocked on the P1 sensor and P3 IPC/broker.
+The test binary in that evidence folder was built from commit `693ce7d` before
+the subsequent log-format warning fixes. A later `qcc` rebuild of the changed
+P2 files completed without warnings, and `postfix/` contains a second target
+rerun: G0-01..08 PASS, G0-09/10 BLOCKED, and all six P2 probes PASS.
+Do not treat the probe runs as integrated safety timing evidence.
 
 ## 1. Task inventory (all SCHED_FIFO, priority read back at thread start)
 
@@ -100,17 +109,17 @@ Drops are counted and reported (`LOG_DROP`), never silent; check the count in ev
 | ID | Implementation | Verification so far |
 |---|---|---|
 | P2-01 | `edge_main.c` | qcc build; target smoke run starts, logs `SETUP_FAIL sensor_create rc=89` (P1 placeholder) and exits 4 as designed |
-| P2-02 | `pump_core.c` | host: 77 checks pass; target T06 PASS |
-| P2-03 | `control.c` FIFO threads, readback, timer/pulse watchdog, cond actuator | target T09a/T09b PASS (probe level); integrated run blocked |
+| P2-02 | `pump_core.c` | earlier host: 77 checks pass; one-core target T06 PASS |
+| P2-03 | `control.c` FIFO threads, readback, timer/pulse watchdog, cond actuator | one-core target T09a/T09b PASS (probe level); integrated run and kernel trace blocked |
 | P2-04 | baseline reserve + unbounded broker call | needs P3 broker; T16 NOT RUN |
 | P2-05 | local OFF + queued bounded notification | T07, T21 NOT RUN |
 | P2-06 | PI on edge locks; NONE/INHERIT mode selection | effect needs broker mutex (P3-07); T17 NOT RUN |
-| P2-07 | 3 distinct fresh samples recovery | host checks pass; target T08 logic PASS; race check blocked on P1 |
-| P2-08 | `stress.c` | target M4-STRESS PASS (50 ms budget -> 50.005 ms thread CPU) |
+| P2-07 | 3 distinct fresh samples recovery | earlier host checks pass; one-core target T08 logic PASS; race check blocked on P1 |
+| P2-08 | `stress.c` | one-core target M4-STRESS PASS (50 ms budget -> 50.001 ms thread CPU) |
 | P2-09 | `run_experiment.sh`, `harness.c`, `analyze_run.py`, `summarize_trials.py` | analyzer: 6 unit tests pass; runner + collect + analyze verified on target with placeholder processes (no experiment data yet) |
 | P2-10 | `rta.py`, `timing_analysis.md` | analytical only |
 | P2-11 | `docs/literature/P2.md` | template; requires the member's own reading |
-| T25 | `p2_tests.c` isolated lock-cycle child | target PASS |
+| T25 | `p2_tests.c` isolated lock-cycle child | one-core target PASS |
 
 Integration still needed: real P1 sensor module and P3 IPC client/broker (currently
 placeholders returning ENOSYS, so `irrigation_edge` exits with code 4 at

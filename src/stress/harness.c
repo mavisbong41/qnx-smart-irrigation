@@ -241,11 +241,10 @@ static void *ctl_main(void *arg)
                                                    : "gate_timeout_no_lock_attempt");
             }
         }
-        snprintf(d, sizeof d,
-                 "trial=%u valid=%d reason=%s fault_ack=%llu lock_held=%llu lock_attempt=%llu release=%llu onset=%llu",
-                 trial, h->valid, h->reason, (unsigned long long)h->t_fault_ack,
-                 (unsigned long long)h->t_lock_held, (unsigned long long)h->t_lock_attempt,
-                 (unsigned long long)h->t_release, (unsigned long long)h->onset);
+        /* Gate events carry their own timestamps. Keep verdict fields intact in
+         * the fixed-size event detail, including the longest failure reason. */
+        snprintf(d, sizeof d, "trial=%u valid=%d reason=%s",
+                 trial, h->valid, h->reason);
         pthread_mutex_unlock(&h->lock);
         evlog_critical(h->log, "harness_ctl", "TRIAL_RESULT", trial, EVLOG_NO_SEQ, d);
         break; /* one fault trial per run */
