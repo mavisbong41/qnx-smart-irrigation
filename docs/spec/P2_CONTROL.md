@@ -1,0 +1,27 @@
+# P2 — Hard Real-Time Actuator & Safety (original B)
+
+Own `src/edge/control/` (including edge_main), `src/stress/`, timing-analysis scripts and P2 tests. Read master/contract. Work with P1 for sensor API and P3 for broker request/client interface. This is the central experiment owner.
+
+| ID | Implementation task | Acceptance |
+|---|---|---|
+| P2-01 | Edge entry point starts sensor and control with common config; real multi-threading | One `irrigation_edge` process, P1/P2 threads visible in pidin/trace |
+| P2-02 | Virtual pump OFF/ON/FAULT_LATCHED state machine, 20/80 hysteresis, safe startup | Boundary, middle-state and boot tests, no unauthorized ON |
+| P2-03 | SCHED_FIFO control/watchdog priorities, check readback; periodic watchdog and condition-based actuator release | Trace demonstrates actual priorities, preemption, condition wake/timeout; errors fail run |
+| P2-04 | Independent watchdog detects stale at last_valid+350 ms and records stale-detected; baseline intentionally waits for approval through native synchronous broker call | Real blocked state and deadline outcome from QNX; no synthetic delay result |
+| P2-05 | Resolution watchdog local OFF first, latch and queued noncritical notification; no blocking IPC, I/O or contested broker mutex on safe path | Pump OFF even if broker unavailable/stalled or host lost; no late reply can cause ON |
+| P2-06 | Priority inheritance coordination: P3 owns contended broker mutex; P2 verifies mode and real PI evidence, own normal shared edge locks also use PI | Baseline NONE / PI-only and resolution INHERIT on same tested mutex; effective-priority evidence |
+| P2-07 | Recovery only after 3 distinct new fresh valid samples, clear to OFF then normal evaluation; atomic/locked pump/freshness consistency | Invalid/duplicate samples do not clear latch; no race with actuator ON |
+| P2-08 | M4 CPU stress thread at medium priority 20 in telemetry process; bounded 180 ms thread CPU time, gated by real lock-held/request handshake | Trace shows medium preempts low in baseline; no infinite spin; same workload across modes |
+| P2-09 | M4 experiment runner and metric analysis, run manifests, real per-job release/start/finish/CPU/deadline, shutdown latency and miss counts | Repeatable runs, CSV summary derived from raw logs, no canned values |
+| P2-10 | Timing analysis, RTA and limitations, P2 tests (normal, fault, recovery, stale+IPC failure, priority inversion and integration) | Actual QNX evidence and comparison; explain CPU vs response vs WCET |
+| P2-11 | Individual CP paper review and QNX Phase 2 comparison contribution | Read actual study, explain correspondence and difference from our implementation |
+
+## Control and concurrency logic
+Watchdog remains separate from ordinary actuator thread in every mode. In normal/resolution it uses local freshness and changes state atomically/under short bounded PI lock, then queues report asynchronously (notification thread never holds pump lock while doing IPC). The actuator must check stale/latch within the same decision/update guard. In baseline and pi_only, when watchdog detects stale it deliberately reserves the shutdown transition pending broker ack; actuator cannot independently mask the intended fault experiment. Protect against stale re-ON even in baseline; finite external harness cutoff marks failed trial and terminates. This is an intentionally unsafe lab-only path, not a deployed safety design. IPC-only uses local OFF plus bounded notification while broker still uses NONE. 
+Ordinary sensor/pump telemetry stays off watchdog path and must be throttled during scripted contention to avoid accidental priority donation. Event logging is preallocated/bounded. Use CLOCK_MONOTONIC and thread CPU clock, verify actual support. 
+On stale in resolution: record detection -> OFF/latch transition -> enqueue notification -> return; state change time is measured QNX event, not UI rendering. If broker inaccessible, preserve local safety. P2 and P3 must agree on the precise lock-held and request-wait handshake before writing experiments. The M4 harness must not cause priority boost that masks the intended inversion.
+
+## Timing analysis
+Use task table in master. For fixed-priority independent periodic tasks where assumptions hold, compute R_i = C_i+B_i+sum(ceil(R_i/T_h)*C_h) iteratively, include release jitter if modeled, use justified blocking bounds and real priority order. Do not double count CPU time or treat broker inherited priority as fixed. For dependent tasks, draw the IPC chain and analyze server wait, mutex wait and scheduling separately; compare empirical end-to-end stale-onset-to-OFF with 100 ms target. Include task release-to-completion misses and CPU budget overruns separately. Report actual sample counts, min/median/p95/max (with method), all misses and outliers; distinguish measured maxima from mathematically proven WCET. Single-vCPU VM and host jitter limit conclusions.
+
+Paper: Abdullah Al Arafat et al. (2024), *Dynamic Priority Scheduling of Multithreaded ROS 2 Executor With Shared Resources*, IEEE TCAD, https://ieeexplore.ieee.org/abstract/document/10745856 . Proposal points to Section VI-A Case Study 2; verify in full text https://userweb.cs.txstate.edu/~k_y47/webpage/pubs/emsoft24.pdf . Explain ROS 2 mechanisms vs QNX PI; don't claim replicated ROS experiment. Phase 2 QNX article: Becker et al. RTAS 2023 (also P3 review); supplement with official QNX architecture docs. Demo lead: watchdog, baseline/fix, raw trace and measured timing. Commit your own work.
