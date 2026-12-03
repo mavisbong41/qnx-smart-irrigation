@@ -4,9 +4,9 @@ Owner: P2 (B). Scope: `src/edge/control/`, `src/stress/`, `scripts/run_experimen
 `scripts/analyze_run.py`, `scripts/summarize_trials.py`, `scripts/rta.py`,
 `tests/qnx/p2_tests.c`, `tests/unit/test_pump_core.c`, `tests/unit/test_analyze_run.py`.
 
-Status: implemented and host-checked only. **No QNX build or target run yet** (no `qcc`
-on the development PC at time of writing). Every T-row below stays NOT RUN until it has
-real target evidence.
+Status: built with `qcc` (SDP 8.0, 0 warnings) and the P2 target suite run on QNX 8.0
+x86_64 on 2026-12-03 (`evidence/summary/target-20261203/`). The integrated three-process experiment is still blocked on
+the P1 sensor and P3 IPC/broker. Note: that VM has 2 vCPUs; recorded runs need 1.
 
 ## 1. Task inventory (all SCHED_FIFO, priority read back at thread start)
 
@@ -99,18 +99,18 @@ Drops are counted and reported (`LOG_DROP`), never silent; check the count in ev
 
 | ID | Implementation | Verification so far |
 |---|---|---|
-| P2-01 | `edge_main.c` | shim syntax check only; NOT RUN on QNX |
-| P2-02 | `pump_core.c` | host: 77 checks pass (`make test-host`); target T06 NOT RUN |
-| P2-03 | `control.c` FIFO threads, readback, timer/pulse watchdog, cond actuator | target T09a/T09b NOT RUN |
+| P2-01 | `edge_main.c` | qcc build; target smoke run starts, logs `SETUP_FAIL sensor_create rc=89` (P1 placeholder) and exits 4 as designed |
+| P2-02 | `pump_core.c` | host: 77 checks pass; target T06 PASS |
+| P2-03 | `control.c` FIFO threads, readback, timer/pulse watchdog, cond actuator | target T09a/T09b PASS (probe level); integrated run blocked |
 | P2-04 | baseline reserve + unbounded broker call | needs P3 broker; T16 NOT RUN |
 | P2-05 | local OFF + queued bounded notification | T07, T21 NOT RUN |
 | P2-06 | PI on edge locks; NONE/INHERIT mode selection | effect needs broker mutex (P3-07); T17 NOT RUN |
-| P2-07 | 3 distinct fresh samples recovery | host checks pass; target T08 NOT RUN |
-| P2-08 | `stress.c` | target M4-STRESS NOT RUN |
-| P2-09 | `run_experiment.sh`, `harness.c`, `analyze_run.py`, `summarize_trials.py` | analyzer: 6 unit tests on synthetic fixtures pass; no real run |
+| P2-07 | 3 distinct fresh samples recovery | host checks pass; target T08 logic PASS; race check blocked on P1 |
+| P2-08 | `stress.c` | target M4-STRESS PASS (50 ms budget -> 50.005 ms thread CPU) |
+| P2-09 | `run_experiment.sh`, `harness.c`, `analyze_run.py`, `summarize_trials.py` | analyzer: 6 unit tests pass; runner + collect + analyze verified on target with placeholder processes (no experiment data yet) |
 | P2-10 | `rta.py`, `timing_analysis.md` | analytical only |
 | P2-11 | `docs/literature/P2.md` | template; requires the member's own reading |
-| T25 | `p2_tests.c` isolated lock-cycle child | NOT RUN |
+| T25 | `p2_tests.c` isolated lock-cycle child | target PASS |
 
 Integration still needed: real P1 sensor module and P3 IPC client/broker (currently
 placeholders returning ENOSYS, so `irrigation_edge` exits with code 4 at
