@@ -1,0 +1,25 @@
+# Build output
+build/
+*.o
+*.d
+*.exe
+*.a
+*.so
+
+# Secrets: role keys and API keys never go into Git
+keys/
+*.key
+.env
+config/keys/
+
+# Raw evidence stays local until curated (see evidence/README.md)
+evidence/*/
+!evidence/summary/
+
+# Host tooling
+__pycache__/
+*.pyc
+.venv/
+.vscode/
+.idea/
+*.swp
