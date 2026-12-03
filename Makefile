@@ -53,7 +53,9 @@ HOST_LIB_SRCS  := src/common/config.c src/common/clock.c \
 HOST_TEST_SRCS := $(wildcard tests/unit/test_*.c)
 HOST_TESTS     := $(patsubst tests/unit/%.c,$(HOST_OUT)/%$(EXE),$(HOST_TEST_SRCS))
 
-.PHONY: all test-qnx test-host clean
+PYTHON ?= python3
+
+.PHONY: all test-qnx test-host test-scripts clean
 
 all: $(QNX_OUT)/irrigation_edge $(QNX_OUT)/ipc_security_broker \
      $(QNX_OUT)/telemetry_genai_client $(QNX_OUT)/qnx_tests
@@ -83,6 +85,11 @@ $(HOST_OUT)/%$(EXE): tests/unit/%.c $(HOST_LIB_SRCS) | $(HOST_OUT)
 
 test-host: $(HOST_TESTS)
 	@set -e; for t in $(HOST_TESTS); do echo "== $$t"; ./$$t; done
+
+# Analysis-script unit tests (synthetic fixtures; not QNX evidence).
+# On Windows: mingw32-make test-scripts PYTHON="py -3"
+test-scripts:
+	$(PYTHON) -m unittest discover -s tests/unit -p "test_*.py"
 
 clean:
 	rm -rf build
