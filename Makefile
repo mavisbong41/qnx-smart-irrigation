@@ -18,11 +18,12 @@ HOSTCC       ?= gcc
 
 COMMON_FLAGS := -std=gnu11 -Wall -Wextra -Wno-unused-parameter -O2 -g -Iinclude
 QNX_CFLAGS   ?= -V$(QNX_VARIANT) $(COMMON_FLAGS) -D_QNX_SOURCE
-# P3 adds -lcrypto (HMAC) after the G0 crypto probe confirms the library.
-QNX_LDLIBS   ?=
+# P3 HMAC uses SDP libcrypto. SDK linking is verified separately from the
+# mandatory target HMAC-vector probe (see docs/design/p3_ipc.md).
+QNX_LDLIBS   ?= -lcrypto
 TELEMETRY_LDLIBS ?= -lsocket
 HOST_CFLAGS  ?= $(COMMON_FLAGS) -DIRR_HOST_TEST
-HOST_LDLIBS  ?= -lpthread
+HOST_LDLIBS  ?= -lpthread -lcrypto
 
 ifeq ($(OS),Windows_NT)
 EXE := .exe
@@ -35,6 +36,7 @@ QNX_OUT  := build/qnx
 HOST_OUT := build/host
 
 COMMON_SRCS    := $(wildcard src/common/*.c)
+IPC_HEADERS    := $(wildcard src/common/ipc_*.h)
 SENSOR_SRCS    := $(wildcard src/edge/sensor/*.c)
 CONTROL_SRCS   := $(wildcard src/edge/control/*.c)
 BROKER_SRCS    := $(wildcard src/broker/*.c)
@@ -64,21 +66,21 @@ $(QNX_OUT):
 $(HOST_OUT):
 	mkdir -p $@
 
-$(QNX_OUT)/irrigation_edge: $(EDGE_SRCS) | $(QNX_OUT)
+$(QNX_OUT)/irrigation_edge: $(EDGE_SRCS) $(IPC_HEADERS) | $(QNX_OUT)
 	$(QCC) $(QNX_CFLAGS) -o $@ $(EDGE_SRCS) $(QNX_LDLIBS)
 
-$(QNX_OUT)/ipc_security_broker: $(BROKER_ALL) | $(QNX_OUT)
+$(QNX_OUT)/ipc_security_broker: $(BROKER_ALL) $(IPC_HEADERS) | $(QNX_OUT)
 	$(QCC) $(QNX_CFLAGS) -o $@ $(BROKER_ALL) $(QNX_LDLIBS)
 
-$(QNX_OUT)/telemetry_genai_client: $(TELEMETRY_ALL) | $(QNX_OUT)
+$(QNX_OUT)/telemetry_genai_client: $(TELEMETRY_ALL) $(IPC_HEADERS) | $(QNX_OUT)
 	$(QCC) $(QNX_CFLAGS) -o $@ $(TELEMETRY_ALL) $(QNX_LDLIBS) $(TELEMETRY_LDLIBS)
 
-$(QNX_OUT)/qnx_tests: $(QNX_TESTS_ALL) | $(QNX_OUT)
+$(QNX_OUT)/qnx_tests: $(QNX_TESTS_ALL) $(IPC_HEADERS) | $(QNX_OUT)
 	$(QCC) $(QNX_CFLAGS) -o $@ $(QNX_TESTS_ALL) $(QNX_LDLIBS) $(TELEMETRY_LDLIBS)
 
 test-qnx: $(QNX_OUT)/qnx_tests
 
-$(HOST_OUT)/%$(EXE): tests/unit/%.c $(HOST_LIB_SRCS) | $(HOST_OUT)
+$(HOST_OUT)/%$(EXE): tests/unit/%.c $(HOST_LIB_SRCS) $(IPC_HEADERS) | $(HOST_OUT)
 	$(HOSTCC) $(HOST_CFLAGS) -o $@ $< $(HOST_LIB_SRCS) $(HOST_LDLIBS)
 
 test-host: $(HOST_TESTS)

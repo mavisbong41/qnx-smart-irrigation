@@ -8,9 +8,12 @@ order before changing code. Coding agents must follow [`AGENTS.md`](AGENTS.md).
 
 ## Status
 
-Bootstrap only. Module code under `src/` is placeholder until each owner merges their
-work package. Nothing in this repository is QNX evidence until it has been built with
-`qcc` and run on the shared QNX virtual target (see [`docs/G0_CHECKLIST.md`](docs/G0_CHECKLIST.md)).
+The Member C branch implements the initial native IPC broker/client and security
+codec; see [`docs/design/p3_ipc.md`](docs/design/p3_ipc.md) for its scope, tests and
+target commands. Sensor/control/telemetry entry points in this branch remain
+bootstrap placeholders pending their owners' integration. Cross-building is not
+QNX runtime evidence: target acceptance still requires actual execution (see
+[`docs/G0_CHECKLIST.md`](docs/G0_CHECKLIST.md)).
 
 ## Ownership
 
