@@ -1,0 +1,2 @@
+suite,id,name,verdict,observed
+p2ctl,B-ipc_only-stall,T21: broker frozen over onset, local OFF within deadline,PASS,mode=ipc_only broker=P3 inject=SIGSTOP trials=20 ok=20 onset_to_OFF_us min=9311 median=9797 p95=10223 max=10246 limit_us=100000 (nearest-rank; M4 burn 180000 us at prio 20 overlapping onset); health=0 wd_jobs=1200 wd_miss=0 act_jobs=720 act_miss=0 notify_sent=179 notify_failed=80 notify_timeouts=80 log_drop=0 crit_drop=0 monitor_polls=6524 stale_on_violations=0
