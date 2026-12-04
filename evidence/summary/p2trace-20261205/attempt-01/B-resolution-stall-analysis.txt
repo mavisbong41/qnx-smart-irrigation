@@ -1,0 +1,32 @@
+trace: build/trace/B-resolution-stall.txt  cycles/s=2112008000  span=20001.3 ms  events=366042
+test pid=30687262 broker pid=30674973
+
+[ctl_watchdog] pid=30687262 tid=8 ran at priorities ['40']
+  READY->RUNNING (dispatch) n=313 median=2.8 us max=238.8 us
+  m4_stress burn windows: 3096.8+0.0 ms, 3698.5+3002.0 ms
+  watchdog releases inside burn windows: 252; dispatch max 238.8 us
+  SEND/REPLY-blocked intervals >= 1 ms: 0; max 0.000 ms
+
+[broker_tid1] pid=30674973 tid=1 ran at priorities ['10', '15', '26', '32']
+  READY->RUNNING (dispatch) n=267 median=8.5 us max=57691.4 us
+  STOPPED intervals: 3; 3613.9+435.4 ms, 4859.2+389.7 ms, 6056.4+392.2 ms
+
+[ctl_notify] pid=30687262 tid=6 ran at priorities ['32']
+  READY->RUNNING (dispatch) n=143 median=8.0 us max=135.4 us
+  SEND/REPLY-blocked intervals >= 1 ms: 6; max 31.624 ms
+  SEND-blocked t=3664.463 ms dur=31.334 ms prio=32 TimerTimeout=30.000 ms send_ret=-1 errno=260
+      broker tid1 during: STOPPED@32 3664.463-3695.797
+  SEND-blocked t=3974.002 ms dur=30.941 ms prio=32 TimerTimeout=30.000 ms send_ret=-1 errno=260
+      broker tid1 during: STOPPED@32 3974.002-4004.942
+  SEND-blocked t=4859.273 ms dur=31.624 ms prio=32 TimerTimeout=30.000 ms send_ret=-1 errno=260
+      broker tid1 during: STOPPED@32 4859.273-4890.897
+  SEND-blocked t=5174.133 ms dur=30.723 ms prio=32 TimerTimeout=30.000 ms send_ret=-1 errno=260
+      broker tid1 during: STOPPED@32 5174.133-5204.856
+  SEND-blocked t=6056.449 ms dur=31.395 ms prio=32 TimerTimeout=30.000 ms send_ret=-1 errno=260
+      broker tid1 during: STOPPED@32 6056.449-6087.844
+  SEND-blocked t=6372.875 ms dur=30.980 ms prio=32 TimerTimeout=30.000 ms send_ret=-1 errno=260
+      broker tid1 during: STOPPED@32 6372.875-6403.854
+
+[m4_stress] pid=30687262 tid=4 ran at priorities ['20']
+  READY->RUNNING (dispatch) n=19 median=46.8 us max=322.8 us
+  RUNNING total 3000.8 ms

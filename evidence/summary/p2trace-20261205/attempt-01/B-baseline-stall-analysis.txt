@@ -1,0 +1,20 @@
+trace: build/trace/B-baseline-stall.txt  cycles/s=2112008000  span=20001.1 ms  events=335135
+test pid=30253086 broker pid=30240797
+
+[ctl_watchdog] pid=30253086 tid=8 ran at priorities ['40']
+  READY->RUNNING (dispatch) n=273 median=4.0 us max=409.4 us
+  m4_stress burn windows: 3099.4+0.0 ms, 3701.5+3600.3 ms
+  watchdog releases inside burn windows: 212; dispatch max 409.4 us
+  SEND/REPLY-blocked intervals >= 1 ms: 0; max 0.000 ms
+
+[broker_tid1] pid=30240797 tid=1 ran at priorities ['10', '15', '26', '32', '40']
+  READY->RUNNING (dispatch) n=270 median=8.6 us max=56848.8 us
+  STOPPED intervals: 3; 3617.0+634.4 ms, 5013.2+638.6 ms, 6460.6+591.5 ms
+
+[ctl_notify] pid=30253086 tid=6 ran at priorities ['32', '40']
+  READY->RUNNING (dispatch) n=163 median=9.3 us max=232.0 us
+  SEND/REPLY-blocked intervals >= 1 ms: 0; max 0.000 ms
+
+[m4_stress] pid=30253086 tid=4 ran at priorities ['20']
+  READY->RUNNING (dispatch) n=13 median=1.1 us max=71.3 us
+  RUNNING total 3600.0 ms
