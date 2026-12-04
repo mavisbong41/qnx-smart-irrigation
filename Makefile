@@ -78,7 +78,16 @@ $(QNX_OUT)/telemetry_genai_client: $(TELEMETRY_ALL) | $(QNX_OUT)
 $(QNX_OUT)/qnx_tests: $(QNX_TESTS_ALL) | $(QNX_OUT)
 	$(QCC) $(QNX_CFLAGS) -o $@ $(QNX_TESTS_ALL) $(QNX_LDLIBS) $(TELEMETRY_LDLIBS)
 
-test-qnx: $(QNX_OUT)/qnx_tests
+test-qnx: $(QNX_OUT)/qnx_tests $(QNX_OUT)/p2_control_tests
+
+# P2 control component tests: real control.c + stress.c threads driven by a
+# scripted sensor TEST DOUBLE (tests/p2/sensor_double.c), never linked into
+# irrigation_edge. Component evidence only, not the integrated experiment.
+P2CTL_ALL := tests/p2/p2_control_tests.c tests/p2/sensor_double.c $(COMMON_SRCS) \
+             $(filter-out %_main.c,$(CONTROL_SRCS)) $(STRESS_SRCS)
+
+$(QNX_OUT)/p2_control_tests: $(P2CTL_ALL) tests/p2/sensor_double.h | $(QNX_OUT)
+	$(QCC) $(QNX_CFLAGS) -o $@ $(P2CTL_ALL) $(QNX_LDLIBS)
 
 $(HOST_OUT)/%$(EXE): tests/unit/%.c $(HOST_LIB_SRCS) | $(HOST_OUT)
 	$(HOSTCC) $(HOST_CFLAGS) -o $@ $< $(HOST_LIB_SRCS) $(HOST_LDLIBS)
