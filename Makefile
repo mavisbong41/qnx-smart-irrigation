@@ -69,7 +69,7 @@ $(HOST_OUT):
 $(QNX_OUT)/irrigation_edge: $(EDGE_SRCS) $(IPC_HEADERS) | $(QNX_OUT)
 	$(QCC) $(QNX_CFLAGS) -o $@ $(EDGE_SRCS) $(QNX_LDLIBS)
 
-$(QNX_OUT)/ipc_security_broker: $(BROKER_ALL) $(IPC_HEADERS) | $(QNX_OUT)
+$(QNX_OUT)/ipc_security_broker: $(BROKER_ALL) $(IPC_HEADERS) $(wildcard src/broker/*.h) | $(QNX_OUT)
 	$(QCC) $(QNX_CFLAGS) -o $@ $(BROKER_ALL) $(QNX_LDLIBS)
 
 $(QNX_OUT)/telemetry_genai_client: $(TELEMETRY_ALL) $(IPC_HEADERS) | $(QNX_OUT)
