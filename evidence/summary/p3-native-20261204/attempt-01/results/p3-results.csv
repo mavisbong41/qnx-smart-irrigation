@@ -1,0 +1,7 @@
+suite,id,name,verdict,observed
+p3,T10,authenticated native IPC and cached snapshots,FAIL,authenticated native PING/report/snapshot rc=13 reply_len=0
+p3,T11-HMAC,target HMAC known vector,PASS,QNX libcrypto RFC4231 case1 rc=0
+p3,T11-T12,native rejection paths,PASS,native replay/tamper/truncation/expiry/nonce/permission/range failures=0
+p3,T13,registered event after acknowledgement,FAIL,MsgRegisterEvent/MsgDeliverEvent after ACK and subsequent query rc=13
+p3,T14,disconnect/reconnect cleanup,PASS,three native disconnect/reconnect cycles rc=0
+p3,T15,controlled IPC timeout/cancellation,BLOCKED,NOT VERIFIED: controlled SEND/REPLY stalls/cancellation require dedicated target run; P3-07 contention pending
