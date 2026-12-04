@@ -1,0 +1,23 @@
+run_id,mode,mono_ns,pid,tid,task,event,job_id,sample_seq,detail
+1796403081-p2ctl,resolution,382110816055,995352,4,notify,PRIO_OK,0,,policy=FIFO want=32 got=32 rc=0
+1796403081-p2ctl,resolution,382110847806,995352,5,actuator,PRIO_OK,0,,policy=FIFO want=38 got=38 rc=0
+1796403081-p2ctl,resolution,382110878780,995352,6,watchdog,PRIO_OK,0,,policy=FIFO want=40 got=40 rc=0
+1796403081-p2ctl,resolution,382110884575,995352,1,control,CONTROL_START,0,,mode=resolution local_off_first=1 safety_ipc_unbounded=0 wd_period_ns=20000000 stale_ns=350000000
+1796403081-p2ctl,resolution,382130850903,995352,6,watchdog,WATCHDOG_RELEASE,0,,
+1796403081-p2ctl,resolution,382131630051,995352,6,watchdog,WATCHDOG_START,0,,
+1796403081-p2ctl,resolution,382131658030,995352,6,watchdog,WATCHDOG_END,0,,
+1796403081-p2ctl,resolution,382150850903,995352,6,watchdog,WATCHDOG_RELEASE,1,,
+1796403081-p2ctl,resolution,382151374936,995352,6,watchdog,WATCHDOG_START,1,,
+1796403081-p2ctl,resolution,382151405908,995352,6,watchdog,WATCHDOG_END,1,,
+1796403081-p2ctl,resolution,382170850903,995352,6,watchdog,WATCHDOG_RELEASE,2,,
+1796403081-p2ctl,resolution,382171561370,995352,6,watchdog,WATCHDOG_START,2,,
+1796403081-p2ctl,resolution,382171618940,995352,6,watchdog,WATCHDOG_END,2,,
+1796403081-p2ctl,resolution,382190850903,995352,6,watchdog,WATCHDOG_RELEASE,3,,
+1796403081-p2ctl,resolution,382191520289,995352,6,watchdog,WATCHDOG_START,3,,
+1796403081-p2ctl,resolution,382191538225,995352,6,watchdog,WATCHDOG_END,3,,
+1796403081-p2ctl,resolution,382210850903,995352,6,watchdog,WATCHDOG_RELEASE,4,,
+1796403081-p2ctl,resolution,382211438320,995352,6,watchdog,WATCHDOG_START,4,,
+1796403081-p2ctl,resolution,382211468725,995352,6,watchdog,WATCHDOG_END,4,,
+1796403081-p2ctl,resolution,382211487057,995352,5,actuator,PUMP_ON,1,1,reason=DRY moisture_bp=1500 pump_seq=1
+1796403081-p2ctl,resolution,382211502182,995352,4,notify,IPC_RETURN,0,,type=PUMP_REPORT rc=3 no_client=1
+1796403081-p2ctl,resolution,382212579938,995352,1,control,PUMP_OFF,2,,reason=SHUTDOWN edge=ON_TO_OFF latched=0 last_valid=382211483073 pump_seq=2 path=shutdown

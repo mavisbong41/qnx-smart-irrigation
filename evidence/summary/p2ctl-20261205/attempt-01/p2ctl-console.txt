@@ -1,0 +1,9 @@
+# p2_control_tests run_id=1796402915-p2ctl trials=20 sensor=TEST_DOUBLE broker=NONE
+RESULT,p2ctl,CTL-MODE,PASS,baseline_no_client rc=22 pi_only_no_client rc=22 resolution_no_client rc=0
+RESULT,p2ctl,T07-C-resolution,PASS,mode=resolution trials=20 ok=20 onset_to_OFF_us min=10437 median=10963 p95=11515 max=14969 limit_us=100000 (nearest-rank; M4 burn 180000 us at prio 20 overlapping onset; no broker client); health=0 wd_jobs=1200 wd_miss=0 act_jobs=505 act_miss=0 notify_failed=279 log_drop=0 crit_drop=0 monitor_polls=6729 stale_on_violations=0
+RESULT,p2ctl,T07-C-ipc_only,PASS,mode=ipc_only trials=20 ok=20 onset_to_OFF_us min=11568 median=11854 p95=12139 max=12340 limit_us=100000 (nearest-rank; M4 burn 180000 us at prio 20 overlapping onset; no broker client); health=0 wd_jobs=1199 wd_miss=0 act_jobs=719 act_miss=0 notify_failed=279 log_drop=0 crit_drop=0 monitor_polls=6737 stale_on_violations=0
+RESULT,p2ctl,T07-C-normal,PASS,mode=normal trials=20 ok=20 onset_to_OFF_us min=10225 median=10951 p95=11278 max=11281 limit_us=100000 (nearest-rank; M4 burn 180000 us at prio 20 overlapping onset; no broker client); health=0 wd_jobs=1200 wd_miss=0 act_jobs=493 act_miss=0 notify_failed=279 log_drop=0 crit_drop=0 monitor_polls=6713 stale_on_violations=0
+RESULT,p2ctl,T08-C-recovery,PASS,dry_on=ok stale_latch=ok 1fresh+5dup_stay_latched=ok invalid_then_2fresh_stay_latched=ok 3rd_fresh_recover_then_dry_on=ok; health=0 wd_jobs=71 wd_miss=0 act_jobs=39 act_miss=0 notify_failed=13 log_drop=0 crit_drop=0 monitor_polls=470 stale_on_violations=0
+RESULT,p2ctl,T08-C-race,PASS,cycles=40 gap_ms=300..400 latched=25 not_latched=15 setup_fail=0; health=0 wd_jobs=1116 wd_miss=0 act_jobs=548 act_miss=0 notify_failed=153 log_drop=0 crit_drop=0 monitor_polls=7368 stale_on_violations=0
+RESULT,p2ctl,T23-C-shutdown,PASS,runs=5 stop_us min=97252 max=99560 limit_us=100000 state=OFF/SHUTDOWN checks_failed=0
+exit=0
