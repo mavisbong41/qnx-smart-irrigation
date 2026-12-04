@@ -9,10 +9,10 @@ separately and never count as the QNX verdict.
 |---|---|---|---|---|---|---|---|
 | G0 | env | `qnx_tests g0` probes + manual crypto/event/.kev checks | all | NOT RUN | | | |
 | T01 | FR13 | Fresh clone qcc builds and deploys; uname/pidin show 3 processes, real threads | all | NOT RUN | | | |
-| T02 | FR01 | Real periodic timer releases and pulse; nominal 100 ms, jitter recorded | P1 | NOT RUN | | | |
-| T03 | FR01/02 | Seeded streams, ranges, median/context fixture, invalid sample rejected | P1 | NOT RUN | | | |
-| T04 | FR02 | Ring overflow policy, concurrent publish/read consistency | P1 | NOT RUN | | | |
-| T05 | FR01/02 | Moisture stops, ambient continues, last_valid unchanged, anomaly pulse observed | P1 | NOT RUN | | | |
+| T02 | FR01 | Real periodic timer releases and pulse; nominal 100 ms, jitter recorded | P1 | PASS | 8 samples, max interval error 4.367 ms | [Target CSV](../evidence/summary/p1-qnx8-20261205/p1-results.csv) | Scheduled input fixture |
+| T03 | FR01/02 | Seeded streams, ranges, median/context fixture, invalid sample rejected | P1 | PASS | Median 1500 bp, high-evaporation marker set, invalid sample preserved freshness | [Target CSV](../evidence/summary/p1-qnx8-20261205/p1-results.csv) | Seed, bounds, filter and invalid input |
+| T04 | FR02 | Ring overflow policy, concurrent publish/read consistency | P1 | PASS | 3 forced overflow drops in order, 8 coherent reads per reader | [Target CSV](../evidence/summary/p1-qnx8-20261205/p1-results.csv) | Drop-oldest fixture |
+| T05 | FR01/02 | Moisture stops, ambient continues, last_valid unchanged, anomaly pulse observed | P1 | PASS | 2 dropout and recovery cycles, 4 anomaly pulses, fault acknowledgment and stale flag confirmed | [Target CSV](../evidence/summary/p1-qnx8-20261205/p1-results.csv) | Fault schedule and freshness fixture |
 | T06 | FR03 | Boot OFF, <=20% ON, middle retains, >=80% OFF, both boundaries | P2 | NOT RUN | | | |
 | T07 | FR04/05 | Stale latch, local safe OFF by 100 ms after onset; task deadlines separately | P2 | NOT RUN | | | |
 | T08 | FR05 | Three distinct fresh valid samples recover; duplicates/invalid do not; no stale ON race | P2 | NOT RUN | | | |

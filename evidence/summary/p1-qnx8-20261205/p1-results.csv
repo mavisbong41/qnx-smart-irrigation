@@ -1,0 +1,5 @@
+suite,id,name,verdict,observed
+p1,T02,periodic timer pulse releases,PASS,samples=8 nominal_ms=100 max_interval_error_ns=4367330 rc=0 logs=p1-periodic-DjhgrK
+p1,T03,median and context with invalid sample,PASS,median_bp=1500 high_evaporation=1 invalid_rejected=1 freshness_unchanged=1
+p1,T04,drop-oldest ring and concurrent readers,PASS,overflow=3 ordered=1 readers=8/8 errors=0/0 start_rc=0 logs=p1-readers-wUyG11
+p1,T05,dropout and recovery with native pulse delivery,PASS,runs=2 anomaly_pulses=4 trial=7 last_valid_ns=1418946403532 fault_ns=1419046761385 restored_ns=1419846414505 ambient_updates=8 stale_seen=1 rc=0 logs=p1-fault-AkEWiN
