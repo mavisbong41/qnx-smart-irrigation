@@ -66,11 +66,12 @@ export LD_LIBRARY_PATH="$PWD/lib:/proc/boot:/lib:/usr/lib:/system/lib"
 export IRR_P3_CONFIG="$PWD/p3.conf"
 export IRR_P3_RUN_ID="$(date +%s)-p3-native"
 export IRR_P3_MODE=resolution
+export IRR_P3_TIMEOUT_PEER="$PWD/bin/p3_timeout_peer"
 mkdir -p results
 uname -a > results/target-info.txt
 id >> results/target-info.txt
 pidin info >> results/target-info.txt
-cksum bin/ipc_security_broker bin/qnx_tests > results/binary-cksum.txt
+cksum bin/ipc_security_broker bin/qnx_tests bin/p3_timeout_peer > results/binary-cksum.txt
 ./bin/ipc_security_broker --config "$IRR_P3_CONFIG" --run-id "$IRR_P3_RUN_ID" --mode "$IRR_P3_MODE" > results/broker-console.txt 2>&1 &
 broker_pid=$!
 trap 'kill -TERM "$broker_pid" 2>/dev/null; wait "$broker_pid" 2>/dev/null' EXIT HUP INT TERM
@@ -97,7 +98,7 @@ exit "$test_rc"
     bootstrap = f'''#!/bin/sh
 set -e
 cd {remote}
-chmod 700 bin/ipc_security_broker bin/qnx_tests keys
+chmod 700 bin/ipc_security_broker bin/qnx_tests bin/p3_timeout_peer keys
 chmod 600 keys/edge.key keys/telemetry.key keys/test.key
 chown -R 1000:1000 {remote}
 su qnxuser -c '/proc/boot/ksh {remote}/run.sh'
@@ -111,7 +112,7 @@ su qnxuser -c '/proc/boot/ksh {remote}/run.sh'
                 "set nto-inherit-env 1", "set nto-executable /proc/boot/ksh",
                 "handle SIGCHLD nostop noprint pass", f"run {remote}-prepare.sh"]
     uploads = [(root / "build/qnx" / name, "bin/" + name)
-               for name in ("ipc_security_broker", "qnx_tests")]
+               for name in ("ipc_security_broker", "qnx_tests", "p3_timeout_peer")]
     uploads += [(stage / name, name) for name in ("p3.conf", "run.sh", "bootstrap.sh")]
     uploads += [(stage / "keys" / name, "keys/" + name)
                 for name in ("edge.key", "telemetry.key", "test.key")]
@@ -132,13 +133,16 @@ su qnxuser -c '/proc/boot/ksh {remote}/run.sh'
             if not (evidence / member.name).resolve().is_relative_to(evidence.resolve()):
                 raise ValueError("unsafe archive member")
         archive.extractall(evidence, filter="data")
-    source_files = ["src/common/ipc_client.c", "src/common/ipc_protocol_core.c",
-                    "src/broker/broker_main.c", "tests/qnx/p3_tests.c", "host/run_p3_tests.py"]
+    source_files = ["Makefile", "src/common/ipc_client.c", "src/common/ipc_protocol_core.c",
+                    "src/common/ipc_cancel.c", "src/common/ipc_native.h",
+                    "src/broker/broker_main.c", "tests/qnx/p3_tests.c",
+                    "tests/qnx/p3_timeout_tests.c", "tests/p3/timeout_fixture.h",
+                    "tests/p3/timeout_peer_main.c", "host/run_p3_tests.py"]
     manifest = {"base_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip(),
                 "target": target, "qconn_port": args.port, "remote_directory": remote,
                 "source_sha256": {p: hashlib.sha256((root / p).read_bytes()).hexdigest() for p in source_files},
                 "binary_sha256": {name: hashlib.sha256((root / "build/qnx" / name).read_bytes()).hexdigest()
-                                  for name in ("ipc_security_broker", "qnx_tests")},
+                                  for name in ("ipc_security_broker", "qnx_tests", "p3_timeout_peer")},
                 "crypto_runtime_sha256": hashlib.sha256(crypto.read_bytes()).hexdigest()}
     (evidence / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
     with (evidence / "results/p3-results.csv").open() as stream:

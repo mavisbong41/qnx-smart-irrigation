@@ -36,7 +36,8 @@ static void client_log(ipc_client_t *c, const char *event, uint16_t type,
     evlog_event(c->log,"ipc_client",event,seq,EVLOG_NO_SEQ,detail);
 }
 
-int ipc_open(ipc_client_t **out, uint16_t role, const run_config_t *cfg)
+static int open_named(ipc_client_t **out, uint16_t role, const run_config_t *cfg,
+                       const char *name)
 {
     ipc_client_t *c;
     uint64_t to;
@@ -62,7 +63,7 @@ int ipc_open(ipc_client_t **out, uint16_t role, const run_config_t *cfg)
     if (TimerTimeout(CLOCK_MONOTONIC,_NTO_TIMEOUT_SEND|_NTO_TIMEOUT_REPLY,NULL,&to,NULL)==-1) {
         rc=errno; goto fail_lock;
     }
-    named_coid=name_open(IRR_BROKER_NAME,_NAME_FLAG_COF_CLOEXEC);
+    named_coid=name_open(name,_NAME_FLAG_COF_CLOEXEC);
     rc=named_coid==-1 ? errno : 0;
     (void)TimerTimeout(CLOCK_MONOTONIC,0,NULL,NULL,NULL);
     if (rc) goto fail_lock;
@@ -96,6 +97,20 @@ fail:
     OPENSSL_cleanse(c->key,sizeof c->key);
     free(c);
     return rc;
+}
+
+int ipc_open(ipc_client_t **out, uint16_t role, const run_config_t *cfg)
+{
+    return open_named(out,role,cfg,IRR_BROKER_NAME);
+}
+
+int ipc_open_timeout_peer(ipc_client_t **out, const run_config_t *cfg, const char *name)
+{
+    if (out) *out=NULL;
+    if (!cfg || cfg->mode==RUN_MODE_NORMAL || !name ||
+        strncmp(name,IPC_TIMEOUT_PEER_PREFIX,strlen(IPC_TIMEOUT_PEER_PREFIX))!=0)
+        return EACCES;
+    return open_named(out,IRR_ROLE_TEST_HARNESS,cfg,name);
 }
 
 void ipc_close(ipc_client_t *c)

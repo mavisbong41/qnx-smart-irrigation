@@ -12,6 +12,7 @@
 #include "irrigation/metrics.h"
 #include "irrigation/rt.h"
 #include "../common/ipc_protocol.h"
+#include "../common/ipc_native.h"
 
 #define BROKER_MAX_PEERS 16
 typedef struct {
@@ -183,10 +184,8 @@ int main(int argc, char **argv)
             } else if (rx.pulse.code==_PULSE_CODE_UNBLOCK) {
                 /* A stale pulse can refer to a replied/reused rcvid. Complete
                  * only a still-outstanding UNBLOCK-requested message. */
-                struct _msg_info pending;
-                rcvid_t cancelled=(rcvid_t)rx.pulse.value.sival_long;
-                if (MsgInfo(cancelled,&pending)==0 && (pending.flags&_NTO_MI_UNBLOCK_REQ))
-                    (void)MsgError(cancelled,ETIMEDOUT);
+                int cancel_rc=ipc_cancel_unblock(&rx.pulse);
+                broker_log(&b,cancel_rc ? "IPC_CANCEL_IGNORED" : "IPC_CANCEL",NULL,cancel_rc);
             }
             continue;
         }

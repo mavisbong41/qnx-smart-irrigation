@@ -185,11 +185,9 @@ static qt_verdict_t reconnect(char *out, size_t cap)
     return rc ? QT_FAIL : QT_PASS;
 }
 
-static qt_verdict_t timeout_pending(char *out, size_t cap)
-{
-    snprintf(out,cap,"NOT VERIFIED: controlled SEND/REPLY stalls/cancellation require dedicated target run; P3-07 contention pending");
-    return QT_BLOCKED;
-}
+extern qt_verdict_t p3_timeout_send(char *,size_t);
+extern qt_verdict_t p3_timeout_reply(char *,size_t);
+extern qt_verdict_t p3_timeout_signal(char *,size_t);
 
 static const qt_case_t cases[]={
     {"T10","authenticated native IPC and cached snapshots",exchange},
@@ -197,7 +195,9 @@ static const qt_case_t cases[]={
     {"T11-T12","native rejection paths",rejection},
     {"T13","registered event after acknowledgement",event_delivery},
     {"T14","disconnect/reconnect cleanup",reconnect},
-    {"T15","controlled IPC timeout/cancellation",timeout_pending},
+    {"T15-SEND","SEND timeout and channel recovery",p3_timeout_send},
+    {"T15-REPLY","REPLY timeout; unblock; duplicate and late reply",p3_timeout_reply},
+    {"T15-EINTR","signal cancellation preserves EINTR and recovery",p3_timeout_signal},
 };
 const qt_suite_t p3_suite={"p3",cases,sizeof cases/sizeof cases[0]};
 #endif

@@ -73,8 +73,8 @@ inventory. Logging I/O is outside the RPC receiver and client request path.
 time. Server cooperation and scheduling affect observed return time. The local
 P2 watchdog must still switch OFF independently in resolution. A cancellation can
 race with a short, already committed report: no automatic retry or pump side
-effect is performed. The controlled timeout/stall test (T15) is explicitly BLOCKED,
-not replaced by a mock result or successful ordinary roundtrip.
+effect is performed. T15 now exercises controlled native SEND/REPLY stalls and
+signal cancellation; see the test method and recorded results below.
 
 This is a named IPC server, not a full pathname-based resource manager. HMAC gives
 role-key possession and message integrity; it is not encryption or an OS-wide
@@ -120,7 +120,7 @@ python host/run_p3_tests.py --target 192.168.56.101
 ```
 
 This builds, makes fresh private role keys under ignored `build/`, uploads the
-two test binaries and SDK `libcrypto.so.3` into a fresh `/tmp/irrigation-p3-*`
+broker, test suite, timeout peer and SDK `libcrypto.so.3` into a fresh `/tmp/irrigation-p3-*`
 directory, then runs the broker/tests as `qnxuser` (UID/GID 1000). It does not
 change SSH settings or install a system library. It stops the broker, flushes
 logs, collects an archive without keys, and writes actual evidence under
@@ -129,9 +129,51 @@ logs, collects an archive without keys, and writes actual evidence under
 the existing `qnxuser` account and development qconn service enabled.
 
 The VM currently has two vCPUs: these are functional P3 probes, not the final
-single-core priority-inversion/deadline experiment. T15 is still BLOCKED. The
-underlying QNX test suite therefore exits 1 despite zero FAIL results; the runner
-prints this incomplete status and preserves the original suite exit code.
+single-core priority-inversion/deadline experiment. The current suite has eight
+passing cases and exits 0. This does not close the remaining security, reconnect
+and full-system acceptance rows in the test matrix.
+
+### T15 native timeout and cancellation method
+
+`tests/qnx/p3_timeout_tests.c` starts a separate native `p3_timeout_peer` child per
+case. A private test-only discovery function uses a unique fixture name in an
+explicit experiment mode; public `ipc_open` still uses the agreed broker name.
+Requests use the production `ipc_request`, protected role key and signed codec.
+The fixture and live broker share `ipc_cancel_unblock` from `ipc_cancel.c`.
+No shared header or wire format changes are required.
+
+- SEND: after discovery the peer gates `MsgReceive` until the client's 30 ms
+  timeout returns. The expired PING must never arrive; the authenticated follow-up
+  is the only received application request.
+- REPLY: the peer receives the first PING and withholds its reply while continuing
+  to service pulses. The actual `_PULSE_CODE_UNBLOCK` is handled using
+  `MsgInfo`/`_NTO_MI_UNBLOCK_REQ` and `MsgError(rcvid, -1)`.
+- EINTR: the peer signals the requesting thread with SIGUSR1 after receiving its
+  PING. The same production unblock handler must preserve EINTR, rather than
+  replacing every cancellation reason with ETIMEDOUT. The test masks the signal
+  before starting the client's writer thread and unmasks only the requesting
+  thread for this call.
+
+For REPLY and EINTR, duplicate cancellation must fail, and a deliberate late
+`MsgReply` must fail with ESRCH before the parent sends a follow-up request. This
+ordering prevents rcvid reuse from making the late-reply check ambiguous. Every
+case checks an unchanged reply buffer, zero reply length on cancellation, a
+successful authenticated follow-up on the same connection, normal child exit,
+and disappearance of the peer's registered name.
+
+Timeout observations are checked against half the configured timeout through
+timeout plus 100 ms; this declared VM-test tolerance is not a hard real-time
+guarantee. Fixture control reads and parent record reads are bounded at 2 seconds,
+the peer has a 3-second receive deadline and 4-second alarm, and parent reaping
+has a 1-second bound. A forced child kill fails the case. These tests do not cover
+`pthread_cancel`, P3-07 mutex contention or P2's safety deadline under load.
+
+The latest real target run is
+`evidence/summary/p3-native-1796395306404708000/`: SEND returned ETIMEDOUT in
+30.337 ms, REPLY returned ETIMEDOUT in 30.527 ms, and signal cancellation returned
+EINTR in 3.698 ms. Duplicate cancellation and late reply returned ESRCH; all three
+follow-ups and normal child exits passed. See `results/t15-cases.csv` for raw
+nanoseconds, return codes and 64-bit rcvids, and `manifest.json` for tested hashes.
 
 ### Alternative SSH workflow (requires a working authorized SSH login)
 
@@ -143,7 +185,8 @@ prints this incomplete status and preserves the original suite exit code.
    python host/generate_role_keys.py keys
    ```
 
-3. Copy `build/qnx/ipc_security_broker`, `build/qnx/qnx_tests`, config and keys to a
+3. Copy `build/qnx/ipc_security_broker`, `build/qnx/qnx_tests`,
+   `build/qnx/p3_timeout_peer`, config and keys to a
    user-owned test directory on QNX, e.g. `$HOME/irrigation-p3`. Use a COPY of
    `experiment.conf`: set `role_key_dir` to the absolute private target directory,
    and `run_duration_ms=60000` for this isolated test. Do not modify the shared
@@ -153,10 +196,12 @@ prints this incomplete status and preserves the original suite exit code.
    cd "$HOME/irrigation-p3"
    chmod 700 keys
    chmod 600 keys/edge.key keys/telemetry.key keys/test.key
-   chmod 700 bin/ipc_security_broker bin/qnx_tests
+   chmod 700 bin/ipc_security_broker bin/qnx_tests bin/p3_timeout_peer
+   mkdir -p results
    export IRR_P3_CONFIG="$PWD/p3.conf"
    export IRR_P3_RUN_ID="$(date +%s)-p3-native"
    export IRR_P3_MODE=resolution
+   export IRR_P3_TIMEOUT_PEER="$PWD/bin/p3_timeout_peer"
    ./bin/ipc_security_broker --config "$IRR_P3_CONFIG" \
        --run-id "$IRR_P3_RUN_ID" --mode "$IRR_P3_MODE" &
    broker_pid=$!
@@ -164,7 +209,7 @@ prints this incomplete status and preserves the original suite exit code.
    test_rc=$?
    kill -TERM "$broker_pid"
    wait "$broker_pid"
-   echo "p3 suite exit=$test_rc (T15 currently BLOCKED)"
+   echo "p3 suite exit=$test_rc"
    ```
 
 4. Keep the real CSV, logs, target `uname`/`pidin`, config and binary/source hashes.
@@ -178,19 +223,23 @@ prints this incomplete status and preserves the original suite exit code.
 - Host: configuration tests 34 PASS; protocol/security tests 187 PASS, zero
   failures. Key generator checks PASS for distinct 32-byte keys and overwrite
   refusal; temporary generated keys were deleted after verification.
-- QNX SDP 8.0 x86_64: all four binaries cross-built with Wall/Wextra/Werror.
+- QNX SDP 8.0 x86_64: all five binaries cross-built with Wall/Wextra/Werror,
+  including the new timeout peer.
   This includes compiling A/B/telemetry placeholders; it is not integration proof.
-- Native QNX execution on 2026-12-04: five cases PASS, zero FAIL, one BLOCKED
+- Earlier native QNX execution on 2026-12-04: five cases PASS, zero FAIL, one BLOCKED
   after the connection-isolation fix. T10 reports a verified 72-byte snapshot;
   T11-HMAC passes the RFC vector; T11-T12 passes the implemented rejection cases;
   T13 delivers a registered event after ACK and a subsequent query; T14 completes
-  three disconnect/reconnect cycles. T15 remains BLOCKED. No `.kev` collected.
-  Full acceptance includes further negative/timeout/integration tests; individual
+  three disconnect/reconnect cycles. T15 was BLOCKED in that historical run.
+  Full acceptance includes further negative/integration tests; individual
   passing probes do not close the entire P3/G0 gates.
 - Evidence: `evidence/summary/p3-native-20261204/attempt-01` preserves the two
   initial failures; `attempt-02` preserves the corrected run and source patch.
   `evidence/summary/p3-native-1796390725757264100/` is the separately verified
   reusable-runner result, with source/binary hashes, config, target UID and logs.
+- Latest native run: `evidence/summary/p3-native-1796395306404708000/` records
+  eight PASS, zero FAIL, zero BLOCKED, including T15-SEND/REPLY/EINTR. Suite exit
+  code is 0. Runs used QNX 8.0, UID 1000 and two vCPUs. No `.kev` was collected.
 - Integration with P2: NOT RUN. P2's cached branch was inspected for report
   compatibility (including boot pump seq=0); it was not merged or modified.
 
@@ -198,6 +247,8 @@ prints this incomplete status and preserves the original suite exit code.
 
 - [name_attach](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/n/name_attach.html)
 - [TimerTimeout](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/t/timertimeout.html)
+- [MsgError cancellation reason](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/m/msgerror.html)
+- [MsgReply late-reply error](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/m/msgreply.html)
 - [MsgRegisterEvent](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/m/msgregisterevent.html)
 - [MsgDeliverEvent](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/m/msgdeliverevent.html)
 - [Official GDB/qconn deployment](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.prog/topic/devel_Debug_session.html)
