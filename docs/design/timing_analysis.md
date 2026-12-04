@@ -42,6 +42,31 @@ keep a fixed phase within the run, so these values sample one detection phase
 covers. They are measured maxima on a VM, not a WCET, and they say nothing
 about the baseline/pi_only chain, which needs the P3 broker mutex (P3-07).
 
+## One-core component measurement with P3's broker
+
+The same tests were repeated on 2026-12-05 with P3's real `ipc_security_broker`
+in each mode (`evidence/summary/p2broker-20261205/`, 20 trials per case, M4 burn
+over every onset, sensor test double). Stale onset -> pump OFF, max us:
+
+| case | max us | analytical bound | note |
+|---|---:|---:|---|
+| resolution, broker live | 10407 | 22.5 ms (local_off) | |
+| baseline, broker live | 10564 | 265 ms | broker replies at once; no CP1 contention exercised |
+| pi_only, broker live | 10547 | 40 ms | as baseline |
+| resolution, broker stalled (SIGSTOP) | 10707 | 22.5 ms | local OFF; notifications time out at 30 ms |
+| ipc_only, broker stalled | 10246 | 22.5 ms | as resolution |
+| baseline, broker stalled 500 ms | 501951 | 265 ms | deadline missed 20/20 |
+| pi_only, broker stalled 500 ms | 502547 | 40 ms | deadline missed 20/20 |
+| resolution, broker killed (SIGKILL) | 10123 | 22.5 ms | |
+
+The stalled-broker baseline/pi_only rows lie outside the analytical model: the
+model assumes the broker answers within its budget C_broker, and a stopped
+server does not. The watchdog stays REPLY-blocked for the whole stall; the 30 ms
+`TimerTimeout` did not unblock it (the server had received the message, so the
+kernel needs the server to acknowledge the unblock). The measured OFF is the
+stall length plus about 1 ms. This is the CP2 hazard on its own; the CP1
+priority-inversion term of the 265 ms bound still needs P3-07 to be measured.
+
 C_i are the design budgets from the master spec (no measured input).
 
 Assumptions: one CPU (single vCPU), preemptive fixed priority, all three QNX processes share the CPU, independent periodic/sporadic tasks at the minimum inter-arrival time, zero release jitter, B_i = 0.5 ms for short PI critical sections (to be replaced by measured lock-hold maxima). Hypervisor jitter and kernel overheads are not modelled.

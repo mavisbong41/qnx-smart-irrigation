@@ -120,9 +120,9 @@ Drops are counted and reported (`LOG_DROP`), never silent; check the count in ev
 | P2-01 | `edge_main.c` | qcc build; target smoke run starts, logs `SETUP_FAIL sensor_create rc=89` (P1 placeholder) and exits 4 as designed |
 | P2-02 | `pump_core.c` | earlier host: 77 checks pass; one-core target T06 PASS |
 | P2-03 | `control.c` FIFO threads, readback, timer/pulse watchdog, cond actuator | one-core target T09a/T09b PASS (probe level); component run: real threads, health 0, 0 watchdog/actuator misses under M4 load; integrated run and kernel trace blocked |
-| P2-04 | baseline reserve + unbounded broker call | needs P3 broker; T16 NOT RUN |
-| P2-05 | local OFF + queued bounded notification | component run: T07-C 60/60 trials OFF <= 11.1 ms after onset with the broker unavailable (T21 partial); stalled broker and integrated T07 need P1/P3 |
-| P2-06 | PI on edge locks; NONE/INHERIT mode selection | effect needs broker mutex (P3-07); T17 NOT RUN |
+| P2-04 | baseline reserve + unbounded broker call | with P3's broker: live broker OFF <= 10.6 ms after onset (20/20); stalled broker reproduces the CP2 miss 20/20 (pump ON for the whole 500 ms stall). CP1 chain needs P3-07 |
+| P2-05 | local OFF + queued bounded notification | component runs: OFF <= 11.6 ms after onset with the broker unavailable, live, stalled (SIGSTOP) or killed (SIGKILL), 20 trials each; stalled-broker notifications time out at 30 ms without touching the watchdog. Integrated T07 needs P1 |
+| P2-06 | PI on edge locks; NONE/INHERIT mode selection | pi_only against P3's broker: live OFF <= 10.5 ms; stalled broker misses like baseline (PI does not bound a stalled server). Inheritance effect needs the broker mutex (P3-07); T17 comparison NOT RUN |
 | P2-07 | 3 distinct fresh samples recovery | host checks pass; one-core target T08 logic PASS; component T08-C recovery and 40-cycle stale-threshold race PASS (0 invariant violations); integrated check needs P1 |
 | P2-08 | `stress.c` | one-core target M4-STRESS PASS (50 ms budget -> 50.001 ms thread CPU) |
 | P2-09 | `run_experiment.sh`, `harness.c`, `analyze_run.py`, `summarize_trials.py` | analyzer: 6 unit tests pass; runner + collect + analyze verified on target with placeholder processes (no experiment data yet) |
@@ -130,6 +130,8 @@ Drops are counted and reported (`LOG_DROP`), never silent; check the count in ev
 | P2-11 | `docs/literature/P2.md` | template; requires the member's own reading |
 | T25 | `p2_tests.c` isolated lock-cycle child | one-core target PASS |
 
-Integration still needed: real P1 sensor module and P3 IPC client/broker (currently
-placeholders returning ENOSYS, so `irrigation_edge` exits with code 4 at
+Evidence with P3's real broker: `evidence/summary/p2broker-20261205/`.
+
+Integration still needed: real P1 sensor module and wiring P3's IPC client into
+`irrigation_edge` (its client hooks are still placeholders returning ENOSYS, so `irrigation_edge` exits with code 4 at
 `sensor_create`), P3's telemetry `main` calling `stress_*`/`harness_*`, and the G0 gate.
