@@ -1,0 +1,90 @@
+run_id,mode,mono_ns,pid,tid,task,event,job_id,sample_seq,detail
+1796386797-p3-diag-resolution,resolution,9923740752022,4775959,1,broker,MUTEX_PROTOCOL,0,,protocol=INHERIT readback=verified audit_prio=10 gate_prio=42
+1796386797-p3-diag-resolution,resolution,9923740810378,4775959,1,broker,RUN_START,0,,type=0 role=0 rc=0
+1796386797-p3-diag-resolution,resolution,9923740829924,4775959,1,broker,READY,0,,type=0 role=0 rc=0
+1796386797-p3-diag-resolution,resolution,9924910733330,4775959,1,broker,CLIENT_DISCONNECT,0,,type=0 role=0 rc=0
+1796386797-p3-diag-resolution,resolution,9924913050588,4775959,1,broker,CLIENT_DISCONNECT,0,,type=0 role=0 rc=0
+1796386797-p3-diag-resolution,resolution,9924952776168,4775959,1,broker,IPC_RECEIVE,9924914963834,,type=518 role=3 rc=0
+1796386797-p3-diag-resolution,resolution,9924952967788,4775959,1,broker,IPC_REPLY,9924914963834,,type=518 role=3 rc=0
+1796386797-p3-diag-resolution,resolution,9924975751750,4775959,1,broker,IPC_RECEIVE,9924975595849,,type=515 role=1 rc=0
+1796386797-p3-diag-resolution,resolution,9924975807503,4775959,1,broker,IPC_REPLY,9924975595849,,type=515 role=1 rc=0
+1796386797-p3-diag-resolution,resolution,9924976128136,4775959,1,broker,IPC_RECEIVE,9924976029600,,type=516 role=3 rc=0
+1796386797-p3-diag-resolution,resolution,9924976138395,4775959,1,broker,LOCK_WAIT,9924976029600,,wait_ns=18147172 generation=1
+1796386797-p3-diag-resolution,resolution,9924994285567,4775959,1,broker,LOCK_ACQUIRE,9924976029600,,wait_ns=18147172 generation=1
+1796386797-p3-diag-resolution,resolution,9924994437001,4775959,1,broker,IPC_REPLY,9924976029600,,type=516 role=3 rc=0
+1796386797-p3-diag-resolution,resolution,9925177582842,4775959,1,broker,IPC_RECEIVE,9925177413114,,type=512 role=3 rc=0
+1796386797-p3-diag-resolution,resolution,9925177621364,4775959,1,broker,IPC_REPLY,9925177413114,,type=512 role=3 rc=0
+1796386797-p3-diag-resolution,resolution,9925177752293,4775959,1,broker,IPC_RECEIVE,9925177690683,,type=519 role=3 rc=0
+1796386797-p3-diag-resolution,resolution,9925177788229,4775959,1,broker,IPC_REPLY,9925177690683,,type=519 role=3 rc=0
+1796386797-p3-diag-resolution,resolution,9924975539360,4775959,4,broker_audit,LOCK_ACQUIRE,1,,trial=1 protocol=1 prio_max=40 cpu_ns=15006283 rc=0
+1796386797-p3-diag-resolution,resolution,9924994259280,4775959,4,broker_audit,LOCK_RELEASE,1,,trial=1 protocol=1 prio_max=40 cpu_ns=15006283 rc=0
+1796386797-p3-diag-resolution,resolution,9925179740578,4775959,1,broker,IPC_RECEIVE,9925179606020,,type=519 role=3 rc=0
+1796386797-p3-diag-resolution,resolution,9925179797332,4775959,1,broker,IPC_REPLY,9925179606020,,type=519 role=3 rc=0
+1796386797-p3-diag-resolution,resolution,9925180919865,4775959,1,broker,IPC_RECEIVE,9925180842892,,type=518 role=3 rc=0
+1796386797-p3-diag-resolution,resolution,9925180950000,4775959,1,broker,IPC_REPLY,9925180842892,,type=518 role=3 rc=0
+1796386797-p3-diag-resolution,resolution,9925241672600,4775959,1,broker,IPC_RECEIVE,9925241559830,,type=515 role=1 rc=0
+1796386797-p3-diag-resolution,resolution,9925241703496,4775959,1,broker,IPC_REPLY,9925241559830,,type=515 role=1 rc=0
+1796386797-p3-diag-resolution,resolution,9925241882612,4775959,1,broker,IPC_RECEIVE,9925241830611,,type=516 role=3 rc=0
+1796386797-p3-diag-resolution,resolution,9925241887519,4775959,1,broker,LOCK_WAIT,9925241830611,,wait_ns=18408742 generation=2
+1796386797-p3-diag-resolution,resolution,9925260296261,4775959,1,broker,LOCK_ACQUIRE,9925241830611,,wait_ns=18408742 generation=2
+1796386797-p3-diag-resolution,resolution,9925260415358,4775959,1,broker,IPC_REPLY,9925241830611,,type=516 role=3 rc=0
+1796386797-p3-diag-resolution,resolution,9925442894656,4775959,1,broker,IPC_RECEIVE,9925442720266,,type=512 role=3 rc=0
+1796386797-p3-diag-resolution,resolution,9925442933272,4775959,1,broker,IPC_REPLY,9925442720266,,type=512 role=3 rc=0
+1796386797-p3-diag-resolution,resolution,9925443063567,4775959,1,broker,IPC_RECEIVE,9925443002710,,type=519 role=3 rc=0
+1796386797-p3-diag-resolution,resolution,9925443099279,4775959,1,broker,IPC_REPLY,9925443002710,,type=519 role=3 rc=0
+1796386797-p3-diag-resolution,resolution,9925241516056,4775959,4,broker_audit,LOCK_ACQUIRE,2,,trial=2 protocol=1 prio_max=40 cpu_ns=15009141 rc=0
+1796386797-p3-diag-resolution,resolution,9925260266154,4775959,4,broker_audit,LOCK_RELEASE,2,,trial=2 protocol=1 prio_max=40 cpu_ns=15009141 rc=0
+1796386797-p3-diag-resolution,resolution,9925444617788,4775959,1,broker,IPC_RECEIVE,9925444520310,,type=519 role=3 rc=0
+1796386797-p3-diag-resolution,resolution,9925444791904,4775959,1,broker,IPC_REPLY,9925444520310,,type=519 role=3 rc=0
+1796386797-p3-diag-resolution,resolution,9925446032293,4775959,1,broker,IPC_RECEIVE,9925445939008,,type=518 role=3 rc=0
+1796386797-p3-diag-resolution,resolution,9925446113529,4775959,1,broker,IPC_REPLY,9925445939008,,type=518 role=3 rc=0
+1796386797-p3-diag-resolution,resolution,9925506616153,4775959,1,broker,IPC_RECEIVE,9925506526198,,type=515 role=1 rc=0
+1796386797-p3-diag-resolution,resolution,9925506649762,4775959,1,broker,IPC_REPLY,9925506526198,,type=515 role=1 rc=0
+1796386797-p3-diag-resolution,resolution,9925506856460,4775959,1,broker,IPC_RECEIVE,9925506797630,,type=516 role=3 rc=0
+1796386797-p3-diag-resolution,resolution,9925506862537,4775959,1,broker,LOCK_WAIT,9925506797630,,wait_ns=18685889 generation=3
+1796386797-p3-diag-resolution,resolution,9925525548426,4775959,1,broker,LOCK_ACQUIRE,9925506797630,,wait_ns=18685889 generation=3
+1796386797-p3-diag-resolution,resolution,9925525706946,4775959,1,broker,IPC_REPLY,9925506797630,,type=516 role=3 rc=0
+1796386797-p3-diag-resolution,resolution,9925709045672,4775959,1,broker,IPC_RECEIVE,9925708873629,,type=512 role=3 rc=0
+1796386797-p3-diag-resolution,resolution,9925709083910,4775959,1,broker,IPC_REPLY,9925708873629,,type=512 role=3 rc=0
+1796386797-p3-diag-resolution,resolution,9925709214674,4775959,1,broker,IPC_RECEIVE,9925709153758,,type=519 role=3 rc=0
+1796386797-p3-diag-resolution,resolution,9925709250815,4775959,1,broker,IPC_REPLY,9925709153758,,type=519 role=3 rc=0
+1796386797-p3-diag-resolution,resolution,9925506488118,4775959,4,broker_audit,LOCK_ACQUIRE,3,,trial=3 protocol=1 prio_max=40 cpu_ns=15001996 rc=0
+1796386797-p3-diag-resolution,resolution,9925525508333,4775959,4,broker_audit,LOCK_RELEASE,3,,trial=3 protocol=1 prio_max=40 cpu_ns=15001996 rc=0
+1796386797-p3-diag-resolution,resolution,9925711662426,4775959,1,broker,IPC_RECEIVE,9925711490980,,type=519 role=3 rc=0
+1796386797-p3-diag-resolution,resolution,9925711695327,4775959,1,broker,IPC_REPLY,9925711490980,,type=519 role=3 rc=0
+1796386797-p3-diag-resolution,resolution,9925713048550,4775959,1,broker,IPC_RECEIVE,9925712951190,,type=518 role=3 rc=0
+1796386797-p3-diag-resolution,resolution,9925713096726,4775959,1,broker,IPC_REPLY,9925712951190,,type=518 role=3 rc=0
+1796386797-p3-diag-resolution,resolution,9925773697117,4775959,1,broker,IPC_RECEIVE,9925773567390,,type=515 role=1 rc=0
+1796386797-p3-diag-resolution,resolution,9925773751088,4775959,1,broker,IPC_REPLY,9925773567390,,type=515 role=1 rc=0
+1796386797-p3-diag-resolution,resolution,9925774093032,4775959,1,broker,IPC_RECEIVE,9925774028779,,type=516 role=3 rc=0
+1796386797-p3-diag-resolution,resolution,9925806620037,4775959,1,broker,IPC_CANCEL_PENDING,9925774028779,,type=516 role=3 rc=0
+1796386797-p3-diag-resolution,resolution,9925806679054,4775959,1,broker,IPC_CANCEL,0,,type=0 role=0 rc=0
+1796386797-p3-diag-resolution,resolution,9925991244799,4775959,1,broker,IPC_RECEIVE,9925991069841,,type=512 role=3 rc=0
+1796386797-p3-diag-resolution,resolution,9925991307796,4775959,1,broker,IPC_REPLY,9925991069841,,type=512 role=3 rc=0
+1796386797-p3-diag-resolution,resolution,9925991446087,4775959,1,broker,IPC_RECEIVE,9925991383858,,type=519 role=3 rc=0
+1796386797-p3-diag-resolution,resolution,9925991482067,4775959,1,broker,IPC_REPLY,9925991383858,,type=519 role=3 rc=0
+1796386797-p3-diag-resolution,resolution,9925993504571,4775959,1,broker,IPC_RECEIVE,9925993415481,,type=519 role=3 rc=0
+1796386797-p3-diag-resolution,resolution,9925993623158,4775959,1,broker,IPC_REPLY,9925993415481,,type=519 role=3 rc=0
+1796386797-p3-diag-resolution,resolution,9925995561406,4775959,1,broker,IPC_RECEIVE,9925995458876,,type=519 role=3 rc=0
+1796386797-p3-diag-resolution,resolution,9925995600939,4775959,1,broker,IPC_REPLY,9925995458876,,type=519 role=3 rc=0
+1796386797-p3-diag-resolution,resolution,9925997445531,4775959,1,broker,IPC_RECEIVE,9925997390143,,type=519 role=3 rc=0
+1796386797-p3-diag-resolution,resolution,9925997458763,4775959,1,broker,IPC_REPLY,9925997390143,,type=519 role=3 rc=0
+1796386797-p3-diag-resolution,resolution,9925999654254,4775959,1,broker,IPC_RECEIVE,9925999522941,,type=519 role=3 rc=0
+1796386797-p3-diag-resolution,resolution,9925999695099,4775959,1,broker,IPC_REPLY,9925999522941,,type=519 role=3 rc=0
+1796386797-p3-diag-resolution,resolution,9926001450445,4775959,1,broker,IPC_RECEIVE,9926001408401,,type=519 role=3 rc=0
+1796386797-p3-diag-resolution,resolution,9926001472434,4775959,1,broker,IPC_REPLY,9926001408401,,type=519 role=3 rc=0
+1796386797-p3-diag-resolution,resolution,9926003566934,4775959,1,broker,IPC_RECEIVE,9926003436640,,type=519 role=3 rc=0
+1796386797-p3-diag-resolution,resolution,9926003592424,4775959,1,broker,IPC_REPLY,9926003436640,,type=519 role=3 rc=0
+1796386797-p3-diag-resolution,resolution,9926005520903,4775959,1,broker,IPC_RECEIVE,9926005443115,,type=519 role=3 rc=0
+1796386797-p3-diag-resolution,resolution,9926005542651,4775959,1,broker,IPC_REPLY,9926005443115,,type=519 role=3 rc=0
+1796386797-p3-diag-resolution,resolution,9926007590236,4775959,1,broker,IPC_RECEIVE,9926007460669,,type=519 role=3 rc=0
+1796386797-p3-diag-resolution,resolution,9926007615205,4775959,1,broker,IPC_REPLY,9926007460669,,type=519 role=3 rc=0
+1796386797-p3-diag-resolution,resolution,9925773510651,4775959,4,broker_audit,LOCK_ACQUIRE,4,,trial=4 protocol=1 prio_max=10 cpu_ns=15007809 rc=0
+1796386797-p3-diag-resolution,resolution,9926009145713,4775959,4,broker_audit,LOCK_RELEASE,4,,trial=4 protocol=1 prio_max=10 cpu_ns=15007809 rc=0
+1796386797-p3-diag-resolution,resolution,9926009565087,4775959,1,broker,IPC_RECEIVE,9926009471953,,type=519 role=3 rc=0
+1796386797-p3-diag-resolution,resolution,9926009631783,4775959,1,broker,IPC_REPLY,9926009471953,,type=519 role=3 rc=0
+1796386797-p3-diag-resolution,resolution,9926011526746,4775959,1,broker,IPC_RECEIVE,9926011451862,,type=519 role=3 rc=0
+1796386797-p3-diag-resolution,resolution,9926011551818,4775959,1,broker,IPC_REPLY,9926011451862,,type=519 role=3 rc=0
+1796386797-p3-diag-resolution,resolution,9926012029262,4775959,1,broker,CLIENT_DISCONNECT,0,,type=0 role=0 rc=0
+1796386797-p3-diag-resolution,resolution,9926013125421,4775959,1,broker,CLIENT_DISCONNECT,0,,type=0 role=0 rc=0
+1796386797-p3-diag-resolution,resolution,9926101475385,4775959,1,broker,RUN_END,0,,type=0 role=0 rc=0

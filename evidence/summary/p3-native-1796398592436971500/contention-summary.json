@@ -1,0 +1,51 @@
+{
+  "scope": "P3-07 standalone native broker diagnostic, not pump safety acceptance",
+  "diagnostic_uid": 0,
+  "cpu_affinity": "CPU 0; explicit thread readback required by harness",
+  "summary": [
+    {
+      "mode": "baseline",
+      "protocol": "NONE",
+      "trials": 3,
+      "min_ipc_ms": 201.749099,
+      "median_ipc_ms": 202.53015,
+      "max_ipc_ms": 203.803384,
+      "cancellation_ms": 33.141342,
+      "verdict": "PASS"
+    },
+    {
+      "mode": "pi_only",
+      "protocol": "INHERIT",
+      "trials": 3,
+      "min_ipc_ms": 18.444931,
+      "median_ipc_ms": 18.621868,
+      "max_ipc_ms": 18.685832,
+      "cancellation_ms": 33.138601,
+      "verdict": "PASS"
+    },
+    {
+      "mode": "ipc_only",
+      "protocol": "NONE",
+      "trials": 3,
+      "min_ipc_ms": 202.890181,
+      "median_ipc_ms": 203.552944,
+      "max_ipc_ms": 206.991902,
+      "cancellation_ms": 33.615981,
+      "verdict": "FAIL"
+    },
+    {
+      "mode": "resolution",
+      "protocol": "INHERIT",
+      "trials": 3,
+      "min_ipc_ms": 18.509667,
+      "median_ipc_ms": 18.676344,
+      "max_ipc_ms": 19.008548,
+      "cancellation_ms": 32.708985,
+      "verdict": "PASS"
+    }
+  ],
+  "errors": [
+    "ipc_only trial 4: audit CPU budget not executed within declared 5 ms tolerance"
+  ],
+  "verdict": "FAIL"
+}

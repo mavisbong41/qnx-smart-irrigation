@@ -1,0 +1,2 @@
+trial,scenario,protocol,send_ns,return_ns,ipc_ns,rpc_rc,reply_len,stress_start_ns,stress_end_ns,stress_cpu_ns,stress_rc,safety_ack_ns,safety_rc,result
+1,contention,1,9647376600210,9647394999875,18399665,0,72,9647397404489,9647578493652,180002779,0,147415,0,FAIL

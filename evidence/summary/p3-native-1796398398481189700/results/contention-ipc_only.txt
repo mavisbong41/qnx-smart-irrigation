@@ -1,0 +1,4 @@
+P3-07 ipc_only trial=1 scenario=contention rpc=0 ipc_us=200312 result=PASS rc=0
+P3-07 ipc_only trial=2 scenario=contention rpc=0 ipc_us=201232 result=PASS rc=0
+P3-07 ipc_only trial=3 scenario=contention rpc=0 ipc_us=200452 result=PASS rc=0
+P3-07 ipc_only trial=4 scenario=cancel rpc=260 ipc_us=32560 result=PASS rc=0

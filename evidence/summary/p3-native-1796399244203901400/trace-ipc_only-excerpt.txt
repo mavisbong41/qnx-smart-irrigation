@@ -1,0 +1,14 @@
+t:0x1b0cf41f CPU:00 THREAD          :THREADY            pid:6152215 tid:4 priority:10 policy:1
+t:0x1b16cf7b CPU:00 THREAD          :THREADY            pid:6152215 tid:4 priority:10 policy:1
+t:0x1b2cc8be CPU:00 THREAD          :THREADY            pid:6189081 tid:5 priority:20 policy:1
+t:0x1b40253c CPU:00 THREAD          :THRUNNING          pid:6189081 tid:5 priority:20 policy:1
+t:0x216d3fb4 CPU:00 THREAD          :THRUNNING          pid:6152215 tid:4 priority:10 policy:1
+t:0x265e3934 CPU:00 THREAD          :THRUNNING          pid:6152215 tid:4 priority:10 policy:1
+t:0x2666e168 CPU:00 THREAD          :THMUTEX            pid:6152215 tid:1 priority:42 policy:1
+t:0x266e2222 CPU:00 THREAD          :THREPLY            pid:6189081 tid:4 priority:40 policy:1
+t:0x267134ee CPU:00 THREAD          :THMUTEX            pid:6152215 tid:1 priority:40 policy:1
+t:0x26dcdd72 CPU:00 THREAD          :THREADY            pid:6189081 tid:5 priority:20 policy:1
+t:0x26def8bc CPU:00 THREAD          :THRUNNING          pid:6189081 tid:5 priority:20 policy:1
+t:0x28681591 CPU:00 THREAD          :THMUTEX            pid:6152215 tid:1 priority:40 policy:1
+t:0x4c462327 CPU:00 THREAD          :THMUTEX            pid:6152215 tid:1 priority:42 policy:1
+t:0x57d5522d CPU:00 THREAD          :THREPLY            pid:6189081 tid:4 priority:40 policy:1

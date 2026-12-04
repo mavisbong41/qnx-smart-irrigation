@@ -1,0 +1,17 @@
+run_id,mode,mono_ns,pid,tid,task,event,job_id,sample_seq,detail
+1796386523-p3-native-baseline,baseline,9642297737826,3411994,1,broker,MUTEX_PROTOCOL,0,,protocol=NONE readback=verified audit_prio=10 gate_prio=42
+1796386523-p3-native-baseline,baseline,9642297784471,3411994,1,broker,RUN_START,0,,type=0 role=0 rc=0
+1796386523-p3-native-baseline,baseline,9642297801045,3411994,1,broker,READY,0,,type=0 role=0 rc=0
+1796386523-p3-native-baseline,baseline,9643302017019,3411994,1,broker,CLIENT_DISCONNECT,0,,type=0 role=0 rc=0
+1796386523-p3-native-baseline,baseline,9643303787999,3411994,1,broker,CLIENT_DISCONNECT,0,,type=0 role=0 rc=0
+1796386523-p3-native-baseline,baseline,9643310207944,3411994,1,broker,IPC_RECEIVE,9643304665437,,type=518 role=3 rc=0
+1796386523-p3-native-baseline,baseline,9643310259581,3411994,1,broker,IPC_REPLY,9643304665437,,type=518 role=3 rc=0
+1796386523-p3-native-baseline,baseline,9643365626801,3411994,1,broker,IPC_RECEIVE,9643365536806,,type=516 role=3 rc=0
+1796386523-p3-native-baseline,baseline,9643365637444,3411994,1,broker,LOCK_WAIT,9643365536806,,wait_ns=18125229 generation=1
+1796386523-p3-native-baseline,baseline,9643383762673,3411994,1,broker,LOCK_ACQUIRE,9643365536806,,wait_ns=18125229 generation=1
+1796386523-p3-native-baseline,baseline,9643383856424,3411994,1,broker,IPC_REPLY,9643365536806,,type=516 role=3 rc=0
+1796386523-p3-native-baseline,baseline,9643566294394,3411994,1,broker,CLIENT_DISCONNECT,0,,type=0 role=0 rc=0
+1796386523-p3-native-baseline,baseline,9643365475314,3411994,4,broker_audit,LOCK_ACQUIRE,1,,trial=1 protocol=0 prio_max=10 cpu_ns=15005517 rc=0
+1796386523-p3-native-baseline,baseline,9643383737644,3411994,4,broker_audit,LOCK_RELEASE,1,,trial=1 protocol=0 prio_max=10 cpu_ns=15005517 rc=0
+1796386523-p3-native-baseline,baseline,9643567096831,3411994,1,broker,CLIENT_DISCONNECT,0,,type=0 role=0 rc=0
+1796386523-p3-native-baseline,baseline,9643597828512,3411994,1,broker,RUN_END,0,,type=0 role=0 rc=0

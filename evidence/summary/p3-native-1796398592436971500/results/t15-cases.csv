@@ -1,0 +1,4 @@
+case,timeout_ns,elapsed_ns,client_rc,reply_len,followup_rc,received,cancelled,stale_rc,late_ret,late_errno,rcvid,child_status,forced_kill,result
+SEND,30000000,30430445,260,0,0,1,0,0,0,0,0,0,0,PASS
+REPLY,30000000,31250043,260,0,0,2,1,3,-1,3,4611686022722355202,0,0,PASS
+EINTR,30000000,4505028,4,0,0,2,1,3,-1,3,4611686022722355202,0,0,PASS

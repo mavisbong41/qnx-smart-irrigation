@@ -1,0 +1,1 @@
+P3-07 resolution trial=1 scenario=contention rpc=0 ipc_us=17081 result=FAIL rc=1

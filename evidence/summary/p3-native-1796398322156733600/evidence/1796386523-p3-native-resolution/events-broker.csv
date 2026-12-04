@@ -1,0 +1,19 @@
+run_id,mode,mono_ns,pid,tid,task,event,job_id,sample_seq,detail
+1796386523-p3-native-resolution,resolution,9646304612909,3584026,1,broker,MUTEX_PROTOCOL,0,,protocol=INHERIT readback=verified audit_prio=10 gate_prio=42
+1796386523-p3-native-resolution,resolution,9646304666239,3584026,1,broker,RUN_START,0,,type=0 role=0 rc=0
+1796386523-p3-native-resolution,resolution,9646304684288,3584026,1,broker,READY,0,,type=0 role=0 rc=0
+1796386523-p3-native-resolution,resolution,9647312984208,3584026,1,broker,CLIENT_DISCONNECT,0,,type=0 role=0 rc=0
+1796386523-p3-native-resolution,resolution,9647314810706,3584026,1,broker,CLIENT_DISCONNECT,0,,type=0 role=0 rc=0
+1796386523-p3-native-resolution,resolution,9647323609230,3584026,1,broker,IPC_RECEIVE,9647316002498,,type=518 role=3 rc=0
+1796386523-p3-native-resolution,resolution,9647323708277,3584026,1,broker,IPC_REPLY,9647316002498,,type=518 role=3 rc=0
+1796386523-p3-native-resolution,resolution,9647376519181,3584026,1,broker,IPC_RECEIVE,9647376440855,,type=515 role=1 rc=0
+1796386523-p3-native-resolution,resolution,9647376535584,3584026,1,broker,IPC_REPLY,9647376440855,,type=515 role=1 rc=0
+1796386523-p3-native-resolution,resolution,9647376627834,3584026,1,broker,IPC_RECEIVE,9647376601815,,type=516 role=3 rc=0
+1796386523-p3-native-resolution,resolution,9647376630065,3584026,1,broker,LOCK_WAIT,9647376601815,,wait_ns=18258339 generation=1
+1796386523-p3-native-resolution,resolution,9647394888404,3584026,1,broker,LOCK_ACQUIRE,9647376601815,,wait_ns=18258339 generation=1
+1796386523-p3-native-resolution,resolution,9647394945528,3584026,1,broker,IPC_REPLY,9647376601815,,type=516 role=3 rc=0
+1796386523-p3-native-resolution,resolution,9647578966306,3584026,1,broker,CLIENT_DISCONNECT,0,,type=0 role=0 rc=0
+1796386523-p3-native-resolution,resolution,9647376419442,3584026,4,broker_audit,LOCK_ACQUIRE,1,,trial=1 protocol=1 prio_max=40 cpu_ns=15015706 rc=0
+1796386523-p3-native-resolution,resolution,9647394877704,3584026,4,broker_audit,LOCK_RELEASE,1,,trial=1 protocol=1 prio_max=40 cpu_ns=15015706 rc=0
+1796386523-p3-native-resolution,resolution,9647579654585,3584026,1,broker,CLIENT_DISCONNECT,0,,type=0 role=0 rc=0
+1796386523-p3-native-resolution,resolution,9647606202194,3584026,1,broker,RUN_END,0,,type=0 role=0 rc=0
