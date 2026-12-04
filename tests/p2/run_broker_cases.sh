@@ -3,7 +3,9 @@
 # target, from a directory holding bin/{ipc_security_broker,p2_control_tests},
 # lib/libcrypto.so.3 (from the SDP) and experiment.conf:
 #
-#   sh run_broker_cases.sh [TRIALS]
+#   sh run_broker_cases.sh [TRIALS] [CASE...]
+#
+# With CASE arguments only those B-* cases run (e.g. under tracelogger).
 #
 # For every case a fresh broker is started in the case's mode with a new run
 # id, so no replay watermark or report history leaks between cases. Private
@@ -15,6 +17,8 @@
 # stdout/stderr, b-results.csv and b-console.txt.
 set -u
 TRIALS=${1:-20}
+[ $# -gt 0 ] && shift
+ONLY=" $* "
 HERE=$(pwd)
 export LD_LIBRARY_PATH="$HERE/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 
@@ -39,6 +43,9 @@ for spec in B-resolution:resolution B-baseline:baseline B-pi_only:pi_only \
             B-resolution-kill:resolution; do
     case_id=${spec%%:*}
     mode=${spec#*:}
+    if [ "$ONLY" != "  " ]; then
+        case "$ONLY" in *" $case_id "*) ;; *) continue ;; esac
+    fi
     run_id="$(date +%s)$$-p2b"
     dir="$HERE/evidence/$run_id"
     mkdir -p "$dir"
