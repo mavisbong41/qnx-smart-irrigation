@@ -127,7 +127,7 @@ Drops are counted and reported (`LOG_DROP`), never silent; check the count in ev
 | P2-08 | `stress.c` | one-core target M4-STRESS PASS (50 ms budget -> 50.001 ms thread CPU) |
 | P2-09 | `run_experiment.sh`, `harness.c`, `analyze_run.py`, `summarize_trials.py` | analyzer: 6 unit tests pass; runner + collect + analyze verified on target with placeholder processes (no experiment data yet) |
 | P2-10 | `rta.py`, `timing_analysis.md`, `tests/p2/p2_control_tests.c`, `p2ctl_crosscheck.py` | analytical bound plus component measurements (cross-checked from raw logs); baseline/PI comparison needs P3-07 |
-| P2-11 | `docs/literature/P2.md` | template; requires the member's own reading |
+| P2-11 | `docs/literature/P2.md` | notes on Al Arafat et al. 2024, Becker et al. 2023 and PASAN 2021 written from the full texts with page references; reading dates and annotations to be added by the P2 member |
 | T25 | `p2_tests.c` isolated lock-cycle child | one-core target PASS |
 
 Evidence with P3's real broker: `evidence/summary/p2broker-20261205/`.
