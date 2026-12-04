@@ -1,0 +1,8 @@
+{
+  "source_commit": "f64cb2dc8270ac8eaeefda4d6483893f3a696174",
+  "native_tests": "NOT RUN",
+  "files": {
+    "bin/ipc_security_broker": "f405d92bba007651a5d903e8b6fe73ad38d9c101bbcdd100a4651b44ad9b5e53",
+    "bin/qnx_tests": "458cee16147ef58760de1ea45c863a8da067735a3d6634cbedeb5673bccb7bd5"
+  }
+}

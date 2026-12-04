@@ -1,0 +1,10 @@
+{
+  "base_commit": "f64cb2dc8270ac8eaeefda4d6483893f3a696174",
+  "modified_source_sha256": {
+    "src/common/ipc_client.c": "4e1d5e0b2570639ebc6d2dfd44e6a61ea97bfce79dc44228ae70985556d36945"
+  },
+  "binaries": {
+    "ipc_security_broker": "f35e43b3d2410b05460dac4cc7116d21e107863970a51c432a00a1d96d80872c",
+    "qnx_tests": "02b2f63930368997f7277e7e4038537e5b4bfae065d25160a6b7041299f39f23"
+  }
+}

@@ -51,6 +51,12 @@ length convention. The QNX API allows an application-defined native reply status
 The receiver owns all broker state, so ordinary operations need no contended
 mutex. It does not defer requests to workers. There is one live authenticated
 connection per client role, matching v1's single logical sender assumption.
+After `name_open` discovers the named server, the client uses `ConnectServerInfo`
+and `ConnectAttach` with `_NTO_COF_NOSHARE|_NTO_COF_CLOEXEC` for a separate side
+channel per role, verifies the flag, and closes the discovery connection. This
+prevents QNX's kernel connection sharing from conflating TELEMETRY/TEST clients
+in the same process. `ipc_close` detaches this private connection. Native tests
+exposed the original sharing bug; the failed and corrected runs are both saved.
 Disconnect clears the connection and event but not that role's replay watermark.
 Clients choose sequence IDs from monotonic nanoseconds and increment on ties;
 opening a fresh client later in the same boot continues increasing IDs. Restarting
@@ -100,6 +106,35 @@ MSYS `mkdir`; invoking the host executables avoids its Unix shell test loop.
 
 ## Isolated native P3 test run
 
+### Verified one-command workflow on this PC
+
+The existing `vm1` runs QNX 8.0 at `192.168.56.101` on the VirtualBox host-only
+network. Its qconn development service is reachable at port 8000. SSH is reachable
+but rejected the supplied key for `qnxuser`; SSH access was not changed. The
+working route is the official QNX GDB/qconn workflow, not SSH.
+
+From Windows PowerShell in the repository:
+
+```powershell
+python host/run_p3_tests.py --target 192.168.56.101
+```
+
+This builds, makes fresh private role keys under ignored `build/`, uploads the
+two test binaries and SDK `libcrypto.so.3` into a fresh `/tmp/irrigation-p3-*`
+directory, then runs the broker/tests as `qnxuser` (UID/GID 1000). It does not
+change SSH settings or install a system library. It stops the broker, flushes
+logs, collects an archive without keys, and writes actual evidence under
+`evidence/summary/p3-native-<timestamp>/`. The SDK defaults to
+`C:/Users/yushan/qnx800`; override with `--sdp` when needed. The target must have
+the existing `qnxuser` account and development qconn service enabled.
+
+The VM currently has two vCPUs: these are functional P3 probes, not the final
+single-core priority-inversion/deadline experiment. T15 is still BLOCKED. The
+underlying QNX test suite therefore exits 1 despite zero FAIL results; the runner
+prints this incomplete status and preserves the original suite exit code.
+
+### Alternative SSH workflow (requires a working authorized SSH login)
+
 1. Boot the existing QNX VM. Obtain the target IP/SSH port and authorized username
    from the actual VM/Momentics setup; do not assume P2's target address.
 2. Build as above. On the host, generate private role keys:
@@ -145,8 +180,17 @@ MSYS `mkdir`; invoking the host executables avoids its Unix shell test loop.
   refusal; temporary generated keys were deleted after verification.
 - QNX SDP 8.0 x86_64: all four binaries cross-built with Wall/Wextra/Werror.
   This includes compiling A/B/telemetry placeholders; it is not integration proof.
-- Native QNX execution: NOT RUN. No running VM was listed by VBoxManage. No
-  target address/SSH details were supplied. No profiler traces were collected.
+- Native QNX execution on 2026-12-04: five cases PASS, zero FAIL, one BLOCKED
+  after the connection-isolation fix. T10 reports a verified 72-byte snapshot;
+  T11-HMAC passes the RFC vector; T11-T12 passes the implemented rejection cases;
+  T13 delivers a registered event after ACK and a subsequent query; T14 completes
+  three disconnect/reconnect cycles. T15 remains BLOCKED. No `.kev` collected.
+  Full acceptance includes further negative/timeout/integration tests; individual
+  passing probes do not close the entire P3/G0 gates.
+- Evidence: `evidence/summary/p3-native-20261204/attempt-01` preserves the two
+  initial failures; `attempt-02` preserves the corrected run and source patch.
+  `evidence/summary/p3-native-1796390725757264100/` is the separately verified
+  reusable-runner result, with source/binary hashes, config, target UID and logs.
 - Integration with P2: NOT RUN. P2's cached branch was inspected for report
   compatibility (including boot pump seq=0); it was not merged or modified.
 
@@ -156,6 +200,8 @@ MSYS `mkdir`; invoking the host executables avoids its Unix shell test loop.
 - [TimerTimeout](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/t/timertimeout.html)
 - [MsgRegisterEvent](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/m/msgregisterevent.html)
 - [MsgDeliverEvent](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/m/msgdeliverevent.html)
+- [Official GDB/qconn deployment](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.prog/topic/devel_Debug_session.html)
+- [ConnectAttach connection sharing](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/c/connectattach.html)
 
 Actual installed SDP headers were also checked for receive-ID width, event and
 message signatures. AI assistance (Codex) was used for this implementation and

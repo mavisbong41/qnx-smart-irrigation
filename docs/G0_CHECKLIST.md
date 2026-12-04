@@ -11,8 +11,8 @@ is git-ignored until curated). Do not tick an item without actual target evidenc
 | 4 | `make all` on fresh clone of `main` (placeholders build) | all | NOT DONE | |
 | 5 | `qnx_tests g0 --out g0-results.csv` on target, all automatic probes PASS | all | NOT DONE | |
 | 6 | UDP target -> host received (`IRR_HOST_ADDR`/`IRR_HOST_PORT`), host address verified, `config/experiment.conf` updated | P3 | NOT DONE | |
-| 7 | Crypto library on target (HMAC-SHA256 known vector), link flag added to `QNX_LDLIBS` | P3 | NOT DONE | |
-| 8 | `MsgRegisterEvent` / `MsgDeliverEvent` probe | P3 | NOT DONE | |
+| 7 | Crypto library on target (HMAC-SHA256 known vector), link flag added to `QNX_LDLIBS` | P3 | DONE (P3 probe) | 2026-12-04 actual QNX RFC vector PASS as qnxuser; libcrypto deployed to private app directory, Makefile links -lcrypto; evidence/summary/p3-native-20261204/attempt-02/results/p3-results.csv |
+| 8 | `MsgRegisterEvent` / `MsgDeliverEvent` probe | P3 | DONE (P3 probe) | 2026-12-04 native event after ACK and query PASS as qnxuser; evidence/summary/p3-native-20261204/attempt-02/results/p3-results.csv |
 | 9 | Kernel trace captured (`tracelogger` or IDE) and `.kev` opened in System Profiler | all | NOT DONE | |
 | 10 | All three owners reviewed `include/irrigation/*.h` and `config/experiment.conf`; tag `contract-v1` | all | NOT DONE | |
 

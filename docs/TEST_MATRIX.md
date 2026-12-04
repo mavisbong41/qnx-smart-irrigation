@@ -17,12 +17,12 @@ separately and never count as the QNX verdict.
 | T07 | FR04/05 | Stale latch, local safe OFF by 100 ms after onset; task deadlines separately | P2 | NOT RUN | | | |
 | T08 | FR05 | Three distinct fresh valid samples recover; duplicates/invalid do not; no stale ON race | P2 | NOT RUN | | | |
 | T09 | FR04 | Real FIFO priorities, condition wait, timer and preemption visible | P2 | NOT RUN | | | |
-| T10 | FR06 | Native PING, sensor/pump reports, snapshot, signed response | P3 | NOT RUN | | | |
-| T11 | FR07 | HMAC known vector, corruption/wrong key rejected, no state mutation | P3 | NOT RUN | | | |
-| T12 | FR07 | Unauthorized command, replay, old nonce/timestamp, invalid range/size/version rejected | P3 | NOT RUN | | | |
-| T13 | FR08 | Registered event delivered and received, query confirms state | P3 | NOT RUN | | | |
-| T14 | FR08 | Disconnect/reconnect cleanup, no stale subscription or crash | P3 | NOT RUN | | | |
-| T15 | FR08/11 | SEND/REPLY timeout, unblock, late reply, bounded cleanup; actual return codes | P3 | NOT RUN | | | |
+| T10 | FR06 | Native PING, sensor/pump reports, snapshot, signed response | P3 | PASS | 2026-12-04 qnxuser: authenticated PING/reports and exact 72-byte snapshot PASS after private role-connection fix | evidence/summary/p3-native-20261204/attempt-02/results/p3-results.csv | test_ipc_protocol: 187 checks PASS |
+| T11 | FR07 | HMAC known vector, corruption/wrong key rejected, no state mutation | P3 | BLOCKED | Native RFC vector and tamper rejection PASS; full wrong-key/no-state-mutation target acceptance still pending | evidence/summary/p3-native-20261204/attempt-02/results/p3-results.csv | test_ipc_protocol: vector/wrong-key/tamper/state checks PASS |
+| T12 | FR07 | Unauthorized command, replay, old nonce/timestamp, invalid range/size/version rejected | P3 | BLOCKED | Native implemented replay/truncation/expiry/nonce/permission/range cases PASS; remaining oversize/version/future-time and full negative matrix pending | evidence/summary/p3-native-20261204/attempt-02/results/p3-results.csv | test_ipc_protocol: protocol/policy checks PASS |
+| T13 | FR08 | Registered event delivered and received, query confirms state | P3 | PASS | Native registered event received after ACK and a subsequent authenticated snapshot query; rc=0 | evidence/summary/p3-native-20261204/attempt-02/results/p3-results.csv | |
+| T14 | FR08 | Disconnect/reconnect cleanup, no stale subscription or crash | P3 | BLOCKED | Three native reconnect cycles PASS; full stale-subscription/reconnect negative checks pending | evidence/summary/p3-native-20261204/attempt-02/results/p3-results.csv | |
+| T15 | FR08/11 | SEND/REPLY timeout, unblock, late reply, bounded cleanup; actual return codes | P3 | BLOCKED | Controlled stalls/cancellation scenario not implemented or verified; suite preserves BLOCKED, not PASS | evidence/summary/p3-native-20261204/attempt-02/results/p3-results.csv | |
 | T16 | FR11/12 | Baseline: low owner, high server waiter, medium preemption, blocked client, deadline miss reproduced | P2/P3 | NOT RUN | | | |
 | T17 | FR11/12 | PI-only same contention, actual inheritance and comparison | P2/P3 | NOT RUN | | | |
 | T18 | FR11/12 | IPC-only local safety, bounded IPC, remaining contention measured | P2/P3 | NOT RUN | | | |

@@ -40,7 +40,8 @@ int ipc_open(ipc_client_t **out, uint16_t role, const run_config_t *cfg)
 {
     ipc_client_t *c;
     uint64_t to;
-    int rc;
+    int rc, named_coid=-1;
+    struct _server_info server;
     char log_tag[48];
     static const char *tags[]={NULL,"ipc-edge","ipc-telemetry","ipc-test"};
     if (!out) return EINVAL;
@@ -61,10 +62,31 @@ int ipc_open(ipc_client_t **out, uint16_t role, const run_config_t *cfg)
     if (TimerTimeout(CLOCK_MONOTONIC,_NTO_TIMEOUT_SEND|_NTO_TIMEOUT_REPLY,NULL,&to,NULL)==-1) {
         rc=errno; goto fail_lock;
     }
-    c->coid=name_open(IRR_BROKER_NAME,0);
-    rc=c->coid==-1 ? errno : 0;
+    named_coid=name_open(IRR_BROKER_NAME,_NAME_FLAG_COF_CLOEXEC);
+    rc=named_coid==-1 ? errno : 0;
     (void)TimerTimeout(CLOCK_MONOTONIC,0,NULL,NULL,NULL);
     if (rc) goto fail_lock;
+    /* Named discovery can share a server-side connection between different
+     * clients in this process (e.g. TELEMETRY and TEST_HARNESS). Give each
+     * authenticated role its own non-shared side channel so role binding and
+     * disconnect/event lifetime remain independent. */
+    if (ConnectServerInfo(0,named_coid,&server)!=named_coid) {
+        rc=errno ? errno : ESRCH;
+    } else {
+        c->coid=ConnectAttach(server.nd,server.pid,server.chid,_NTO_SIDE_CHANNEL,
+                              _NTO_COF_NOSHARE|_NTO_COF_CLOEXEC);
+        if (c->coid==-1) rc=errno;
+    }
+    (void)name_close(named_coid);
+    if (rc) goto fail_lock;
+    {
+        int flags=ConnectFlags(0,c->coid,0,0);
+        if (flags==-1 || !(flags&_NTO_COF_NOSHARE)) {
+            rc=flags==-1 ? errno : ENOTSUP;
+            (void)ConnectDetach(c->coid);
+            goto fail_lock;
+        }
+    }
     *out=c;
     return 0;
 fail_lock:
@@ -81,7 +103,7 @@ void ipc_close(ipc_client_t *c)
     if (!c) return;
     /* Caller stops and joins its users first; close cannot overlap a request. */
     if (c->have_event) (void)MsgUnregisterEvent(&c->event);
-    if (c->coid!=-1) (void)name_close(c->coid);
+    if (c->coid!=-1) (void)ConnectDetach(c->coid);
     evlog_close(c->log);
     pthread_mutex_destroy(&c->lock);
     OPENSSL_cleanse(c->key,sizeof c->key);
