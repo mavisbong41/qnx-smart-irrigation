@@ -92,7 +92,15 @@ P2CTL_ALL := tests/p2/p2_control_tests.c tests/p2/sensor_double.c $(COMMON_SRCS)
 $(QNX_OUT)/p2_control_tests: $(P2CTL_ALL) $(IPC_HEADERS) tests/p2/sensor_double.h | $(QNX_OUT)
 	$(QCC) $(QNX_CFLAGS) -o $@ $(P2CTL_ALL) $(QNX_LDLIBS)
 
-test-qnx: $(QNX_OUT)/qnx_tests $(QNX_OUT)/p3_timeout_peer $(QNX_OUT)/p2_control_tests
+# P2 test-only load/fault driver for the integrated P1+P2+P3 run
+# (tests/integration/run_integrated.sh). Never part of the product processes.
+M4LOAD_ALL := tests/integration/m4_load_main.c $(COMMON_SRCS) $(STRESS_SRCS)
+
+$(QNX_OUT)/m4_load: $(M4LOAD_ALL) $(IPC_HEADERS) | $(QNX_OUT)
+	$(QCC) $(QNX_CFLAGS) -o $@ $(M4LOAD_ALL) $(QNX_LDLIBS)
+
+test-qnx: $(QNX_OUT)/qnx_tests $(QNX_OUT)/p3_timeout_peer $(QNX_OUT)/p2_control_tests \
+          $(QNX_OUT)/m4_load
 
 $(HOST_OUT)/%$(EXE): tests/unit/%.c $(HOST_LIB_SRCS) $(IPC_HEADERS) | $(HOST_OUT)
 	$(HOSTCC) $(HOST_CFLAGS) -o $@ $< $(HOST_LIB_SRCS) $(HOST_LDLIBS)
