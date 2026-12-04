@@ -11,7 +11,7 @@ x86_64 on 2026-12-03 (`evidence/summary/target-20261203/`). The one-core rerun i
 PASS, and all six `qnx_tests p2` probes PASS. G0 remains BLOCKED on host UDP,
 P3 crypto/event and kernel trace review. `tracelogger` as `qnxuser` returned
 `tracelog_start: Operation not permitted`, so no `.kev` was captured. The integrated
-three-process experiment is still blocked on the P1 sensor and P3 IPC/broker.
+three-process experiment was later run on 2026-12-05 (`evidence/summary/integrated-20261205/`).
 The test binary in that evidence folder was built from commit `693ce7d` before
 the subsequent log-format warning fixes. A later `qcc` rebuild of the changed
 P2 files completed without warnings, and `postfix/` contains a second target
@@ -117,21 +117,25 @@ Drops are counted and reported (`LOG_DROP`), never silent; check the count in ev
 
 | ID | Implementation | Verification so far |
 |---|---|---|
-| P2-01 | `edge_main.c` | qcc build; target smoke run starts, logs `SETUP_FAIL sensor_create rc=89` (P1 placeholder) and exits 4 as designed |
+| P2-01 | `edge_main.c` | qcc build; with P1's sensor merged, the integrated run starts sensor + control + P3 client and exits 0 in 90/90 trials (`integrated-20261205`) |
 | P2-02 | `pump_core.c` | earlier host: 77 checks pass; one-core target T06 PASS |
-| P2-03 | `control.c` FIFO threads, readback, timer/pulse watchdog, cond actuator | one-core target T09a/T09b PASS (probe level); component run: real threads, health 0, 0 watchdog/actuator misses under M4 load; kernel trace shows FIFO priorities, timer-pulse release and preemption of the burn (T09 PASS); integrated run needs P1 |
+| P2-03 | `control.c` FIFO threads, readback, timer/pulse watchdog, cond actuator | one-core target T09a/T09b PASS (probe level); component run: real threads, health 0, 0 watchdog/actuator misses under M4 load; kernel trace shows FIFO priorities, timer-pulse release and preemption of the burn (T09 PASS); integrated run: 0 actuator misses in 90 trials |
 | P2-04 | baseline reserve + unbounded broker call | with P3's broker: live broker OFF <= 10.6 ms after onset (20/20); stalled broker reproduces the CP2 miss 20/20 (pump ON for the whole 500 ms stall). CP1 chain needs P3-07 |
-| P2-05 | local OFF + queued bounded notification | component runs: OFF <= 11.6 ms after onset with the broker unavailable, live, stalled (SIGSTOP) or killed (SIGKILL), 20 trials each; stalled-broker notifications time out at 30 ms without touching the watchdog. Integrated T07 needs P1 |
+| P2-05 | local OFF + queued bounded notification | component runs: OFF <= 11.6 ms after onset with the broker unavailable, live, stalled (SIGSTOP) or killed (SIGKILL), 20 trials each; stalled-broker notifications time out at 30 ms without touching the watchdog. Integrated T07 PASS: OFF <= 10.6 ms with the P1 sensor |
 | P2-06 | PI on edge locks; NONE/INHERIT mode selection | pi_only against P3's broker: live OFF <= 10.5 ms; stalled broker misses like baseline (PI does not bound a stalled server). Inheritance effect needs the broker mutex (P3-07); T17 comparison NOT RUN |
-| P2-07 | 3 distinct fresh samples recovery | host checks pass; one-core target T08 logic PASS; component T08-C recovery and 40-cycle stale-threshold race PASS (0 invariant violations); integrated check needs P1 |
+| P2-07 | 3 distinct fresh samples recovery | host checks pass; one-core target T08 logic PASS; component T08-C recovery and 40-cycle stale-threshold race PASS (0 invariant violations); integrated: RECOVERY after P1 dropout in 80/80 fault trials |
 | P2-08 | `stress.c` | one-core target M4-STRESS PASS (50 ms budget -> 50.001 ms thread CPU) |
-| P2-09 | `run_experiment.sh`, `harness.c`, `analyze_run.py`, `summarize_trials.py` | analyzer: 6 unit tests pass; runner + collect + analyze verified on target with placeholder processes (no experiment data yet) |
+| P2-09 | `run_experiment.sh`, `harness.c`, `analyze_run.py`, `summarize_trials.py`, `tests/integration/` (`m4_load`, `run_integrated.sh`), `integrated_check.py` | integrated P1+P2+P3 run 90/90 PASS (`integrated-20261205`); `harness.c` CP1 path waits on P3-07 and P3-09 |
 | P2-10 | `rta.py`, `timing_analysis.md`, `tests/p2/p2_control_tests.c`, `p2ctl_crosscheck.py` | analytical bound plus component measurements (cross-checked from raw logs); baseline/PI comparison needs P3-07 |
 | P2-11 | `docs/literature/P2.md` | notes on Al Arafat et al. 2024, Becker et al. 2023 and PASAN 2021 written from the full texts with page references; reading dates and annotations to be added by the P2 member |
 | T25 | `p2_tests.c` isolated lock-cycle child | one-core target PASS |
 
 Evidence with P3's real broker: `evidence/summary/p2broker-20261205/`.
 
-Integration still needed: real P1 sensor module and wiring P3's IPC client into
-`irrigation_edge` (its client hooks are still placeholders returning ENOSYS, so `irrigation_edge` exits with code 4 at
-`sensor_create`), P3's telemetry `main` calling `stress_*`/`harness_*`, and the G0 gate.
+Integrated run (2026-12-05, `evidence/summary/integrated-20261205/`): real broker +
+`irrigation_edge` (P1 sensor, P2 control, P3 client) + P2's test-only `m4_load`
+(`tests/integration/`), 9 cases x 10 trials, `scripts/integrated_check.py` PASS 90/90.
+Local-OFF modes switch OFF <= 10.6 ms after the P1 stale onset under the M4 burn,
+also with the broker stalled or killed; baseline/pi_only with a stalled broker
+reproduce the CP2 miss (500.4..502.4 ms). Still open: CP1 needs P3-07
+(`TEST_ARM_CONTENTION`), telemetry `main` (P3-09) is a placeholder, and the G0 gate.
