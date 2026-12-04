@@ -1,0 +1,18 @@
+{
+  "base_commit": "f64cb2dc8270ac8eaeefda4d6483893f3a696174",
+  "target": "192.168.56.101",
+  "qconn_port": 8000,
+  "remote_directory": "/tmp/irrigation-p3-1796390725757264100",
+  "source_sha256": {
+    "src/common/ipc_client.c": "4e1d5e0b2570639ebc6d2dfd44e6a61ea97bfce79dc44228ae70985556d36945",
+    "src/common/ipc_protocol_core.c": "b72d324898bd189deb4f36e826361278b441d94c5020905cf10fd7bf0de01731",
+    "src/broker/broker_main.c": "084f4539199b46e72be0d62c6fc85fa03e7324d12677c27ef8330fcd3656ab53",
+    "tests/qnx/p3_tests.c": "ec2a6b359713d1b3e5fcabd49c9d2ec6d96336c19c9bcab5acbe70e8d35c7471",
+    "host/run_p3_tests.py": "8d2f43a100547ea878ea048781e82593860d658e44ecfeb48eb2b87a7388ce48"
+  },
+  "binary_sha256": {
+    "ipc_security_broker": "f35e43b3d2410b05460dac4cc7116d21e107863970a51c432a00a1d96d80872c",
+    "qnx_tests": "02b2f63930368997f7277e7e4038537e5b4bfae065d25160a6b7041299f39f23"
+  },
+  "crypto_runtime_sha256": "d7781535f2e487683f501e77c2719e50641a7851e864285027321a04297ec87b"
+}

@@ -1,0 +1,10 @@
+Thu Dec  3 15:26:17 GMT 2026
+QNX SmartIrrigation-QNX 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+CPU:X86_64 Release:8.0.0  FreeMem:855MB/1023MB BootTime:Dec 03 15:21:24 UTC 2026
+Processes: 5, Threads: 5
+Processor1: 590510 Intel 686 F6M154S3 2112MHz FPU 
+Header size=0x000000f0, Total Size=0x000008d8, Version=2.0, #Cpu=1, Type=4352
+626963284 221688 bin/qnx_tests
+uid=1000(qnxuser) gid=1000(qnxuser) groups=1000(qnxuser)
+-r-xr-xr-x  1 root root 24760 2026-12-03 11:51 /system/bin/tracelogger
+tracelogger: tracelog_start: Operation not permitted

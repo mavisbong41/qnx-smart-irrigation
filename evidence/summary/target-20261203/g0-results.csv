@@ -1,0 +1,11 @@
+suite,id,name,verdict,observed
+g0,G0-01,monotonic clock resolution,PASS,CLOCK_MONOTONIC res_ns=1000000
+g0,G0-02,SCHED_FIFO priority readback,PASS,want=40 got=40 verify_rc=0
+g0,G0-03,mutex NONE vs INHERIT real effect,PASS,low owner max effective prio: NONE=10 INHERIT=40 (low=10 high=40)
+g0,G0-04,periodic timer_create + pulse,PASS,pulses=50/50 period_ms=20 release_latency_us mean=1334 max=6219
+g0,G0-05,native IPC ping,PASS,name_attach/name_open/MsgSend/MsgReply ok reply=42 rtt_us=6
+g0,G0-06,TimerTimeout send/reply,PASS,TimerTimeout 30ms: cooperative server errno=260 elapsed_us=31491; non-cooperative server errno=0 elapsed_us=205321
+g0,G0-07,monotonic condvar,PASS,CLOCK_MONOTONIC condvar rc=260 waited_us=21545 (target 20000)
+g0,G0-08,thread CPU clock,PASS,busy 5ms wall -> thread cpu_us=4962
+g0,G0-09,UDP target to host,BLOCKED,set IRR_HOST_ADDR and IRR_HOST_PORT; confirm receipt on host manually
+g0,G0-10,manual checks,BLOCKED,manual: crypto/HMAC probe (P3); MsgRegisterEvent probe (P3); .kev capture and open in System Profiler (all)

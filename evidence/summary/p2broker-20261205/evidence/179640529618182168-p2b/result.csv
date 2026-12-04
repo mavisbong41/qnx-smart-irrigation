@@ -1,0 +1,2 @@
+suite,id,name,verdict,observed
+p2ctl,B-pi_only-stall,CP2: broker frozen, watchdog blocked, deadline miss reproduced,PASS,mode=pi_only broker=P3 inject=SIGSTOP trials=20 ok=20 deadline_miss_reproduced=20 hold_ms=500 onset_to_OFF_us min=500740 median=501259 p95=502266 max=502547 limit_us=100000 (nearest-rank; M4 burn 180000 us at prio 20 overlapping onset); health=0 wd_jobs=940 wd_miss=480 act_jobs=596 act_miss=0 notify_sent=187 notify_failed=0 notify_timeouts=0 log_drop=0 crit_drop=0 monitor_polls=7718 stale_on_violations=2351

@@ -1,0 +1,2 @@
+suite,id,name,verdict,observed
+p2ctl,B-resolution-stall,T21: broker frozen over onset, local OFF within deadline,PASS,mode=resolution broker=P3 inject=SIGSTOP trials=3 ok=3 onset_to_OFF_us min=9588 median=9594 p95=10785 max=10785 limit_us=100000 (nearest-rank; M4 burn 180000 us at prio 20 overlapping onset); health=0 wd_jobs=180 wd_miss=0 act_jobs=108 act_miss=0 notify_sent=26 notify_failed=12 notify_timeouts=12 log_drop=0 crit_drop=0 monitor_polls=940 stale_on_violations=0

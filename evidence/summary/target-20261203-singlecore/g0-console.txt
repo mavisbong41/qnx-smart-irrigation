@@ -1,0 +1,11 @@
+RESULT,g0,G0-01,PASS,CLOCK_MONOTONIC res_ns=1000000
+RESULT,g0,G0-02,PASS,want=40 got=40 verify_rc=0
+RESULT,g0,G0-03,PASS,low owner max effective prio: NONE=10 INHERIT=40 (low=10 high=40)
+RESULT,g0,G0-04,PASS,pulses=50/50 period_ms=20 release_latency_us mean=1407 max=2722
+RESULT,g0,G0-05,PASS,name_attach/name_open/MsgSend/MsgReply ok reply=42 rtt_us=44
+RESULT,g0,G0-06,PASS,TimerTimeout 30ms: cooperative server errno=260 elapsed_us=31462; non-cooperative server errno=0 elapsed_us=200729
+RESULT,g0,G0-07,PASS,CLOCK_MONOTONIC condvar rc=260 waited_us=20942 (target 20000)
+RESULT,g0,G0-08,PASS,busy 5ms wall -> thread cpu_us=4969
+RESULT,g0,G0-09,BLOCKED,set IRR_HOST_ADDR and IRR_HOST_PORT; confirm receipt on host manually
+RESULT,g0,G0-10,BLOCKED,manual: crypto/HMAC probe (P3); MsgRegisterEvent probe (P3); .kev capture and open in System Profiler (all)
+qnx_tests: 10 run, 2 not PASS

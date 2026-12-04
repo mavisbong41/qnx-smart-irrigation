@@ -1,0 +1,9 @@
+RESULT,p2,T06,PASS,boot OFF; 2001 OFF; 2000 ON; 7999 ON; 8000 OFF; failures=0
+RESULT,p2,T08,PASS,latch on stale; duplicate/invalid do not recover; 3 distinct recover; failures=0
+RESULT,p2,T09a,PASS,40->40 38->38 32->32 31->31 20->20 8->8 42->42 
+RESULT,p2,T09b,PASS,prio-40 timer jobs=25/25 while prio-20 busy; max release latency_us=1630
+RESULT,p2,M4-STRESS,PASS,budget_us=50000 cpu_us=50001 wall_us=50186 rc=0
+T25 cycle: A->B timed_out=0 wait_us=201233; B->A timed_out=1 wait_us=201199
+T25 ordered: 2x1000 A->B acquisitions completed
+RESULT,p2,T25,PASS,isolated child exit=0 (see child stdout for wait times)
+qnx_tests: 6 run, 0 not PASS

@@ -1,0 +1,7 @@
+suite,id,name,verdict,observed
+p2,T06,pump boundaries (target build),PASS,boot OFF; 2001 OFF; 2000 ON; 7999 ON; 8000 OFF; failures=0
+p2,T08,latch and recovery (target build),PASS,latch on stale; duplicate/invalid do not recover; 3 distinct recover; failures=0
+p2,T09a,FIFO priority readback for P2 threads,PASS,40->40 38->38 32->32 31->31 20->20 8->8 42->42 
+p2,T09b,prio-40 timer preempts prio-20 busy thread,PASS,prio-40 timer jobs=25/25 while prio-20 busy; max release latency_us=982
+p2,M4-STRESS,stress worker CPU budget,PASS,budget_us=50000 cpu_us=50005 wall_us=50316 rc=0
+p2,T25,isolated bounded lock-cycle diagnostic,PASS,isolated child exit=0 (see child stdout for wait times)

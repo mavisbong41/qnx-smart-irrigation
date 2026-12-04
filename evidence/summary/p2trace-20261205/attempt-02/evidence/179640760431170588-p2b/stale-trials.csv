@@ -1,0 +1,4 @@
+mode,trial,last_valid_ns,stale_onset_ns,off_ns,onset_to_off_ns,outcome,detail
+baseline,0,4810389626647,4810739626647,4811240821806,501195159,OK,case=b-baseline-stall inject=1 signal_rc=0 fault_seen_after_us=10583 broker_threads=2 state=2 reason=3 at_deadline_state=1 at_deadline_flags=6 resumed_ns=4811240684135 stress_rc=0/0 stress_cpu_ns=180005450 stress_wall_ns=189001383
+baseline,1,4811789714021,4812139714021,4812640821431,501107410,OK,case=b-baseline-stall inject=1 signal_rc=0 fault_seen_after_us=53923 broker_threads=2 state=2 reason=3 at_deadline_state=1 at_deadline_flags=6 resumed_ns=4812640655279 stress_rc=0/0 stress_cpu_ns=180001331 stress_wall_ns=185391791
+baseline,2,4813189618065,4813539618065,4814040595774,500977709,OK,case=b-baseline-stall inject=1 signal_rc=0 fault_seen_after_us=50962 broker_threads=2 state=2 reason=3 at_deadline_state=1 at_deadline_flags=6 resumed_ns=4814040511084 stress_rc=0/0 stress_cpu_ns=180000968 stress_wall_ns=186067350

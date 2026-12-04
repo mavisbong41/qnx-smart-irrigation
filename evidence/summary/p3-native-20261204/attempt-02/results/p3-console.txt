@@ -1,0 +1,7 @@
+RESULT,p3,T10,PASS,authenticated native PING/report/snapshot rc=0 reply_len=72
+RESULT,p3,T11-HMAC,PASS,QNX libcrypto RFC4231 case1 rc=0
+RESULT,p3,T11-T12,PASS,native replay/tamper/truncation/expiry/nonce/permission/range failures=0
+RESULT,p3,T13,PASS,MsgRegisterEvent/MsgDeliverEvent after ACK and subsequent query rc=0
+RESULT,p3,T14,PASS,three native disconnect/reconnect cycles rc=0
+RESULT,p3,T15,BLOCKED,NOT VERIFIED: controlled SEND/REPLY stalls/cancellation require dedicated target run; P3-07 contention pending
+qnx_tests: 6 run, 1 not PASS
