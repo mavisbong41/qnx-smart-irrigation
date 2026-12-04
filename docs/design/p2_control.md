@@ -2,7 +2,8 @@
 
 Owner: P2 (B). Scope: `src/edge/control/`, `src/stress/`, `scripts/run_experiment.sh`,
 `scripts/analyze_run.py`, `scripts/summarize_trials.py`, `scripts/rta.py`,
-`tests/qnx/p2_tests.c`, `tests/unit/test_pump_core.c`, `tests/unit/test_analyze_run.py`.
+`tests/qnx/p2_tests.c`, `tests/p2/` (control component tests and sensor test double),
+`scripts/p2ctl_crosscheck.py`, `tests/unit/test_pump_core.c`, `tests/unit/test_analyze_run.py`.
 
 Status: built with `qcc` (SDP 8.0) and the P2 target suite run on QNX 8.0
 x86_64 on 2026-12-03 (`evidence/summary/target-20261203/`). The one-core rerun is in
@@ -16,6 +17,14 @@ the subsequent log-format warning fixes. A later `qcc` rebuild of the changed
 P2 files completed without warnings, and `postfix/` contains a second target
 rerun: G0-01..08 PASS, G0-09/10 BLOCKED, and all six P2 probes PASS.
 Do not treat the probe runs as integrated safety timing evidence.
+
+A component run on the same one-core VM (2026-12-05,
+`evidence/summary/p2ctl-20261205/attempt-02/`) drives the real control threads
+and the prio-20 M4 worker with a scripted sensor TEST DOUBLE and no broker
+client: in resolution, ipc_only and normal, 20/20 stale trials each latched OFF
+at most 11.1 ms after onset with the 180 ms burn overlapping onset; recovery,
+a stale-threshold race and shutdown also PASS. This closes P2's own safety path
+at component level; it does not replace the integrated run.
 
 ## 1. Task inventory (all SCHED_FIFO, priority read back at thread start)
 
@@ -110,14 +119,14 @@ Drops are counted and reported (`LOG_DROP`), never silent; check the count in ev
 |---|---|---|
 | P2-01 | `edge_main.c` | qcc build; target smoke run starts, logs `SETUP_FAIL sensor_create rc=89` (P1 placeholder) and exits 4 as designed |
 | P2-02 | `pump_core.c` | earlier host: 77 checks pass; one-core target T06 PASS |
-| P2-03 | `control.c` FIFO threads, readback, timer/pulse watchdog, cond actuator | one-core target T09a/T09b PASS (probe level); integrated run and kernel trace blocked |
+| P2-03 | `control.c` FIFO threads, readback, timer/pulse watchdog, cond actuator | one-core target T09a/T09b PASS (probe level); component run: real threads, health 0, 0 watchdog/actuator misses under M4 load; integrated run and kernel trace blocked |
 | P2-04 | baseline reserve + unbounded broker call | needs P3 broker; T16 NOT RUN |
-| P2-05 | local OFF + queued bounded notification | T07, T21 NOT RUN |
+| P2-05 | local OFF + queued bounded notification | component run: T07-C 60/60 trials OFF <= 11.1 ms after onset with the broker unavailable (T21 partial); stalled broker and integrated T07 need P1/P3 |
 | P2-06 | PI on edge locks; NONE/INHERIT mode selection | effect needs broker mutex (P3-07); T17 NOT RUN |
-| P2-07 | 3 distinct fresh samples recovery | earlier host checks pass; one-core target T08 logic PASS; race check blocked on P1 |
+| P2-07 | 3 distinct fresh samples recovery | host checks pass; one-core target T08 logic PASS; component T08-C recovery and 40-cycle stale-threshold race PASS (0 invariant violations); integrated check needs P1 |
 | P2-08 | `stress.c` | one-core target M4-STRESS PASS (50 ms budget -> 50.001 ms thread CPU) |
 | P2-09 | `run_experiment.sh`, `harness.c`, `analyze_run.py`, `summarize_trials.py` | analyzer: 6 unit tests pass; runner + collect + analyze verified on target with placeholder processes (no experiment data yet) |
-| P2-10 | `rta.py`, `timing_analysis.md` | analytical only |
+| P2-10 | `rta.py`, `timing_analysis.md`, `tests/p2/p2_control_tests.c`, `p2ctl_crosscheck.py` | analytical bound plus component measurements (cross-checked from raw logs); baseline/PI comparison needs P3-07 |
 | P2-11 | `docs/literature/P2.md` | template; requires the member's own reading |
 | T25 | `p2_tests.c` isolated lock-cycle child | one-core target PASS |
 
