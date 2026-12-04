@@ -22,7 +22,7 @@
 set -u
 TRIALS=${1:-10}
 [ $# -gt 0 ] && shift
-ONLY=" $* "
+ONLY=" ${*:-} "
 HERE=$(pwd)
 export LD_LIBRARY_PATH="$HERE/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 
