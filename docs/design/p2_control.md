@@ -119,7 +119,7 @@ Drops are counted and reported (`LOG_DROP`), never silent; check the count in ev
 |---|---|---|
 | P2-01 | `edge_main.c` | qcc build; target smoke run starts, logs `SETUP_FAIL sensor_create rc=89` (P1 placeholder) and exits 4 as designed |
 | P2-02 | `pump_core.c` | earlier host: 77 checks pass; one-core target T06 PASS |
-| P2-03 | `control.c` FIFO threads, readback, timer/pulse watchdog, cond actuator | one-core target T09a/T09b PASS (probe level); component run: real threads, health 0, 0 watchdog/actuator misses under M4 load; integrated run and kernel trace blocked |
+| P2-03 | `control.c` FIFO threads, readback, timer/pulse watchdog, cond actuator | one-core target T09a/T09b PASS (probe level); component run: real threads, health 0, 0 watchdog/actuator misses under M4 load; kernel trace shows FIFO priorities, timer-pulse release and preemption of the burn (T09 PASS); integrated run needs P1 |
 | P2-04 | baseline reserve + unbounded broker call | with P3's broker: live broker OFF <= 10.6 ms after onset (20/20); stalled broker reproduces the CP2 miss 20/20 (pump ON for the whole 500 ms stall). CP1 chain needs P3-07 |
 | P2-05 | local OFF + queued bounded notification | component runs: OFF <= 11.6 ms after onset with the broker unavailable, live, stalled (SIGSTOP) or killed (SIGKILL), 20 trials each; stalled-broker notifications time out at 30 ms without touching the watchdog. Integrated T07 needs P1 |
 | P2-06 | PI on edge locks; NONE/INHERIT mode selection | pi_only against P3's broker: live OFF <= 10.5 ms; stalled broker misses like baseline (PI does not bound a stalled server). Inheritance effect needs the broker mutex (P3-07); T17 comparison NOT RUN |

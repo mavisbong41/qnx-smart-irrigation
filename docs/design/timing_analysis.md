@@ -61,9 +61,10 @@ over every onset, sensor test double). Stale onset -> pump OFF, max us:
 
 The stalled-broker baseline/pi_only rows lie outside the analytical model: the
 model assumes the broker answers within its budget C_broker, and a stopped
-server does not. The watchdog stays REPLY-blocked for the whole stall; the 30 ms
-`TimerTimeout` did not unblock it (the server had received the message, so the
-kernel needs the server to acknowledge the unblock). The measured OFF is the
+server does not. In these two modes the watchdog's SAFETY_STOP call is unbounded by
+design (`timeout_ns=0`). The kernel trace (`evidence/summary/p2trace-20261205/attempt-02/`)
+shows the watchdog SEND-blocked for 490.4 ms on the stopped broker, with no timeout
+armed. The measured OFF is the
 stall length plus about 1 ms. This is the CP2 hazard on its own; the CP1
 priority-inversion term of the 265 ms bound still needs P3-07 to be measured.
 

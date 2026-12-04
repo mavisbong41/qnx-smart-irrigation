@@ -122,17 +122,27 @@ In every case except the two baseline/pi_only stall cases:
 `B-baseline-stall` and `B-pi_only-stall` are the expected CP2 failure, reproduced on purpose:
 
 * At onset + 105 ms the test checked the state. The pump was still ON with STOP_PENDING in every trial.
-* The watchdog sat REPLY-blocked on the frozen broker. This gave 480 watchdog misses per case, and
+* The watchdog sat blocked in its `SAFETY_STOP` call to the frozen broker. This gave 480 watchdog
+  misses per case, and
   the monitor flagged the pump ON with stale data (2407 and 2351 polls).
 * OFF came only after `SIGCONT` at onset + 500 ms, when the broker replied. The OFF timestamp is after
   `resumed_ns` in every row.
 
-So in baseline and pi_only, a stalled server holds the actuator ON for as long as it stays stalled. The
-30 ms `TimerTimeout` did not bound this. In these runs it held the full 500 ms, which means the timeout
-never fired. The likely reason is that the stopped server had already received the message, so the
-kernel could only unblock the client with the server's cooperation. We have no kernel trace to confirm
-this mechanism. resolution and ipc_only switch OFF locally first and are unaffected by a stalled or
-dead broker.
+So in baseline and pi_only, a stalled server holds the actuator ON for as long as it stays stalled.
+This is by design: in these two modes the watchdog's `SAFETY_STOP_REQUEST` is the one call that the
+shared contract leaves explicitly unbounded (`timeout_ns=0`, no `TimerTimeout`; `control.c` logs
+`timeout_ns=0 path=baseline`). resolution and ipc_only switch OFF locally first and are unaffected by a
+stalled or dead broker.
+
+**Correction (2026-12-05).** An earlier version of this paragraph said that the 30 ms `TimerTimeout`
+"did not fire" and guessed that the stopped broker had already received the message. That was wrong.
+The kernel traces in `../p2trace-20261205/attempt-02/` show what actually happens in baseline:
+* no timeout is armed;
+* the watchdog is **SEND-blocked** for 490.4 ms because the stopped broker never called `MsgReceive`;
+* on `SIGCONT` the broker's receive thread runs at the watchdog's priority, 40.
+
+In resolution, only the notify thread blocks: it is SEND-blocked on the stopped broker and returns
+ETIMEDOUT after 30.7–31.6 ms.
 
 The no-broker suite (`p2ctl-console.txt`, `evidence-nobroker/`) passed all seven cases:
 
