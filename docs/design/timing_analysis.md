@@ -20,6 +20,28 @@ recorded T09b 25/25 jobs with 1059 us maximum release latency and
 M4-STRESS 50001 us thread CPU. These are separate samples; they are not
 pooled or selected as a best-case experiment result.
 
+## One-core component measurement of the local-OFF path
+
+On 2026-12-05 the same one-core VM ran `p2_control_tests` with the real
+control threads, the prio-20 M4 worker burning 180 ms over each stale onset,
+a scripted sensor test double and no broker client
+(`evidence/summary/p2ctl-20261205/attempt-02/`). Stale onset -> pump OFF, 20
+trials per mode, nearest-rank:
+
+| mode | n | min us | median us | p95 us | max us | analytical local_off bound |
+|---|---:|---:|---:|---:|---:|---:|
+| resolution | 20 | 9428 | 9778 | 10235 | 10437 | 22.5 ms |
+| ipc_only | 20 | 9109 | 9709 | 10164 | 10355 | 22.5 ms |
+| normal | 20 | 10510 | 10823 | 11065 | 11086 | 22.5 ms |
+
+All 60 values lie below the 22.5 ms local-OFF bound and the 100 ms deadline,
+with 0 watchdog or actuator deadline misses. `scripts/p2ctl_crosscheck.py`
+re-derives every value from the raw event log. The sensor and watchdog grids
+keep a fixed phase within the run, so these values sample one detection phase
+(about 10 ms after onset), not the full 0..20 ms quantisation the bound
+covers. They are measured maxima on a VM, not a WCET, and they say nothing
+about the baseline/pi_only chain, which needs the P3 broker mutex (P3-07).
+
 C_i are the design budgets from the master spec (no measured input).
 
 Assumptions: one CPU (single vCPU), preemptive fixed priority, all three QNX processes share the CPU, independent periodic/sporadic tasks at the minimum inter-arrival time, zero release jitter, B_i = 0.5 ms for short PI critical sections (to be replaced by measured lock-hold maxima). Hypervisor jitter and kernel overheads are not modelled.
