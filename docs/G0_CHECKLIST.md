@@ -13,7 +13,7 @@ is git-ignored until curated). Do not tick an item without actual target evidenc
 | 6 | UDP target -> host received (`IRR_HOST_ADDR`/`IRR_HOST_PORT`), host address verified, `config/experiment.conf` updated | P3 | NOT DONE | |
 | 7 | Crypto library on target (HMAC-SHA256 known vector), link flag added to `QNX_LDLIBS` | P3 | DONE (P3 probe) | 2026-12-04 actual QNX RFC vector PASS as qnxuser; libcrypto deployed to private app directory, Makefile links -lcrypto; evidence/summary/p3-native-20261204/attempt-02/results/p3-results.csv |
 | 8 | `MsgRegisterEvent` / `MsgDeliverEvent` probe | P3 | DONE (P3 probe) | 2026-12-04 native event after ACK and query PASS as qnxuser; evidence/summary/p3-native-20261204/attempt-02/results/p3-results.csv |
-| 9 | Kernel trace captured (`tracelogger` or IDE) and `.kev` opened in System Profiler | all | NOT DONE | |
+| 9 | Kernel trace captured (`tracelogger` or IDE) and `.kev` opened in System Profiler | all | NOT DONE (capture/CLI parse done; Profiler visual review pending) | Four real P3 diagnostic traces captured 2026-12-04 after key loading; QNX traceprinter parses all four, real MUTEX/REPLY/priority evidence verified and key-fragment scan PASS: evidence/summary/p3-native-1796399244203901400/trace-verification.json; local ignored raw traces: evidence/p3-raw-1796399244203901400/traces/ |
 | 10 | All three owners reviewed `include/irrigation/*.h` and `config/experiment.conf`; tag `contract-v1` | all | NOT DONE | |
 
 ## Build and deploy commands (fill in actual values after G0)

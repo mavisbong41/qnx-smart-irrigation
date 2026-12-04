@@ -1,7 +1,7 @@
-# Member C: initial native broker and IPC client
+# Member C: native broker and IPC client
 
 Branch: `feature/p3-ipc-security`, based on local `main` commit `3af7406`.
-This implements the initial broker/client step requested by C, not the complete
+This implements the broker/client, T15 and P3-07 component diagnostics, not the complete
 P3 work package or an integrated irrigation experiment. The public headers and
 shared config are unchanged. `Makefile` adds the required crypto linkage and
 private-header build dependencies; that shared build change needs team review.
@@ -21,22 +21,24 @@ private-header build dependencies; that shared build change needs team review.
 - P3-06: TELEMETRY-only registered event helper in `src/common/ipc_native.h`;
   the broker verifies a registered handle, acknowledges registration, and uses
   `MsgDeliverEvent` after safety notification or a test trigger. The target test
-  explicitly checks delivery after ACK and a later query; this remains unverified
-  until actually run on QNX.
+  explicitly checks delivery after ACK and a later query; this passed on QNX.
+- P3-07: a real shared audit mutex, priority-10 owner and protocol readback;
+  native diagnostic evidence verifies the high-priority server/client chain and
+  NONE versus INHERIT. See [contention method and integration notes](p3_contention.md).
 - P3-08: SEND+REPLY `TimerTimeout` immediately before RPC, verified reply shape,
   sequence/nonce/type matching, and positive errno results. Timeout zero is
   accepted only for baseline/pi_only SAFETY_STOP_REQUEST. Concurrent use of one
   client returns EBUSY instead of waiting indefinitely for serialization.
 
 Supported operations: PING, SENSOR_REPORT, PUMP_REPORT, SAFETY_STOP_REQUEST,
-GET_SNAPSHOT, REGISTER_EVENT, TEST_TRIGGER_EVENT. A safety request is an ACK and
+GET_SNAPSHOT, REGISTER_EVENT, TEST_TRIGGER_EVENT, TEST_ARM_CONTENTION, TEST_STATUS.
+A safety request is an ACK and
 notification only; the broker never commands or changes the virtual pump.
 
-TEST_ARM_CONTENTION, TEST_STATUS, TEST_START_STRESS and TEST_INJECT_SENSOR_FAULT
-return signed ENOTSUP in test modes. All test operations are denied in normal
-mode. P3-07 audit worker/mutex/handshake with P2 remains to be implemented in the
-next integration step. Therefore this broker cannot reproduce the baseline PI
-experiment, and prompt ACKs must not be presented as corrected experimental data.
+TEST_START_STRESS and TEST_INJECT_SENSOR_FAULT return signed ENOTSUP in test modes.
+All test operations are denied in normal mode. The broker now reproduces PI in
+an isolated authenticated native diagnostic. The full stale-to-pump-OFF
+experiment still needs P1/P2 integration; prompt ACKs are not safety evidence.
 Telemetry, UDP/dashboard/GenAI (P3-09..11) are also subsequent work.
 
 ## Protocol and lifecycle details
@@ -120,13 +122,18 @@ python host/run_p3_tests.py --target 192.168.56.101
 ```
 
 This builds, makes fresh private role keys under ignored `build/`, uploads the
-broker, test suite, timeout peer and SDK `libcrypto.so.3` into a fresh `/tmp/irrigation-p3-*`
+broker, test suite, timeout peer, contention harness and SDK `libcrypto.so.3` into a fresh `/tmp/irrigation-p3-*`
 directory, then runs the broker/tests as `qnxuser` (UID/GID 1000). It does not
 change SSH settings or install a system library. It stops the broker, flushes
 logs, collects an archive without keys, and writes actual evidence under
 `evidence/summary/p3-native-<timestamp>/`. The SDK defaults to
 `C:/Users/yushan/qnx800`; override with `--sdp` when needed. The target must have
 the existing `qnxuser` account and development qconn service enabled.
+Archives use `/dev/shmem` because this VM's disk-backed `/tmp` partition is only
+63 MB. After successful validation the runner removes its exact temporary target
+deployment; use `--keep-target` to retain it for debugging. Failed runs are kept.
+`--contention` adds four CPU-0 diagnostic modes under development root for `/proc`
+thread-state queries; the original application suite still runs as qnxuser.
 
 The VM currently has two vCPUs: these are functional P3 probes, not the final
 single-core priority-inversion/deadline experiment. The current suite has eight
@@ -223,8 +230,8 @@ nanoseconds, return codes and 64-bit rcvids, and `manifest.json` for tested hash
 - Host: configuration tests 34 PASS; protocol/security tests 187 PASS, zero
   failures. Key generator checks PASS for distinct 32-byte keys and overwrite
   refusal; temporary generated keys were deleted after verification.
-- QNX SDP 8.0 x86_64: all five binaries cross-built with Wall/Wextra/Werror,
-  including the new timeout peer.
+- QNX SDP 8.0 x86_64: all six binaries cross-built with Wall/Wextra/Werror,
+  including the timeout peer and contention harness.
   This includes compiling A/B/telemetry placeholders; it is not integration proof.
 - Earlier native QNX execution on 2026-12-04: five cases PASS, zero FAIL, one BLOCKED
   after the connection-isolation fix. T10 reports a verified 72-byte snapshot;
@@ -237,9 +244,18 @@ nanoseconds, return codes and 64-bit rcvids, and `manifest.json` for tested hash
   initial failures; `attempt-02` preserves the corrected run and source patch.
   `evidence/summary/p3-native-1796390725757264100/` is the separately verified
   reusable-runner result, with source/binary hashes, config, target UID and logs.
-- Latest native run: `evidence/summary/p3-native-1796395306404708000/` records
+- T15 native run: `evidence/summary/p3-native-1796395306404708000/` records
   eight PASS, zero FAIL, zero BLOCKED, including T15-SEND/REPLY/EINTR. Suite exit
   code is 0. Runs used QNX 8.0, UID 1000 and two vCPUs. No `.kev` was collected.
+- Untraced P3-07 run: `evidence/summary/p3-native-1796398871065890900/` records
+  the same eight application cases PASS plus sixteen native diagnostic cases
+  PASS (four per mode), with analysis PASS. Real traces from the separate traced
+  run are indexed in `p3_contention.md`; that run includes a recorded CPU overrun.
+- Gated capture: `evidence/summary/p3-native-1796399244203901400/` records
+  8 application + 16 diagnostic PASS, analysis PASS and four real trace checks
+  PASS. Capture starts after loading keys; key-fragment scan PASS. Earlier raw
+  traces containing ephemeral test-key fragments were removed with the exclusion
+  documented; their non-secret observations remain separate.
 - Integration with P2: NOT RUN. P2's cached branch was inspected for report
   compatibility (including boot pump seq=0); it was not merged or modified.
 

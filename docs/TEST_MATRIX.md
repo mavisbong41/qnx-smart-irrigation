@@ -37,3 +37,23 @@ separately and never count as the QNX verdict.
 Data-integrity comparison (06 mapping, item 1), per baseline/resolution pair: malformed or
 inconsistent snapshots, invalid accepted messages, sequence gaps/rejections, stale data
 accepted. Record counts from logs; NOT RUN.
+
+## P3 component diagnostic (separate from full T16–19 safety acceptance)
+
+| ID | Verdict | Observed | Evidence |
+|---|---|---|---|
+| P3-07 | PASS (native component) | 2026-12-04: 3 contention + 1 real-broker cancellation trial per mode, 16 PASS. Same 15 ms audit / 180 ms stress CPU demand, CPU 0 affinity readback; server MUTEX and client REPLY observed. NONE audit priority 10, INHERIT boosts to 40. Median IPC ms: baseline 199.849, pi_only 17.994, ipc_only 200.037, resolution 17.491. Fixed-mode safety ACK bypasses audit hold; pump-OFF not tested. | evidence/summary/p3-native-1796398871065890900/contention-summary.json |
+
+Separate traced run: real trace decoding/state presence PASS in all four modes,
+but `ipc_only` cancellation trial audit CPU was 26.439 ms versus 15 ms target
+and exceeded the declared +5 ms tolerance. Its analysis remains FAIL; do not
+merge it into the untraced PASS sample. See
+`evidence/summary/p3-native-1796398592436971500/contention-summary.json` and
+`trace-verification.json`. Full T16–19 remain NOT RUN above.
+
+Latest gated-capture run `evidence/summary/p3-native-1796399244203901400/`:
+8 application + 16 diagnostic cases PASS, contention analysis PASS, four real
+trace verifications PASS and test-key fragment scan PASS. Tracing starts after
+key loading. Median IPC ms: baseline 202.974, pi_only 18.360, ipc_only 201.358,
+resolution 18.434. Early sensitive raw traces were removed; their non-secret
+observations and failure record remain, and are not merged with this run.
