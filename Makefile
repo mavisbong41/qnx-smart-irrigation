@@ -1,7 +1,8 @@
 # QNX Smart Irrigation - root Makefile (contract v1, section 1)
 #
 #   make all        cross-build build/qnx/{irrigation_edge,ipc_security_broker,
-#                   telemetry_genai_client,qnx_tests} with qcc (QNX SDP sourced)
+#                   telemetry_genai_client,qnx_tests,p3_timeout_peer,
+#                   p3_contention_tests} with qcc (QNX SDP sourced)
 #   make test-qnx   build build/qnx/qnx_tests (run it on the target)
 #   make test-host  build and run portable logic tests with the host compiler
 #                   (NOT QNX evidence). On Windows/MinGW: mingw32-make test-host
@@ -58,7 +59,7 @@ HOST_TESTS     := $(patsubst tests/unit/%.c,$(HOST_OUT)/%$(EXE),$(HOST_TEST_SRCS
 .PHONY: all test-qnx test-host clean
 
 all: $(QNX_OUT)/irrigation_edge $(QNX_OUT)/ipc_security_broker \
-     $(QNX_OUT)/telemetry_genai_client $(QNX_OUT)/qnx_tests $(QNX_OUT)/p3_timeout_peer
+     $(QNX_OUT)/telemetry_genai_client $(QNX_OUT)/qnx_tests $(QNX_OUT)/p3_timeout_peer $(QNX_OUT)/p3_contention_tests
 
 $(QNX_OUT):
 	mkdir -p $@
@@ -80,6 +81,9 @@ $(QNX_OUT)/qnx_tests: $(QNX_TESTS_ALL) $(IPC_HEADERS) tests/p3/timeout_fixture.h
 
 $(QNX_OUT)/p3_timeout_peer: tests/p3/timeout_peer_main.c tests/p3/timeout_fixture.h $(COMMON_SRCS) $(IPC_HEADERS) | $(QNX_OUT)
 	$(QCC) $(QNX_CFLAGS) -o $@ tests/p3/timeout_peer_main.c $(COMMON_SRCS) $(QNX_LDLIBS)
+
+$(QNX_OUT)/p3_contention_tests: tests/p3/contention_main.c $(COMMON_SRCS) $(IPC_HEADERS) | $(QNX_OUT)
+	$(QCC) $(QNX_CFLAGS) -o $@ tests/p3/contention_main.c $(COMMON_SRCS) $(QNX_LDLIBS)
 
 test-qnx: $(QNX_OUT)/qnx_tests $(QNX_OUT)/p3_timeout_peer
 
