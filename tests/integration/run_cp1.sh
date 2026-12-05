@@ -2,10 +2,12 @@
 # Real P1 dropout + P2 stress inside P3 telemetry; separate from m4_load/CP2.
 # Run from the same isolated layout as run_integrated.sh, after that suite has
 # stopped. The host receiver must already be listening. Never use in normal mode.
-# sh run_cp1.sh [baseline/resolution trials] [pi_only/ipc_only trials]
+# sh run_cp1.sh [baseline/resolution trials] [pi_only/ipc_only trials] [MODE...]
 set -u
 MAIN_TRIALS=${1:-1}
 AUX_TRIALS=${2:-1}
+shift 2 2>/dev/null || set --
+SELECTED=" $* "
 case "$MAIN_TRIALS:$AUX_TRIALS" in
     *[!0-9:]*|0:*|*:0|*:|:*) echo 'trial counts must be positive integers' >&2; exit 2 ;;
 esac
@@ -20,6 +22,9 @@ sed 's/^run_duration_ms=.*/run_duration_ms=600000/' cp1.conf > cp1-broker.conf
 sed 's/^run_duration_ms=.*/run_duration_ms=8000/' cp1.conf > cp1-telemetry.conf
 overall=0
 for mode in baseline pi_only ipc_only resolution; do
+    if [ "$SELECTED" != "  " ]; then
+        case "$SELECTED" in *" $mode "*) ;; *) continue ;; esac
+    fi
     case "$mode" in baseline|resolution) trials=$MAIN_TRIALS ;; *) trials=$AUX_TRIALS ;; esac
     trial=1
     while [ "$trial" -le "$trials" ]; do
