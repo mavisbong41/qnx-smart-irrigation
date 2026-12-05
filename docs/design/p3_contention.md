@@ -20,8 +20,13 @@ Only an authenticated TEST role can ARM in experiment modes. Payloads must have
 the existing 16-byte shape, a reference time 20–2000 ms in the future, and budgets
 equal to the loaded config. Overlapping arms return EBUSY. ARM is acknowledged
 before releasing the audit worker. An unsuccessful reply aborts the prepared arm.
-The worker stages the hold 20 ms before the reference and announces LOCK_HELD.
-The diagnostic reference is an orchestration time, not an observed stale onset.
+The worker now acquires after ARM acknowledgement and announces actual LOCK_HELD
+readiness, then blocks on the release gate. Earlier implementation/results used
+a timer wake 20 ms before the reference; integrated testing exposed a late wake
+where the high request preceded LOCK_HELD. That failed attempt is retained.
+The gate still controls release and the same configured audit CPU work in every
+mode. In the standalone diagnostic the reference is an orchestration time, not
+an observed stale onset; the integrated harness derives actual stale onset.
 
 An armed TEST GET_SNAPSHOT deliberately exercises the same mutex in every mode.
 Baseline/pi_only SAFETY_STOP_REQUEST also enters it. Fixed-mode safety ACKs
@@ -29,7 +34,11 @@ bypass the injected hold, while actual local pump-OFF remains P2's responsibilit
 Ordinary snapshot/session state is still owned by the single receiver; the audit
 worker does not mutate pump/sensor snapshots.
 
-The receiver uses 10 ms monotonic timed-lock slices, with a 2-second outer cutoff.
+The receiver uses 1 ms monotonic timed-lock slices, with a 2-second outer cutoff.
+The earlier 10 ms slicing produced two cancellations above the unchanged
+100 ms diagnostic limit during integration regression; those failures remain
+recorded. Shorter slices increase opportunities to observe actual unblock state;
+they do not change the configured 30 ms client timeout or promise exact return.
 Between slices it checks the real message's UNBLOCK flag. On cancellation it
 abandons dispatch without committing the request and returns to MsgReceive to
 service the actual kernel pulse through the production unblock handler. No
@@ -56,17 +65,39 @@ must agree on reading this metadata or jointly revise discovery before use.
 2. Release the priority-40 authenticated diagnostic request. The application
    broker retains QNX message-driven priority inheritance and emits
    BROKER_LOCK_ATTEMPT (+6) immediately before mutex acquisition.
-3. Coordinator priority 42 blocks for 1 ms, allowing the server to enter MUTEX
-   wait. Query real `/proc` thread states: server MUTEX priority 40, client REPLY
+3. Coordinator briefly lowers itself below the audit owner so the actual server
+   and owner can reach their waits, then restores priority 42. Query real `/proc`
+   thread states: server MUTEX priority 40, client REPLY
    priority 40, audit SEM priority 10 (NONE) or 40 (INHERIT).
 4. Post the local diagnostic stress semaphore and send RELEASE_TEST_LOAD (+7) to
    the broker's separate control channel. Its priority-42 listener posts the
    audit release semaphore, then blocks. The control channel has FIXED_PRIORITY;
    it neither disables inheritance on the application channel nor donates 42 to
    the audit owner. A semaphore introduces no mutex-priority donation.
-5. Coordinator samples READY threads after 3 ms, then blocks until request and
+5. Coordinator yields to the equal-priority gate listener, which posts the low
+   gate and blocks. Coordinator samples both lower-priority workers READY before
+   their CPU work, then blocks until request and
    stress complete. Actual THRUNNING events, not wake-event emitting CPUs,
    confirm relevant threads run on CPU 0 in the trace.
+
+The integrated adapter in `src/stress/harness.c` now reads this same metadata
+and attaches directly to the private gate chid; the named application channel
+is never used for RELEASE_TEST_LOAD. `IRR_CP1_HARNESS=1` enables the P2-owned
+stress worker/harness inside telemetry, only in experiment modes. Ordinary
+CP2 runs use `m4_load` with this option unset: the test-channel name has one owner.
+`tests/integration/run_cp1.sh` uses a fresh broker per mode and run IDs ending
+in `-t01`, so P1's fault-ack index and the broker's first ARM index both equal 1.
+
+The control worker remains priority 12 for discovery/snapshot/ARM. In fixed
+modes a separate priority-40 probe waits until ARM is acknowledged and the audit
+lock is held, then issues TEST GET_SNAPSHOT with the configured 30 ms timeout.
+This exercises residual mutex contention without moving IPC onto the local
+watchdog. ipc_only may time out; that actual result is logged. Baseline/pi_only
+use the real watchdog's broker-dependent request. The priority-42 listener
+releases the private gate, starts the real P2 stress worker, signals the verdict
+condition and blocks. Completion requires actual stress CPU work and, when used,
+the diagnostic return. The broker generation/audit logs must also be checked.
+These are integration adaptations for joint P1/P2/P3 review, not new wire APIs.
 
 The standalone harness's priority-20 load is P3 test infrastructure. Production
 M4 stress in `src/stress/` remains P2-owned and is not replaced. This diagnostic

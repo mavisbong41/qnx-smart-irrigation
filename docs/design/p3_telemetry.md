@@ -176,13 +176,26 @@ event lifecycle checks cover three fresh/old channel cycles and replacement.
 
 ## Integration handoff and contribution
 
-P1/P2 must provide their actual sensor/control executable and P2-owned stress
-worker; source ownership is preserved. Synchronize the shared run nonce, source
-config, priorities, broker gate and stress integration before the full paired
-experiments. Full T01/T16–21/T23–25 system acceptance, System Profiler review,
-required repeated safety trials and individual literature/report contributions
-remain open. T20 has component evidence but its full integrated safety-independence
-part still needs P2. T22 actual model-call evidence is available now.
+P1/P2's actual implementations from team main are included. The
+integration review found that P2's local-OFF notification omitted its captured
+PUMP_REPORT. The background worker now publishes that actual state before the
+safety notification and retries the latest unsent state after bounded failures.
+The broker emits an advisory event after an accepted changed pump report;
+telemetry still authenticates the subsequent snapshot. No pump state is inferred
+from the safety acknowledgement. Public payloads/API signatures are unchanged.
+
+`host/run_team_integration.py` tests the real three product processes, the P2
+CP2 driver, host receiver outage, and the separate opt-in CP1 adapter described
+in `p3_contention.md`. `scripts/check_telemetry_state.py` independently compares
+packets with actual edge latch intervals. Its 100 ms monitoring propagation
+grace is separate from the local safety deadline; unknown broker-loss packets
+are counted without claiming an observed OFF. The original bad capture remains
+unchanged and fails this regression check.
+
+Full repeated CP1/CP2 paired experiments, System Profiler review, clean-main
+release acceptance and individual literature/report contributions remain open.
+Member B should review the targeted notification-worker/harness adaptations for
+the coursework handoff. T22 actual model-call evidence is available already.
 
 Codex implemented/tested the P3 software and prepared these notes at Member C's
 request. Member C supplied the environment and delegated model selection; their

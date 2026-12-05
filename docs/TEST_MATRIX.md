@@ -34,6 +34,17 @@ separately and never count as the QNX verdict.
 | T24 | FR12/13 | Re-run paired matrix from clean main; .kev and CSV agree | all | NOT RUN | | | |
 | T25 | supp. | Isolated bounded lock-cycle diagnostic, timed acquisition, then consistent lock order | P2/P3 | PASS | 2026-12-03 one-core target child: B->A timed out after 201199 us and released, A->B acquired after 201233 us; ordered A->B 2x1000 completed | `evidence/summary/target-20261203-singlecore/p2-console.txt` | |
 
+Integration-fix smoke evidence (2026-12-05): see
+`docs/design/integration_fixes.md`. Real P1/P2/P3 CP2 cases pass 9/9; the targeted
+CP1 adapter passes one trial in each mode; stale-latch and shutdown pump-state
+alignment pass with 83 APPLICATION packets. Native P3 passes 10/10 plus all 16
+standalone contention/cancellation cases. A fresh combined run from committed
+source (`evidence/summary/p3-integration-fix-1796465458870709900/`) repeats
+the CP2 9/9 and CP1 4/4 functional results with 218 real APPLICATION packets,
+zero invalid packets/drops, and pump alignment PASS. These do not close repeated
+full-system timing/trace gates: task misses remain disclosed. Prior bad-state and timing
+failures are retained; the existing status rows' scope must not be broadened.
+
 Data-integrity comparison (06 mapping, item 1), per baseline/resolution pair: malformed or
 inconsistent snapshots, invalid accepted messages, sequence gaps/rejections, stale data
 accepted. Record counts from logs; NOT RUN.

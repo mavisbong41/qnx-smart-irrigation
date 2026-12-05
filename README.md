@@ -14,9 +14,11 @@ and local GenAI adapter. See [IPC tests](docs/design/p3_ipc.md),
 [contention evidence](docs/design/p3_contention.md) and the
 [telemetry/dashboard guide](docs/design/p3_telemetry.md).
 Actual QNX component runs and model responses are retained under `evidence/summary/`.
-Sensor/control entry points on this branch remain placeholders pending owner
-integration. The labeled P3 report publisher is test infrastructure; it does not
-replace P1/P2 or prove the full pump safety experiment.
+The integrated tree includes P1's real sensor and P2's controller/stress implementation
+from team main. Integration fixes publish actual local OFF states to the broker
+and connect the explicit CP1 test harness. The labeled P3 report publisher remains
+component-test infrastructure; it is separate from the real integrated edge.
+Full repeated experiments and final trace review remain required.
 
 ## Ownership
 
@@ -96,3 +98,15 @@ Open [the local dashboard](http://127.0.0.1:8013). Replay is visibly labeled
 REPLAY; it uses real captured QNX packets containing explicitly scripted
 COMPONENT_TEST reports. Model/runtime downloads remain in ignored `build/`.
 GenAI is interpretation requiring review and has no pump-control API.
+
+For actual P1 sensor + P2 control + P3 telemetry integration on this PC/vm1:
+
+```powershell
+python host/run_team_integration.py
+```
+
+This runs native P3 regression, one trial per CP2 scenario, and a separate CP1
+run per mode. It pins the test process tree to CPU 0, verifies RT-thread affinity,
+captures real APPLICATION packets, pauses/restarts the host receiver, and checks
+dashboard pump state against edge OFF-latch logs. It records all attempts and is
+not a substitute for the final repeated experiment and System Profiler review.
