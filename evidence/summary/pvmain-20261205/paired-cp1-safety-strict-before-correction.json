@@ -1,0 +1,278 @@
+{
+  "scope": "CP1 actual P1 dropout, P2 watchdog, P3 broker and telemetry; baseline must reproduce deadline miss",
+  "summary": {
+    "baseline": {
+      "trials": 10,
+      "passes": 10,
+      "latency_min_us": 214107,
+      "latency_max_us": 392661,
+      "watchdog_misses": 120
+    },
+    "pi_only": {
+      "trials": 5,
+      "passes": 4,
+      "latency_min_us": 24432,
+      "latency_max_us": 32824,
+      "watchdog_misses": 5
+    },
+    "ipc_only": {
+      "trials": 5,
+      "passes": 5,
+      "latency_min_us": 8200,
+      "latency_max_us": 9820,
+      "watchdog_misses": 0
+    },
+    "resolution": {
+      "trials": 10,
+      "passes": 10,
+      "latency_min_us": 5130,
+      "latency_max_us": 9863,
+      "watchdog_misses": 0
+    }
+  },
+  "trials": [
+    {
+      "run_id": "179647869252912154-r01-CP1-baseline-t01",
+      "mode": "baseline",
+      "latency_us": 214567,
+      "watchdog_misses": 10,
+      "verdict": "PASS",
+      "why": []
+    },
+    {
+      "run_id": "179647870352912154-r02-CP1-baseline-t01",
+      "mode": "baseline",
+      "latency_us": 215774,
+      "watchdog_misses": 10,
+      "verdict": "PASS",
+      "why": []
+    },
+    {
+      "run_id": "179647871352912154-r03-CP1-baseline-t01",
+      "mode": "baseline",
+      "latency_us": 214406,
+      "watchdog_misses": 10,
+      "verdict": "PASS",
+      "why": []
+    },
+    {
+      "run_id": "179647872352912154-r04-CP1-baseline-t01",
+      "mode": "baseline",
+      "latency_us": 217801,
+      "watchdog_misses": 10,
+      "verdict": "PASS",
+      "why": []
+    },
+    {
+      "run_id": "179647873352912154-r05-CP1-baseline-t01",
+      "mode": "baseline",
+      "latency_us": 214107,
+      "watchdog_misses": 10,
+      "verdict": "PASS",
+      "why": []
+    },
+    {
+      "run_id": "179647874452912154-r06-CP1-baseline-t01",
+      "mode": "baseline",
+      "latency_us": 217500,
+      "watchdog_misses": 10,
+      "verdict": "PASS",
+      "why": []
+    },
+    {
+      "run_id": "179647875452912154-r07-CP1-baseline-t01",
+      "mode": "baseline",
+      "latency_us": 214766,
+      "watchdog_misses": 10,
+      "verdict": "PASS",
+      "why": []
+    },
+    {
+      "run_id": "179647876452912154-r08-CP1-baseline-t01",
+      "mode": "baseline",
+      "latency_us": 214961,
+      "watchdog_misses": 10,
+      "verdict": "PASS",
+      "why": []
+    },
+    {
+      "run_id": "179647877452912154-r09-CP1-baseline-t01",
+      "mode": "baseline",
+      "latency_us": 215365,
+      "watchdog_misses": 10,
+      "verdict": "PASS",
+      "why": []
+    },
+    {
+      "run_id": "179647878552912154-r10-CP1-baseline-t01",
+      "mode": "baseline",
+      "latency_us": 392661,
+      "watchdog_misses": 30,
+      "verdict": "PASS",
+      "why": []
+    },
+    {
+      "run_id": "179647879552912154-r01-CP1-pi_only-t01",
+      "mode": "pi_only",
+      "latency_us": 25442,
+      "watchdog_misses": 0,
+      "verdict": "PASS",
+      "why": []
+    },
+    {
+      "run_id": "179647880552912154-r02-CP1-pi_only-t01",
+      "mode": "pi_only",
+      "latency_us": 24432,
+      "watchdog_misses": 0,
+      "verdict": "PASS",
+      "why": []
+    },
+    {
+      "run_id": "179647881652912154-r03-CP1-pi_only-t01",
+      "mode": "pi_only",
+      "latency_us": 26503,
+      "watchdog_misses": 0,
+      "verdict": "PASS",
+      "why": []
+    },
+    {
+      "run_id": "179647882652912154-r04-CP1-pi_only-t01",
+      "mode": "pi_only",
+      "latency_us": 25476,
+      "watchdog_misses": 0,
+      "verdict": "PASS",
+      "why": []
+    },
+    {
+      "run_id": "179647883652912154-r05-CP1-pi_only-t01",
+      "mode": "pi_only",
+      "latency_us": 32824,
+      "watchdog_misses": 5,
+      "verdict": "FAIL",
+      "why": [
+        "unexpected watchdog miss count"
+      ]
+    },
+    {
+      "run_id": "179647884752912154-r01-CP1-ipc_only-t01",
+      "mode": "ipc_only",
+      "latency_us": 9820,
+      "watchdog_misses": 0,
+      "verdict": "PASS",
+      "why": []
+    },
+    {
+      "run_id": "179647885752912154-r02-CP1-ipc_only-t01",
+      "mode": "ipc_only",
+      "latency_us": 9024,
+      "watchdog_misses": 0,
+      "verdict": "PASS",
+      "why": []
+    },
+    {
+      "run_id": "179647886752912154-r03-CP1-ipc_only-t01",
+      "mode": "ipc_only",
+      "latency_us": 9813,
+      "watchdog_misses": 0,
+      "verdict": "PASS",
+      "why": []
+    },
+    {
+      "run_id": "179647887752912154-r04-CP1-ipc_only-t01",
+      "mode": "ipc_only",
+      "latency_us": 8200,
+      "watchdog_misses": 0,
+      "verdict": "PASS",
+      "why": []
+    },
+    {
+      "run_id": "179647888852912154-r05-CP1-ipc_only-t01",
+      "mode": "ipc_only",
+      "latency_us": 9037,
+      "watchdog_misses": 0,
+      "verdict": "PASS",
+      "why": []
+    },
+    {
+      "run_id": "179647889852912154-r01-CP1-resolution-t01",
+      "mode": "resolution",
+      "latency_us": 8991,
+      "watchdog_misses": 0,
+      "verdict": "PASS",
+      "why": []
+    },
+    {
+      "run_id": "179647890852912154-r02-CP1-resolution-t01",
+      "mode": "resolution",
+      "latency_us": 8791,
+      "watchdog_misses": 0,
+      "verdict": "PASS",
+      "why": []
+    },
+    {
+      "run_id": "179647891852912154-r03-CP1-resolution-t01",
+      "mode": "resolution",
+      "latency_us": 9719,
+      "watchdog_misses": 0,
+      "verdict": "PASS",
+      "why": []
+    },
+    {
+      "run_id": "179647892952912154-r04-CP1-resolution-t01",
+      "mode": "resolution",
+      "latency_us": 9094,
+      "watchdog_misses": 0,
+      "verdict": "PASS",
+      "why": []
+    },
+    {
+      "run_id": "179647893952912154-r05-CP1-resolution-t01",
+      "mode": "resolution",
+      "latency_us": 9313,
+      "watchdog_misses": 0,
+      "verdict": "PASS",
+      "why": []
+    },
+    {
+      "run_id": "179647894952912154-r06-CP1-resolution-t01",
+      "mode": "resolution",
+      "latency_us": 5130,
+      "watchdog_misses": 0,
+      "verdict": "PASS",
+      "why": []
+    },
+    {
+      "run_id": "179647895952912154-r07-CP1-resolution-t01",
+      "mode": "resolution",
+      "latency_us": 9026,
+      "watchdog_misses": 0,
+      "verdict": "PASS",
+      "why": []
+    },
+    {
+      "run_id": "179647897052912154-r08-CP1-resolution-t01",
+      "mode": "resolution",
+      "latency_us": 9863,
+      "watchdog_misses": 0,
+      "verdict": "PASS",
+      "why": []
+    },
+    {
+      "run_id": "179647898052912154-r09-CP1-resolution-t01",
+      "mode": "resolution",
+      "latency_us": 9069,
+      "watchdog_misses": 0,
+      "verdict": "PASS",
+      "why": []
+    },
+    {
+      "run_id": "179647899052912154-r10-CP1-resolution-t01",
+      "mode": "resolution",
+      "latency_us": 9185,
+      "watchdog_misses": 0,
+      "verdict": "PASS",
+      "why": []
+    }
+  ],
+  "verdict": "FAIL"
+}
