@@ -207,6 +207,7 @@ sed 's@{remote}/keys@{remote}/diagkeys@' p3.conf > contention.conf
     source_files = ["Makefile", "src/common/ipc_client.c", "src/common/ipc_protocol_core.c",
                     "src/common/ipc_cancel.c", "src/common/ipc_native.h",
                     "src/broker/broker_main.c", "tests/qnx/p3_tests.c",
+                    "tests/qnx/p3_security_tests.c",
                     "tests/qnx/p3_timeout_tests.c", "tests/p3/timeout_fixture.h",
                     "tests/p3/timeout_peer_main.c", "src/broker/contention.c", "src/broker/contention.h",
                     "tests/p3/contention_main.c", "host/run_p3_tests.py"]
