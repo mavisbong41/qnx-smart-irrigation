@@ -1,0 +1,44 @@
+run_id,mode,mono_ns,pid,tid,task,event,job_id,sample_seq,detail
+179646461510108954-CP1-ipc_only-t01,ipc_only,7656032465612,10514460,1,telemetry,RUN_START,0,,main=15 worker=12 logger=8; no pump command path
+179646461510108954-CP1-ipc_only-t01,ipc_only,7656034157808,10514460,4,stress,PRIO_OK,0,,policy=FIFO want=20 got=20 rc=0
+179646461510108954-CP1-ipc_only-t01,ipc_only,7656034773933,10514460,1,harness,HARNESS_READY,0,,scse3143.irrigation.test.v1
+179646461510108954-CP1-ipc_only-t01,ipc_only,7656035058686,10514460,8,telemetry,READY,0,,fifo_priority=12 UDP nonblocking; read-only broker queries
+179646461510108954-CP1-ipc_only-t01,ipc_only,7656042055014,10514460,8,telemetry,UDP_SEND,1,,packet_seq=1 bytes=378 snapshot_rc=0 source=APPLICATION
+179646461510108954-CP1-ipc_only-t01,ipc_only,7656547303286,10514460,8,telemetry,UDP_SEND,2,,packet_seq=2 bytes=378 snapshot_rc=0 source=APPLICATION
+179646461510108954-CP1-ipc_only-t01,ipc_only,7657063678911,10514460,8,telemetry,UDP_SEND,3,,packet_seq=3 bytes=378 snapshot_rc=0 source=APPLICATION
+179646461510108954-CP1-ipc_only-t01,ipc_only,7657174443007,10514460,8,telemetry,EVENT_RECEIVE,3,,registered safety pulse; query authenticated state
+179646461510108954-CP1-ipc_only-t01,ipc_only,7657174637370,10514460,8,telemetry,UDP_SEND,4,,packet_seq=4 bytes=424 snapshot_rc=0 source=APPLICATION
+179646461510108954-CP1-ipc_only-t01,ipc_only,7657227270385,10514460,8,telemetry,EVENT_RECEIVE,4,,registered safety pulse; query authenticated state
+179646461510108954-CP1-ipc_only-t01,ipc_only,7657227535404,10514460,8,telemetry,UDP_SEND,5,,packet_seq=5 bytes=424 snapshot_rc=0 source=APPLICATION
+179646461510108954-CP1-ipc_only-t01,ipc_only,7657557822940,10514460,8,telemetry,UDP_SEND,6,,packet_seq=6 bytes=542 snapshot_rc=0 source=APPLICATION
+179646461510108954-CP1-ipc_only-t01,ipc_only,7658053516239,10514460,8,telemetry,UDP_SEND,7,,packet_seq=7 bytes=542 snapshot_rc=0 source=APPLICATION
+179646461510108954-CP1-ipc_only-t01,ipc_only,7658547161192,10514460,8,telemetry,UDP_SEND,8,,packet_seq=8 bytes=543 snapshot_rc=0 source=APPLICATION
+179646461510108954-CP1-ipc_only-t01,ipc_only,7659053961248,10514460,8,telemetry,UDP_SEND,9,,packet_seq=9 bytes=543 snapshot_rc=0 source=APPLICATION
+179646461510108954-CP1-ipc_only-t01,ipc_only,7659096696594,10514460,5,harness_gate,FAULT_ACK_RX,0,,trial=1
+179646461510108954-CP1-ipc_only-t01,ipc_only,7659257443353,10514460,7,harness_ctl,ARM_CONTENTION,1,,trial=1 rc=0 last_valid=7658984453547 stale_onset=7659334453547 lock_cpu_us=15000 stress_cpu_us=180000
+179646461510108954-CP1-ipc_only-t01,ipc_only,7659257475914,10514460,5,harness_gate,LOCK_HELD_RX,0,,
+179646461510108954-CP1-ipc_only-t01,ipc_only,7659257533257,10514460,5,harness_gate,BROKER_LOCK_ATTEMPT_RX,1,,
+179646461510108954-CP1-ipc_only-t01,ipc_only,7659257564730,10514460,5,harness_gate,GATE_RELEASE,1,,trial=1 release_pulse_rc=0 stress_rc=0
+179646461510108954-CP1-ipc_only-t01,ipc_only,7659257588025,10514460,4,stress,STRESS_START,1,,trial=1 budget_cpu_ns=180000000 cpu_clock=1
+179646461510108954-CP1-ipc_only-t01,ipc_only,7659289912323,10514460,6,harness_probe,DIAGNOSTIC_RETURN,1,,rc=260 wait_ns=32410467 bytes=0 priority=40
+179646461510108954-CP1-ipc_only-t01,ipc_only,7659440646079,10514460,4,stress,STRESS_END,1,,trial=1 cpu_ns=180001608 wall_ns=183046190 completed=1
+179646461510108954-CP1-ipc_only-t01,ipc_only,7659440691815,10514460,7,harness_ctl,TRIAL_RESULT,1,,trial=1 valid=1 reason=ok
+179646461510108954-CP1-ipc_only-t01,ipc_only,7659440778354,10514460,8,telemetry,EVENT_RECEIVE,9,,registered safety pulse; query authenticated state
+179646461510108954-CP1-ipc_only-t01,ipc_only,7659441137501,10514460,8,telemetry,UDP_SEND,10,,packet_seq=10 bytes=545 snapshot_rc=0 source=APPLICATION
+179646461510108954-CP1-ipc_only-t01,ipc_only,7659441159026,10514460,8,telemetry,EVENT_RECEIVE,10,,registered safety pulse; query authenticated state
+179646461510108954-CP1-ipc_only-t01,ipc_only,7659462644853,10514460,8,telemetry,UDP_SEND,11,,packet_seq=11 bytes=545 snapshot_rc=0 source=APPLICATION
+179646461510108954-CP1-ipc_only-t01,ipc_only,7659551622174,10514460,8,telemetry,UDP_SEND,12,,packet_seq=12 bytes=544 snapshot_rc=0 source=APPLICATION
+179646461510108954-CP1-ipc_only-t01,ipc_only,7660082497961,10514460,8,telemetry,UDP_SEND,13,,packet_seq=13 bytes=544 snapshot_rc=0 source=APPLICATION
+179646461510108954-CP1-ipc_only-t01,ipc_only,7660114638892,10514460,8,telemetry,EVENT_RECEIVE,13,,registered safety pulse; query authenticated state
+179646461510108954-CP1-ipc_only-t01,ipc_only,7660115041216,10514460,8,telemetry,UDP_SEND,14,,packet_seq=14 bytes=545 snapshot_rc=0 source=APPLICATION
+179646461510108954-CP1-ipc_only-t01,ipc_only,7660575956764,10514460,8,telemetry,UDP_SEND,15,,packet_seq=15 bytes=544 snapshot_rc=0 source=APPLICATION
+179646461510108954-CP1-ipc_only-t01,ipc_only,7661073016916,10514460,8,telemetry,UDP_SEND,16,,packet_seq=16 bytes=544 snapshot_rc=0 source=APPLICATION
+179646461510108954-CP1-ipc_only-t01,ipc_only,7661568323966,10514460,8,telemetry,UDP_SEND,17,,packet_seq=17 bytes=544 snapshot_rc=0 source=APPLICATION
+179646461510108954-CP1-ipc_only-t01,ipc_only,7662059145738,10514460,8,telemetry,UDP_SEND,18,,packet_seq=18 bytes=544 snapshot_rc=0 source=APPLICATION
+179646461510108954-CP1-ipc_only-t01,ipc_only,7662554229406,10514460,8,telemetry,UDP_SEND,19,,packet_seq=19 bytes=544 snapshot_rc=0 source=APPLICATION
+179646461510108954-CP1-ipc_only-t01,ipc_only,7663048898230,10514460,8,telemetry,UDP_SEND,20,,packet_seq=20 bytes=544 snapshot_rc=0 source=APPLICATION
+179646461510108954-CP1-ipc_only-t01,ipc_only,7663103714790,10514460,8,telemetry,EVENT_RECEIVE,20,,registered safety pulse; query authenticated state
+179646461510108954-CP1-ipc_only-t01,ipc_only,7663104114233,10514460,8,telemetry,UDP_SEND,21,,packet_seq=21 bytes=545 snapshot_rc=0 source=APPLICATION
+179646461510108954-CP1-ipc_only-t01,ipc_only,7663547177245,10514460,8,telemetry,UDP_SEND,22,,packet_seq=22 bytes=543 snapshot_rc=0 source=APPLICATION
+179646461510108954-CP1-ipc_only-t01,ipc_only,7664040347085,10514460,1,telemetry,CP1_RESULT,0,,rc=0 valid=1
+179646461510108954-CP1-ipc_only-t01,ipc_only,7664041351723,10514460,1,telemetry,RUN_END,0,,packets=22 authenticated_snapshots=22 rc=0

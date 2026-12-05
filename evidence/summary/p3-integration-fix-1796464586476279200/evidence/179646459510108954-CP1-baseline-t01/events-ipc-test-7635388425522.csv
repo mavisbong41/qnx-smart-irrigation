@@ -1,0 +1,5 @@
+run_id,mode,mono_ns,pid,tid,task,event,job_id,sample_seq,detail
+179646459510108954-CP1-baseline-t01,baseline,7638610003408,10235932,6,ipc_client,IPC_SEND,7638609955420,,type=516 rc=0 wait_ns=0
+179646459510108954-CP1-baseline-t01,baseline,7638610113842,10235932,6,ipc_client,IPC_RETURN,7638609955420,,type=516 rc=0 wait_ns=145147
+179646459510108954-CP1-baseline-t01,baseline,7638610187727,10235932,6,ipc_client,IPC_SEND,7638610177109,,type=518 rc=0 wait_ns=0
+179646459510108954-CP1-baseline-t01,baseline,7638610358140,10235932,6,ipc_client,IPC_RETURN,7638610177109,,type=518 rc=0 wait_ns=169687

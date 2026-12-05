@@ -1,0 +1,47 @@
+{
+  "scope": "pump monitoring consistency; not proof of safety deadlines or all task timing",
+  "monitoring_grace_ms": 100,
+  "runs": [
+    {
+      "run_id": "17964639927995418-CP1-baseline-t01",
+      "received": 18,
+      "latch_intervals": 1,
+      "latches_observed": 1,
+      "unknown_during_latch": 0,
+      "missing_observable_latches": 0,
+      "mismatches": [],
+      "verdict": "PASS"
+    },
+    {
+      "run_id": "17964640027995418-CP1-pi_only-t01",
+      "received": 20,
+      "latch_intervals": 1,
+      "latches_observed": 1,
+      "unknown_during_latch": 0,
+      "missing_observable_latches": 0,
+      "mismatches": [],
+      "verdict": "PASS"
+    },
+    {
+      "run_id": "17964640137995418-CP1-ipc_only-t01",
+      "received": 21,
+      "latch_intervals": 1,
+      "latches_observed": 1,
+      "unknown_during_latch": 0,
+      "missing_observable_latches": 0,
+      "mismatches": [],
+      "verdict": "PASS"
+    },
+    {
+      "run_id": "17964640237995418-CP1-resolution-t01",
+      "received": 21,
+      "latch_intervals": 1,
+      "latches_observed": 1,
+      "unknown_during_latch": 0,
+      "missing_observable_latches": 0,
+      "mismatches": [],
+      "verdict": "PASS"
+    }
+  ],
+  "verdict": "PASS"
+}

@@ -1,0 +1,4 @@
+mkdir -p build/host
+gcc -fno-use-linker-plugin -std=gnu11 -Wall -Wextra -Wno-unused-parameter -O2 -g -Iinclude -DIRR_HOST_TEST -D__USE_MINGW_ANSI_STDIO=1 -o build/host/test_config.exe tests/unit/test_config.c src/common/config.c src/common/clock.c src/common/ipc_protocol_core.c src/telemetry/telemetry_json_core.c src/edge/control/pump_core.c src/edge/sensor/sensor_core.c 
+collect2.exe: error: ld returned 5 exit status
+mingw32-make: *** [Makefile:113: build/host/test_config.exe] Error 1
