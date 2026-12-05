@@ -11,6 +11,7 @@
 #include <unistd.h>
 #include "irrigation/metrics.h"
 #include "irrigation/rt.h"
+#include "irrigation/stress.h"
 #include "../common/ipc_native.h"
 #include "telemetry_json.h"
 
@@ -126,9 +127,19 @@ done:
 int main(int argc, char **argv)
 {
     telemetry_t t={0}; pthread_t worker;
+    stress_t *stress=NULL;
+    harness_t *harness=NULL;
+    ipc_client_t *test=NULL;
+    const char *cp1=getenv("IRR_CP1_HARNESS");
+    int cp1_enabled=cp1 && strcmp(cp1,"1")==0, valid=0;
     char error[160], detail[100]; struct sigaction action={0}; int rc;
     rc=config_from_args(&t.cfg,argc,argv,error,sizeof error);
     if (rc) { fprintf(stderr,"telemetry_genai_client: %s\n",error); return 2; }
+    if ((cp1 && strcmp(cp1,"0") && strcmp(cp1,"1")) ||
+        (cp1_enabled && t.cfg.mode==RUN_MODE_NORMAL)) {
+        fprintf(stderr,"IRR_CP1_HARNESS must be 0/1; CP1 is disabled in normal mode\n");
+        return 2;
+    }
     if ((rc=rt_set_self(IRR_PRIO_MAIN))) return 4;
     rc=evlog_open(&t.log,&t.cfg,"telemetry",4096,128);
     if (!rc) rc=evlog_start_writer(t.log,IRR_PRIO_LOG_WRITER);
@@ -136,9 +147,29 @@ int main(int argc, char **argv)
     action.sa_handler=stop_signal; sigemptyset(&action.sa_mask);
     if (sigaction(SIGTERM,&action,NULL)==-1 || sigaction(SIGINT,&action,NULL)==-1) { evlog_close(t.log); return 4; }
     evlog_event(t.log,"telemetry","RUN_START",0,EVLOG_NO_SEQ,"main=15 worker=12 logger=8; no pump command path");
+    if (cp1_enabled) {
+        rc=ipc_open(&test,IRR_ROLE_TEST_HARNESS,&t.cfg);
+        if (!rc) rc=stress_create(&stress,&t.cfg,t.log);
+        if (!rc) rc=stress_start(stress);
+        if (!rc) rc=harness_create(&harness,&t.cfg,t.log,test,stress);
+        if (!rc) rc=harness_start(harness);
+        if (rc) goto done;
+    }
     rc=rt_thread_create(&worker,"telemetry_poll",IRR_PRIO_TELEMETRY,telemetry_worker,&t);
     if (!rc) rc=pthread_join(worker,NULL);
     if (!rc) rc=t.rc;
+    if (harness) {
+        int result=harness_wait(harness,mono_now_ns(),&valid);
+        snprintf(detail,sizeof detail,"rc=%d valid=%d",result,valid);
+        evlog_critical(t.log,"telemetry","CP1_RESULT",0,EVLOG_NO_SEQ,detail);
+        if (!rc && (result || !valid)) rc=result ? result:EPROTO;
+    }
+done:
+    harness_stop(harness);
+    harness_destroy(harness);
+    stress_stop(stress);
+    stress_destroy(stress);
+    ipc_close(test);
     snprintf(detail,sizeof detail,"packets=%llu authenticated_snapshots=%llu rc=%d",(unsigned long long)t.packets,(unsigned long long)t.snapshots,rc);
     evlog_event(t.log,"telemetry","RUN_END",0,EVLOG_NO_SEQ,detail);
     evlog_close(t.log);

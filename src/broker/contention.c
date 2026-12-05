@@ -100,9 +100,10 @@ static void *audit_worker(void *arg)
         if (gate_wait(c,&c->arm_gate,mono_now_ns()+100*IRR_NS_PER_MS)) continue;
         if (atomic_load(&c->stop)) break;
         trial=c->trial;
-        /* ARM precedes target by at least 20 ms. The final gate determines release. */
-        if (c->target>mono_now_ns()+20*IRR_NS_PER_MS)
-            mono_sleep_until(c->target-20*IRR_NS_PER_MS);
+        /* ARM has already been acknowledged. Acquire now and announce actual
+         * readiness; a timer wake 20 ms before onset can arrive after the high
+         * request on a jittery VM. The real request/LOCK_ATTEMPT handshake still
+         * gates release and the identical 15 ms CPU work. No busy-wait lead-in. */
         trial_rc=pthread_mutex_lock(&c->mutex);
         if (trial_rc) { atomic_store(&c->error,trial_rc); atomic_store(&c->armed,0); continue; }
         acquired=mono_now_ns();
@@ -266,7 +267,7 @@ int broker_contention_access(broker_contention_t *c, rcvid_t id, const ipc_frame
     }
     do {
         struct _msg_info info;
-        struct timespec to=monotonic_after(10);
+        struct timespec to=monotonic_after(1);
         /* Slices let the real receiver return to service cancellation pulses.
          * No deferred worker retains rcvid or replies after cancellation. */
         if (MsgInfo(id,&info)==-1) return -1;

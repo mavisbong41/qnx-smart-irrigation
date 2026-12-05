@@ -33,14 +33,15 @@ struct harness {
 
     name_attach_t *att;
     int self_coid, broker_coid;
-    pthread_t th_gate, th_ctl;
-    int have_gate, have_ctl;
+    pthread_t th_gate, th_ctl, th_probe;
+    int have_gate, have_ctl, have_probe;
 
     pthread_mutex_t lock;
     pthread_cond_t cond;
     volatile int stop;
     uint32_t trial;
     int fault_acked, lock_held, lock_attempt, released, verdict, valid;
+    int arm_acked, probe_done, probe_rc;
     uint64_t t_fault_ack, t_lock_held, t_lock_attempt, t_release, onset;
     char reason[64];
 };
@@ -127,8 +128,13 @@ static void *gate_main(void *arg)
             evlog_event_at(h->log, now, 1, "harness_gate", "FAULT_ACK_RX", 0, EVLOG_NO_SEQ, d);
         } else if (rx.pulse.code == IRR_PULSE_CODE(IRR_PULSE_OFS_LOCK_HELD)) {
             pthread_mutex_lock(&h->lock);
-            h->lock_held = 1;
-            h->t_lock_held = now;
+            if ((uint32_t)rx.pulse.value.sival_int != h->trial)
+                invalidate_locked(h, "lock_held_trial_mismatch");
+            else {
+                h->lock_held = 1;
+                h->t_lock_held = now;
+                pthread_cond_broadcast(&h->cond);
+            }
             pthread_mutex_unlock(&h->lock);
             evlog_event_at(h->log, now, 1, "harness_gate", "LOCK_HELD_RX", 0, EVLOG_NO_SEQ, NULL);
         } else if (rx.pulse.code == IRR_PULSE_CODE(IRR_PULSE_OFS_BROKER_LOCK_ATTEMPT)) {
@@ -137,7 +143,8 @@ static void *gate_main(void *arg)
             pthread_mutex_lock(&h->lock);
             h->lock_attempt = 1;
             h->t_lock_attempt = now;
-            ok = h->lock_held && !h->released;
+            ok = h->lock_held && !h->released &&
+                 (uint32_t)rx.pulse.value.sival_int == h->trial;
             trial = h->trial;
             if (!ok)
                 invalidate_locked(h, h->lock_held ? "duplicate_lock_attempt" : "lock_attempt_before_lock_held");
@@ -145,8 +152,8 @@ static void *gate_main(void *arg)
             evlog_event_at(h->log, now, 1, "harness_gate", "BROKER_LOCK_ATTEMPT_RX", trial,
                            EVLOG_NO_SEQ, NULL);
             if (ok) {
-                /* release the low owner's test gate without donating priority,
-                 * then start the medium CPU load; then block again */
+                /* Separate FIXED_PRIORITY control channel, not the broker's
+                 * request receiver. No donation to the low audit owner. */
                 if (h->broker_coid != -1)
                     prc = MsgSendPulse(h->broker_coid, IRR_PRIO_AUDIT,
                                        IRR_PULSE_CODE(IRR_PULSE_OFS_RELEASE_TEST_LOAD), (int)trial);
@@ -158,12 +165,47 @@ static void *gate_main(void *arg)
                 h->t_release = mono_now_ns();
                 if (prc == -1 || src != 0)
                     invalidate_locked(h, prc == -1 ? "release_pulse_failed" : "stress_busy");
+                pthread_cond_broadcast(&h->cond);
                 pthread_mutex_unlock(&h->lock);
                 snprintf(d, sizeof d, "trial=%u release_pulse_rc=%d stress_rc=%d", trial, prc, src);
                 evlog_critical(h->log, "harness_gate", "GATE_RELEASE", trial, EVLOG_NO_SEQ, d);
             }
         }
     }
+    return NULL;
+}
+
+/* Fixed modes keep local OFF independent. This explicit test-only high-priority
+ * request exercises the same mutex with the configured bounded timeout. It is
+ * not the ordinary low-priority telemetry poller or an unbounded safety call. */
+static void *probe_main(void *arg)
+{
+    harness_t *h = arg;
+    uint8_t reply[IRR_PAYLOAD_SNAPSHOT_REPLY_LEN];
+    size_t n = 0;
+    uint64_t sent, returned;
+    int rc;
+    char d[EVLOG_DETAIL_MAX];
+    pthread_mutex_lock(&h->lock);
+    while (!h->stop && !h->verdict && !(h->arm_acked && h->lock_held))
+        pthread_cond_wait(&h->cond, &h->lock);
+    if (h->stop || h->verdict) {
+        pthread_mutex_unlock(&h->lock);
+        return NULL;
+    }
+    pthread_mutex_unlock(&h->lock);
+    sent = mono_now_ns();
+    rc = ipc_request(h->test, IRR_MSG_GET_SNAPSHOT, NULL, 0, reply, sizeof reply, &n,
+                     (uint64_t)h->cfg->ipc_timeout_ms * IRR_NS_PER_MS);
+    returned = mono_now_ns();
+    snprintf(d, sizeof d, "rc=%d wait_ns=%llu bytes=%u priority=%d", rc,
+             (unsigned long long)(returned-sent), (unsigned)n, IRR_PRIO_WATCHDOG);
+    evlog_critical(h->log, "harness_probe", "DIAGNOSTIC_RETURN", 1, EVLOG_NO_SEQ, d);
+    pthread_mutex_lock(&h->lock);
+    h->probe_rc = rc;
+    h->probe_done = 1;
+    pthread_cond_broadcast(&h->cond);
+    pthread_mutex_unlock(&h->lock);
     return NULL;
 }
 
@@ -217,6 +259,9 @@ static void *ctl_main(void *arg)
         put_u64(pl, onset);
         put_u32(pl + 8, h->cfg->lock_cpu_us);
         put_u32(pl + 12, h->cfg->stress_cpu_us);
+        pthread_mutex_lock(&h->lock);
+        h->onset = onset;
+        pthread_mutex_unlock(&h->lock);
         rc = ipc_request(h->test, IRR_MSG_TEST_ARM_CONTENTION, pl, sizeof pl, reply, sizeof reply,
                          &rlen, to);
         snprintf(d, sizeof d, "trial=%u rc=%d last_valid=%llu stale_onset=%llu lock_cpu_us=%u stress_cpu_us=%u",
@@ -228,17 +273,41 @@ static void *ctl_main(void *arg)
         h->onset = onset;
         if (rc != 0)
             invalidate_locked(h, "arm_failed");
+        else {
+            h->arm_acked = 1;
+            pthread_cond_broadcast(&h->cond);
+        }
         while (!h->verdict && !h->stop) {
             if (h->released) {
-                h->verdict = 1;
-                h->valid = 1;
-                snprintf(h->reason, sizeof h->reason, "ok");
                 break;
             }
             if (rt_cond_wait_until(&h->cond, &h->lock,
                                    onset + (uint64_t)H_VERDICT_AFTER_ONSET_MS * IRR_NS_PER_MS) == ETIMEDOUT) {
-                invalidate_locked(h, !h->lock_held ? "gate_timeout_no_lock_held"
-                                                   : "gate_timeout_no_lock_attempt");
+                if (!h->released)
+                    invalidate_locked(h, !h->lock_held ? "gate_timeout_no_lock_held"
+                                                       : "gate_timeout_no_lock_attempt");
+            }
+        }
+        if (!h->verdict && h->released && !h->stop) {
+            uint64_t cpu = 0, wall = 0;
+            pthread_mutex_unlock(&h->lock);
+            rc = stress_wait_done(h->stress, 1, onset + H_VERDICT_AFTER_ONSET_MS * IRR_NS_PER_MS,
+                                  &cpu, &wall);
+            pthread_mutex_lock(&h->lock);
+            if (rc || cpu < (uint64_t)h->cfg->stress_cpu_us * 1000)
+                invalidate_locked(h, "stress_incomplete");
+            while (h->have_probe && !h->probe_done && !h->verdict && !h->stop) {
+                rc = rt_cond_wait_until(&h->cond, &h->lock,
+                                       onset + H_VERDICT_AFTER_ONSET_MS * IRR_NS_PER_MS);
+                if (rc) invalidate_locked(h, "probe_incomplete");
+            }
+            if (h->have_probe && h->probe_done && h->probe_rc != 0 &&
+                !(h->cfg->mode == RUN_MODE_IPC_ONLY && h->probe_rc == ETIMEDOUT))
+                invalidate_locked(h, "probe_failed");
+            if (!h->verdict && !h->stop) {
+                h->verdict = h->valid = 1;
+                snprintf(h->reason, sizeof h->reason, "ok");
+                pthread_cond_broadcast(&h->cond);
             }
         }
         /* Gate events carry their own timestamps. Keep verdict fields intact in
@@ -281,6 +350,9 @@ int harness_create(harness_t **out, const run_config_t *cfg, evlog_t *log,
 int harness_start(harness_t *h)
 {
     int rc, i;
+    char path[512], header[128];
+    int pid = 0, chid = -1, protocol = -1;
+    unsigned long long receiver, audit;
     if (!h->pol.test_channels_enabled) {
         evlog_critical(h->log, "harness", "HARNESS_DISABLED", 0, EVLOG_NO_SEQ, "mode=normal");
         return 0;
@@ -293,8 +365,20 @@ int harness_start(harness_t *h)
     h->self_coid = ConnectAttach(0, 0, h->att->chid, _NTO_SIDE_CHANNEL, 0);
     if (h->self_coid == -1)
         return errno;
+    /* Same private metadata discovery as the P3 native diagnostic. The gate is
+     * deliberately not published as the application request channel. */
+    if ((size_t)snprintf(path, sizeof path, "%s/p3-broker-meta.csv", h->cfg->evidence_dir) >= sizeof path)
+        return ENAMETOOLONG;
     for (i = 0; i < H_OPEN_ATTEMPTS && h->broker_coid == -1; i++) {
-        h->broker_coid = name_open(IRR_BROKER_NAME, 0);
+        FILE *f = fopen(path, "r");
+        if (f) {
+            if (fgets(header, sizeof header, f) &&
+                fscanf(f, "%d,%llu,%llu,%d,%d", &pid, &receiver, &audit, &chid, &protocol) == 5 &&
+                pid > 0 && chid >= 0 && protocol == (h->pol.broker_mutex_inherit ? RT_MUTEX_INHERIT : RT_MUTEX_NONE))
+                h->broker_coid = ConnectAttach(0, pid, chid, _NTO_SIDE_CHANNEL,
+                                              _NTO_COF_CLOEXEC | _NTO_COF_NOSHARE);
+            fclose(f);
+        }
         if (h->broker_coid == -1)
             mono_sleep_until(mono_now_ns() + 100 * IRR_NS_PER_MS);
     }
@@ -304,6 +388,11 @@ int harness_start(harness_t *h)
     if (rc != 0)
         return rc;
     h->have_gate = 1;
+    if (h->pol.local_off_first) {
+        rc = rt_thread_create(&h->th_probe, "harness_probe", IRR_PRIO_WATCHDOG, probe_main, h);
+        if (rc) return rc;
+        h->have_probe = 1;
+    }
     rc = rt_thread_create(&h->th_ctl, "harness_ctl", IRR_PRIO_TELEMETRY, ctl_main, h);
     if (rc != 0)
         return rc;
@@ -334,16 +423,20 @@ void harness_stop(harness_t *h)
     h->stop = 1;
     pthread_cond_broadcast(&h->cond);
     pthread_mutex_unlock(&h->lock);
+    if (h->have_ctl) {
+        /* ctl may be inside a bounded ipc_request; it returns within the IPC timeout */
+        pthread_join(h->th_ctl, NULL);
+        h->have_ctl = 0;
+    }
+    if (h->have_probe) {
+        pthread_join(h->th_probe, NULL);
+        h->have_probe = 0;
+    }
     if (h->self_coid != -1)
         (void)MsgSendPulse(h->self_coid, IRR_PRIO_HARNESS_GATE, IRR_PULSE_CODE(H_PULSE_STOP_OFS), 0);
     if (h->have_gate) {
         pthread_join(h->th_gate, NULL);
         h->have_gate = 0;
-    }
-    if (h->have_ctl) {
-        /* ctl may be inside a bounded ipc_request; it returns within the IPC timeout */
-        pthread_join(h->th_ctl, NULL);
-        h->have_ctl = 0;
     }
 }
 
@@ -352,7 +445,7 @@ void harness_destroy(harness_t *h)
     if (h == NULL)
         return;
     if (h->broker_coid != -1)
-        name_close(h->broker_coid);
+        ConnectDetach(h->broker_coid);
     if (h->self_coid != -1)
         ConnectDetach(h->self_coid);
     if (h->att)
