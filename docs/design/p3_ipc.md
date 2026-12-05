@@ -39,7 +39,9 @@ TEST_START_STRESS and TEST_INJECT_SENSOR_FAULT return signed ENOTSUP in test mod
 All test operations are denied in normal mode. The broker now reproduces PI in
 an isolated authenticated native diagnostic. The full stale-to-pump-OFF
 experiment still needs P1/P2 integration; prompt ACKs are not safety evidence.
-Telemetry, UDP/dashboard/GenAI (P3-09..11) are also subsequent work.
+Telemetry, UDP/dashboard and local GenAI (P3-09..11) are implemented and tested
+separately; see [the telemetry guide](p3_telemetry.md). Full team integration
+and the individual literature/report responsibilities remain separate.
 
 ## Protocol and lifecycle details
 
@@ -232,7 +234,8 @@ nanoseconds, return codes and 64-bit rcvids, and `manifest.json` for tested hash
   refusal; temporary generated keys were deleted after verification.
 - QNX SDP 8.0 x86_64: all six binaries cross-built with Wall/Wextra/Werror,
   including the timeout peer and contention harness.
-  This includes compiling A/B/telemetry placeholders; it is not integration proof.
+  A/B placeholders still compile; this is not integration proof. Telemetry is now
+  implemented and additionally exercised in its own native component run.
 - Earlier native QNX execution on 2026-12-04: five cases PASS, zero FAIL, one BLOCKED
   after the connection-isolation fix. T10 reports a verified 72-byte snapshot;
   T11-HMAC passes the RFC vector; T11-T12 passes the implemented rejection cases;

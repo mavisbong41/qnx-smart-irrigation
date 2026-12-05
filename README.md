@@ -8,12 +8,15 @@ order before changing code. Coding agents must follow [`AGENTS.md`](AGENTS.md).
 
 ## Status
 
-The Member C branch implements the initial native IPC broker/client and security
-codec; see [`docs/design/p3_ipc.md`](docs/design/p3_ipc.md) for its scope, tests and
-target commands. Sensor/control/telemetry entry points in this branch remain
-bootstrap placeholders pending their owners' integration. Cross-building is not
-QNX runtime evidence: target acceptance still requires actual execution (see
-[`docs/G0_CHECKLIST.md`](docs/G0_CHECKLIST.md)).
+The Member C branch implements the native IPC broker/client, security codec,
+contention diagnostic, telemetry process, UDP receiver, live/replay dashboard
+and local GenAI adapter. See [IPC tests](docs/design/p3_ipc.md),
+[contention evidence](docs/design/p3_contention.md) and the
+[telemetry/dashboard guide](docs/design/p3_telemetry.md).
+Actual QNX component runs and model responses are retained under `evidence/summary/`.
+Sensor/control entry points on this branch remain placeholders pending owner
+integration. The labeled P3 report publisher is test infrastructure; it does not
+replace P1/P2 or prove the full pump safety experiment.
 
 ## Ownership
 
@@ -72,3 +75,24 @@ All three binaries take `--config PATH --run-id ID --mode MODE` where MODE is on
 run nonce used in the wire protocol and the whole string is the evidence directory name.
 
 Start order on the target: broker, then edge, then telemetry (see `scripts/`).
+
+## Member C dashboard and native telemetry test
+
+Run from the repository on this Windows PC (vm1 and QNX SDP 8.0 required):
+
+```powershell
+python host/setup_local_model.py --model qwen3
+python host/start_local_model.py --background
+python host/run_telemetry_tests.py --target 192.168.56.101 --with-genai
+```
+
+For the actual captured run already in this branch:
+
+```powershell
+python host/telemetry_dashboard.py --http-port 8013 --replay evidence/summary/p3-telemetry-1796458476239583700/host/capture.jsonl --comparison evidence/summary/p3-native-1796399244203901400/contention-summary.json --analysis evidence/summary/p3-telemetry-1796458476239583700/genai-qwen3-attempt-02/display-analysis.json
+```
+
+Open [the local dashboard](http://127.0.0.1:8013). Replay is visibly labeled
+REPLAY; it uses real captured QNX packets containing explicitly scripted
+COMPONENT_TEST reports. Model/runtime downloads remain in ignored `build/`.
+GenAI is interpretation requiring review and has no pump-control API.
