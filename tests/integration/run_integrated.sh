@@ -1,7 +1,7 @@
 #!/bin/sh
 # Integrated P1+P2+P3 run on the QNX target (P2-09). Run ON the target from a
-# directory holding bin/{ipc_security_broker,irrigation_edge,m4_load},
-# lib/libcrypto.so.3 (from the SDP) and experiment.conf:
+# directory holding bin/{ipc_security_broker,irrigation_edge,m4_load,
+# telemetry_genai_client}, lib/{libcrypto.so.3,libsocket.so.4} and experiment.conf:
 #
 #   sh run_integrated.sh [TRIALS] [CASE...]
 #
@@ -10,8 +10,9 @@
 #   irrigation_edge     (P1 sensor + P2 control + P3 EDGE client)
 #   m4_load             (P2 test driver: FAULT_ACK, M4 burn, broker SIGSTOP/KILL)
 # The moisture dropout comes from P1's own sensor schedule (fault_after_ms);
-# no test double is linked anywhere. telemetry_genai_client (P3-09) is still a
-# P3 placeholder and is not started.
+# no test double is linked anywhere. The independent telemetry process publishes
+# authenticated snapshots over UDP; start the host receiver before this script.
+# This CP2 suite uses m4_load, so CP1's exclusive test-channel owner is disabled.
 #
 # Config: experiment.conf unchanged except role_key_dir (per-run private keys,
 # made here from /dev/urandom, mode 600, deleted at exit, never copied off) and,
@@ -25,6 +26,7 @@ TRIALS=${1:-10}
 ONLY=" ${*:-} "
 HERE=$(pwd)
 export LD_LIBRARY_PATH="$HERE/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+unset IRR_CP1_HARNESS IRR_TELEMETRY_SOURCE
 
 KEYS="$HERE/keys"
 rm -rf "$KEYS"
@@ -91,10 +93,15 @@ for spec in I-normal:normal:-:0 \
         fi
         ./bin/irrigation_edge --config i.conf $A > "$dir/edge.stdout" 2>&1 &
         epid=$!
-        echo "broker=$bpid edge=$epid m4load=${lpid:--}" > "$dir/pids.txt"
+        ./bin/telemetry_genai_client --config i.conf $A > "$dir/telemetry.stdout" 2>&1 &
+        tpid=$!
+        echo "broker=$bpid edge=$epid telemetry=$tpid m4load=${lpid:--}" > "$dir/pids.txt"
         sleep 3
         pidin -p $epid > "$dir/pidin-edge.txt" 2>&1
+        pidin -p $tpid threads > "$dir/pidin-telemetry.txt" 2>&1
         reap $epid $CUT_S "$dir"; erc=$RC
+        reap $tpid 5 "$dir"; trc=$RC
+        printf '%s\n' "$trc" > "$dir/telemetry-exit.txt"
         lrc=-
         if [ -n "$lpid" ]; then reap $lpid 5 "$dir"; lrc=$RC; fi
         kill -CONT $bpid 2>/dev/null
