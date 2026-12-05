@@ -23,6 +23,11 @@ not a portable worst-case execution-time guarantee.
   count, **not timing suitability**. The CPU0 anomaly is observed correlation;
   its underlying hypervisor/kernel cause is unproven.
   [Probe data](../evidence/summary/pvg0-20261205/summary.json).
+- The master integration protocol specifies a one-vCPU VM. This accepted
+  matrix used a two-vCPU VM with critical threads requested on CPU1 because
+  CPU0 showed the timer anomaly. It demonstrates the observed mechanisms on
+  this target, but is a documented protocol deviation. The team must decide
+  whether a separate one-vCPU rerun is required for its final claims.
 - G0-01..08 passed on CPU1. G0-09/10 remain `BLOCKED` in `qnx_tests g0`
   because they are manual rows. G0-09 has now been checked separately: the
   accepted `resolution.kev` opened in Momentics 8.0.3 System Profiler, its
@@ -104,6 +109,9 @@ local ignored `evidence/raw-runs/`, and neither counts as accepted evidence.
 2. All three owners review the public contract/config and record their
    decision on the `contract-v1` tag. Do not claim team sign-off from this
    automated run.
-3. Confirm the final literature citations and unavailable lecturer material,
+3. Review the one-vCPU protocol deviation above and either accept the scope
+   of the two-vCPU CPU1 results or repeat the matrix on a suitable one-vCPU
+   target. Do not describe the current run as a one-vCPU experiment.
+4. Confirm the final literature citations and unavailable lecturer material,
    report, all-three-member video narration, reflections and submission ZIP
    with actual `.kev`/CSV. These are team deliverables after code acceptance.

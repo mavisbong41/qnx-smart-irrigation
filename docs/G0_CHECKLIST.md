@@ -5,7 +5,7 @@ is git-ignored until curated). Do not tick an item without actual target evidenc
 
 | # | Item | Who | Status | Evidence |
 |---|---|---|---|---|
-| 1 | QNX account + non-commercial licence, QSC, SDP 8.0 installed | each | NOT DONE | |
+| 1 | QNX account + non-commercial licence, QSC, SDP 8.0 installed | each | PARTIAL | SDP 8.0 `qcc` built the project and the QNX 8.0 VM ran it; each member's account/licence and QSC access have not been independently checked. [Fresh build](../evidence/summary/pvbuild-20261205/summary.json) |
 | 2 | x86_64 virtual target boots, SSH/qconn reachable; record actual CPU count | all | DONE for current vm1 qconn and prior P2 SSH | Prior one-core target was checked 2026-12-03. Current vm1 is QNX 8.0 x86_64, two vCPUs, qconn on 192.168.56.101:8000; current tests run as qnxuser on CPU1. | [Pre-video acceptance](PRE_VIDEO_ACCEPTANCE.md), [target info](../evidence/summary/pvg0-20261205/target-info.txt) |
 | 3 | `qcc` builds Hello World, deploy, run; `uname -a`, `pidin info` saved | all | DONE (P2) | Hello World via Momentics (reported by P2); `uname`/`pidin info` saved | `evidence/summary/target-20261203/target-info.txt` |
 | 4 | `make all` on fresh clone of `main` | all | PARTIAL | Fresh committed integration branch clone built `all test-qnx` with strict `-Werror`; clean `main` awaits reviewed merge. Windows checkout needs short path and `core.longpaths=true`. [Build](../evidence/summary/pvbuild-20261205/summary.json) |
