@@ -59,7 +59,7 @@ HOST_TESTS     := $(patsubst tests/unit/%.c,$(HOST_OUT)/%$(EXE),$(HOST_TEST_SRCS
 .PHONY: all test-qnx test-host clean
 
 all: $(QNX_OUT)/irrigation_edge $(QNX_OUT)/ipc_security_broker \
-     $(QNX_OUT)/telemetry_genai_client $(QNX_OUT)/qnx_tests $(QNX_OUT)/p3_timeout_peer $(QNX_OUT)/p3_contention_tests
+     $(QNX_OUT)/telemetry_genai_client $(QNX_OUT)/qnx_tests $(QNX_OUT)/p3_timeout_peer $(QNX_OUT)/p3_contention_tests $(QNX_OUT)/p3_telemetry_fixture
 
 $(QNX_OUT):
 	mkdir -p $@
@@ -73,7 +73,7 @@ $(QNX_OUT)/irrigation_edge: $(EDGE_SRCS) $(IPC_HEADERS) | $(QNX_OUT)
 $(QNX_OUT)/ipc_security_broker: $(BROKER_ALL) $(IPC_HEADERS) $(wildcard src/broker/*.h) | $(QNX_OUT)
 	$(QCC) $(QNX_CFLAGS) -o $@ $(BROKER_ALL) $(QNX_LDLIBS)
 
-$(QNX_OUT)/telemetry_genai_client: $(TELEMETRY_ALL) $(IPC_HEADERS) | $(QNX_OUT)
+$(QNX_OUT)/telemetry_genai_client: $(TELEMETRY_ALL) $(IPC_HEADERS) $(wildcard src/telemetry/*.h) | $(QNX_OUT)
 	$(QCC) $(QNX_CFLAGS) -o $@ $(TELEMETRY_ALL) $(QNX_LDLIBS) $(TELEMETRY_LDLIBS)
 
 $(QNX_OUT)/qnx_tests: $(QNX_TESTS_ALL) $(IPC_HEADERS) tests/p3/timeout_fixture.h | $(QNX_OUT)
@@ -85,9 +85,12 @@ $(QNX_OUT)/p3_timeout_peer: tests/p3/timeout_peer_main.c tests/p3/timeout_fixtur
 $(QNX_OUT)/p3_contention_tests: tests/p3/contention_main.c $(COMMON_SRCS) $(IPC_HEADERS) | $(QNX_OUT)
 	$(QCC) $(QNX_CFLAGS) -o $@ tests/p3/contention_main.c $(COMMON_SRCS) $(QNX_LDLIBS)
 
+$(QNX_OUT)/p3_telemetry_fixture: tests/p3/telemetry_fixture_main.c $(COMMON_SRCS) $(IPC_HEADERS) | $(QNX_OUT)
+	$(QCC) $(QNX_CFLAGS) -o $@ tests/p3/telemetry_fixture_main.c $(COMMON_SRCS) $(QNX_LDLIBS)
+
 test-qnx: $(QNX_OUT)/qnx_tests $(QNX_OUT)/p3_timeout_peer
 
-$(HOST_OUT)/%$(EXE): tests/unit/%.c $(HOST_LIB_SRCS) $(IPC_HEADERS) | $(HOST_OUT)
+$(HOST_OUT)/%$(EXE): tests/unit/%.c $(HOST_LIB_SRCS) $(IPC_HEADERS) $(wildcard src/telemetry/*.h) | $(HOST_OUT)
 	$(HOSTCC) $(HOST_CFLAGS) -o $@ $< $(HOST_LIB_SRCS) $(HOST_LDLIBS)
 
 test-host: $(HOST_TESTS)
