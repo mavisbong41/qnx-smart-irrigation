@@ -85,7 +85,7 @@ static void dispatch(broker_t *b, rcvid_t rcvid, const struct _msg_info *info,
     uint64_t received=mono_now_ns();
     size_t payload_len=0, frame_len=0;
     uint16_t role;
-    int rc, reply_rc, arm_ready=0;
+    int rc, reply_rc, arm_ready=0, pump_changed=0;
     /* Check copied AND original message lengths before reading any fields. */
     if (info->srcmsglen<IRR_WIRE_HEADER_LEN+IRR_WIRE_TAG_LEN ||
         info->srcmsglen>IRR_WIRE_MAX_FRAME || info->msglen!=info->srcmsglen) {
@@ -123,7 +123,11 @@ static void dispatch(broker_t *b, rcvid_t rcvid, const struct _msg_info *info,
         broker_contention_status(b->contention,payload);
         payload_len=IRR_PAYLOAD_TEST_STATUS_LEN;
         b->store.last_seq[role]=f.seq;
-    } else if (!rc) rc=ipc_store_request(&b->store,&f,received,b->cfg.stale_ms,payload,&payload_len);
+    } else if (!rc) {
+        if (f.type==IRR_MSG_PUMP_REPORT)
+            pump_changed=!b->store.have_pump || memcmp(b->store.pump,f.payload,32)!=0;
+        rc=ipc_store_request(&b->store,&f,received,b->cfg.stale_ms,payload,&payload_len);
+    }
     if (!rc && f.type==IRR_MSG_REGISTER_EVENT) {
         peer->event=event; peer->event_rcvid=rcvid; peer->subscribed=1;
     }
@@ -145,7 +149,7 @@ static void dispatch(broker_t *b, rcvid_t rcvid, const struct _msg_info *info,
     } else {
         if (arm_ready) broker_contention_commit_arm(b->contention);
         broker_log(b,"IPC_REPLY",&f,rc);
-        if (!rc && (f.type==IRR_MSG_SAFETY_STOP_REQUEST || f.type==IRR_MSG_TEST_TRIGGER_EVENT))
+        if (!rc && (pump_changed || f.type==IRR_MSG_SAFETY_STOP_REQUEST || f.type==IRR_MSG_TEST_TRIGGER_EVENT))
             deliver_events(b);
     }
 }
