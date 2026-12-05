@@ -6,7 +6,11 @@
 set -u
 MAIN_TRIALS=${1:-1}
 AUX_TRIALS=${2:-1}
-shift 2 2>/dev/null || set --
+if [ "$#" -ge 2 ]; then
+    shift 2
+else
+    set --
+fi
 SELECTED=" $* "
 case "$MAIN_TRIALS:$AUX_TRIALS" in
     *[!0-9:]*|0:*|*:0|*:|:*) echo 'trial counts must be positive integers' >&2; exit 2 ;;
