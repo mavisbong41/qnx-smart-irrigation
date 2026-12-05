@@ -35,13 +35,7 @@ static struct timespec monotonic_after(unsigned ms)
 
 static int verify_worker(int priority)
 {
-    unsigned mask=0;
-    int rc=rt_verify_self(priority,NULL);
-    if (!rc && getenv("IRR_P3_REQUIRE_CPU0")) {
-        if (ThreadCtl(_NTO_TCTL_RUNMASK_GET_AND_SET,&mask)==-1) rc=errno;
-        else if (mask!=1) rc=EINVAL;
-    }
-    return rc;
+    return rt_verify_self(priority,NULL);
 }
 
 static int gate_wait(broker_contention_t *c, sem_t *gate, uint64_t end)

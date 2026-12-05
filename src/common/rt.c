@@ -61,14 +61,34 @@ int rt_verify_self(int expected_prio, int *actual_prio)
 #ifdef __QNX__
     if (policy != SCHED_FIFO || sp.sched_priority != expected_prio)
         return EPERM;
-    /* Controlled test runs may use inherited CPU-0 affinity on an SMP image.
-     * Read back the calling thread's actual mask; zero requests no change. */
-    if (getenv("IRR_P3_REQUIRE_CPU0")) {
+    /* Controlled experiments use one verified CPU on an SMP image. A zero
+     * argument reads the current runmask without changing it. Preserve the
+     * original CPU0 diagnostic switch for older recorded runs. */
+    {
+        const char *requested = getenv("IRR_P3_REQUIRE_CPU");
+        int legacy_cpu0 = getenv("IRR_P3_REQUIRE_CPU0") != NULL;
+        unsigned wanted = 0;
         unsigned mask = 0;
-        if (ThreadCtl(_NTO_TCTL_RUNMASK_GET_AND_SET, &mask) == -1)
-            return errno;
-        if (mask != 1)
+        if (requested) {
+            char *end;
+            unsigned long cpu;
+            if (!*requested)
+                return EINVAL;
+            cpu = strtoul(requested, &end, 10);
+            if (*end || cpu >= 32)
+                return EINVAL;
+            wanted = 1u << cpu;
+        }
+        if (legacy_cpu0 && wanted && wanted != 1)
             return EINVAL;
+        if (legacy_cpu0)
+            wanted = 1;
+        if (wanted) {
+            if (ThreadCtl(_NTO_TCTL_RUNMASK_GET_AND_SET, &mask) == -1)
+                return errno;
+            if (mask != wanted)
+                return EINVAL;
+        }
     }
 #else
     (void)expected_prio;
