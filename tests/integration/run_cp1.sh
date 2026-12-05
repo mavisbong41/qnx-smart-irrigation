@@ -11,7 +11,11 @@ if [ "$#" -ge 2 ]; then
 else
     set --
 fi
-SELECTED=" $* "
+if [ "$#" -gt 0 ]; then
+    SELECTED=" $* "
+else
+    SELECTED="  "
+fi
 case "$MAIN_TRIALS:$AUX_TRIALS" in
     *[!0-9:]*|0:*|*:0|*:|:*) echo 'trial counts must be positive integers' >&2; exit 2 ;;
 esac
