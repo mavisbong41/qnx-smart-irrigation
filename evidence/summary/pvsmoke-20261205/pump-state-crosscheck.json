@@ -1,0 +1,163 @@
+{
+  "scope": "pump monitoring consistency; not proof of safety deadlines or all task timing",
+  "monitoring_grace_ms": 100,
+  "runs": [
+    {
+      "run_id": "179646694714827546-I-normal-t01",
+      "received": 13,
+      "latch_intervals": 0,
+      "latches_observed": 0,
+      "unknown_during_latch": 0,
+      "missing_observable_latches": 0,
+      "shutdown_observed": false,
+      "missing_observable_shutdown": 0,
+      "mismatches": [],
+      "verdict": "PASS"
+    },
+    {
+      "run_id": "179646695614827546-I-resolution-t01",
+      "received": 17,
+      "latch_intervals": 1,
+      "latches_observed": 1,
+      "unknown_during_latch": 0,
+      "missing_observable_latches": 0,
+      "shutdown_observed": false,
+      "missing_observable_shutdown": 0,
+      "mismatches": [],
+      "verdict": "PASS"
+    },
+    {
+      "run_id": "179646696614827546-I-ipc_only-t01",
+      "received": 16,
+      "latch_intervals": 1,
+      "latches_observed": 1,
+      "unknown_during_latch": 0,
+      "missing_observable_latches": 0,
+      "shutdown_observed": false,
+      "missing_observable_shutdown": 0,
+      "mismatches": [],
+      "verdict": "PASS"
+    },
+    {
+      "run_id": "179646697514827546-I-baseline-t01",
+      "received": 17,
+      "latch_intervals": 1,
+      "latches_observed": 1,
+      "unknown_during_latch": 0,
+      "missing_observable_latches": 0,
+      "shutdown_observed": false,
+      "missing_observable_shutdown": 0,
+      "mismatches": [],
+      "verdict": "PASS"
+    },
+    {
+      "run_id": "179646698414827546-I-pi_only-t01",
+      "received": 17,
+      "latch_intervals": 1,
+      "latches_observed": 1,
+      "unknown_during_latch": 0,
+      "missing_observable_latches": 0,
+      "shutdown_observed": false,
+      "missing_observable_shutdown": 0,
+      "mismatches": [],
+      "verdict": "PASS"
+    },
+    {
+      "run_id": "179646699314827546-I-resolution-stall-t01",
+      "received": 14,
+      "latch_intervals": 1,
+      "latches_observed": 0,
+      "unknown_during_latch": 1,
+      "missing_observable_latches": 0,
+      "shutdown_observed": false,
+      "missing_observable_shutdown": 0,
+      "mismatches": [],
+      "verdict": "PASS"
+    },
+    {
+      "run_id": "179646700214827546-I-baseline-stall-t01",
+      "received": 14,
+      "latch_intervals": 1,
+      "latches_observed": 0,
+      "unknown_during_latch": 0,
+      "missing_observable_latches": 0,
+      "shutdown_observed": false,
+      "missing_observable_shutdown": 0,
+      "mismatches": [],
+      "verdict": "PASS"
+    },
+    {
+      "run_id": "179646701214827546-I-pi_only-stall-t01",
+      "received": 14,
+      "latch_intervals": 1,
+      "latches_observed": 0,
+      "unknown_during_latch": 0,
+      "missing_observable_latches": 0,
+      "shutdown_observed": false,
+      "missing_observable_shutdown": 0,
+      "mismatches": [],
+      "verdict": "PASS"
+    },
+    {
+      "run_id": "179646702114827546-I-resolution-kill-t01",
+      "received": 14,
+      "latch_intervals": 1,
+      "latches_observed": 0,
+      "unknown_during_latch": 1,
+      "missing_observable_latches": 0,
+      "shutdown_observed": false,
+      "missing_observable_shutdown": 0,
+      "mismatches": [],
+      "verdict": "PASS"
+    },
+    {
+      "run_id": "179646702916494618-CP1-baseline-t01",
+      "received": 21,
+      "latch_intervals": 1,
+      "latches_observed": 1,
+      "unknown_during_latch": 0,
+      "missing_observable_latches": 0,
+      "shutdown_observed": true,
+      "missing_observable_shutdown": 0,
+      "mismatches": [],
+      "verdict": "PASS"
+    },
+    {
+      "run_id": "179646703916494618-CP1-pi_only-t01",
+      "received": 21,
+      "latch_intervals": 1,
+      "latches_observed": 1,
+      "unknown_during_latch": 0,
+      "missing_observable_latches": 0,
+      "shutdown_observed": true,
+      "missing_observable_shutdown": 0,
+      "mismatches": [],
+      "verdict": "PASS"
+    },
+    {
+      "run_id": "179646704916494618-CP1-ipc_only-t01",
+      "received": 22,
+      "latch_intervals": 1,
+      "latches_observed": 1,
+      "unknown_during_latch": 0,
+      "missing_observable_latches": 0,
+      "shutdown_observed": true,
+      "missing_observable_shutdown": 0,
+      "mismatches": [],
+      "verdict": "PASS"
+    },
+    {
+      "run_id": "179646706016494618-CP1-resolution-t01",
+      "received": 22,
+      "latch_intervals": 1,
+      "latches_observed": 1,
+      "unknown_during_latch": 0,
+      "missing_observable_latches": 0,
+      "shutdown_observed": true,
+      "missing_observable_shutdown": 0,
+      "mismatches": [],
+      "verdict": "PASS"
+    }
+  ],
+  "verdict": "PASS"
+}

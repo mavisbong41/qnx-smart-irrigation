@@ -1,0 +1,519 @@
+{
+  "scope": "Received UDP data and QNX send logs for paired CP1/CP2 main trials",
+  "note": "Missing received packets may reflect the deliberately paused host receiver. No malicious messages are injected in these trials; invalid-accepted claims come only from the native P3 security tests.",
+  "groups": {
+    "cp2_baseline": {
+      "counts": {
+        "trials": 10,
+        "packets": 140,
+        "sent": 140,
+        "send_fail": 0,
+        "missing_received": 0,
+        "unexpected_received": 0,
+        "duplicate": 0,
+        "out_of_order": 0,
+        "inconsistent": 0,
+        "unavailable_snapshots": 10,
+        "stale_snapshots": 44
+      },
+      "trials": [
+        {
+          "run_id": "179646739717461274-I-baseline-stall-t01",
+          "sent": 14,
+          "received": 14,
+          "missing_received": [],
+          "unexpected_received": [],
+          "duplicate": 0,
+          "out_of_order": 0,
+          "inconsistent": 0,
+          "send_fail": 0
+        },
+        {
+          "run_id": "179646740617461274-I-baseline-stall-t02",
+          "sent": 14,
+          "received": 14,
+          "missing_received": [],
+          "unexpected_received": [],
+          "duplicate": 0,
+          "out_of_order": 0,
+          "inconsistent": 0,
+          "send_fail": 0
+        },
+        {
+          "run_id": "179646741517461274-I-baseline-stall-t03",
+          "sent": 14,
+          "received": 14,
+          "missing_received": [],
+          "unexpected_received": [],
+          "duplicate": 0,
+          "out_of_order": 0,
+          "inconsistent": 0,
+          "send_fail": 0
+        },
+        {
+          "run_id": "179646742517461274-I-baseline-stall-t04",
+          "sent": 14,
+          "received": 14,
+          "missing_received": [],
+          "unexpected_received": [],
+          "duplicate": 0,
+          "out_of_order": 0,
+          "inconsistent": 0,
+          "send_fail": 0
+        },
+        {
+          "run_id": "179646743417461274-I-baseline-stall-t05",
+          "sent": 14,
+          "received": 14,
+          "missing_received": [],
+          "unexpected_received": [],
+          "duplicate": 0,
+          "out_of_order": 0,
+          "inconsistent": 0,
+          "send_fail": 0
+        },
+        {
+          "run_id": "179646744317461274-I-baseline-stall-t06",
+          "sent": 14,
+          "received": 14,
+          "missing_received": [],
+          "unexpected_received": [],
+          "duplicate": 0,
+          "out_of_order": 0,
+          "inconsistent": 0,
+          "send_fail": 0
+        },
+        {
+          "run_id": "179646745217461274-I-baseline-stall-t07",
+          "sent": 14,
+          "received": 14,
+          "missing_received": [],
+          "unexpected_received": [],
+          "duplicate": 0,
+          "out_of_order": 0,
+          "inconsistent": 0,
+          "send_fail": 0
+        },
+        {
+          "run_id": "179646746117461274-I-baseline-stall-t08",
+          "sent": 14,
+          "received": 14,
+          "missing_received": [],
+          "unexpected_received": [],
+          "duplicate": 0,
+          "out_of_order": 0,
+          "inconsistent": 0,
+          "send_fail": 0
+        },
+        {
+          "run_id": "179646747117461274-I-baseline-stall-t09",
+          "sent": 14,
+          "received": 14,
+          "missing_received": [],
+          "unexpected_received": [],
+          "duplicate": 0,
+          "out_of_order": 0,
+          "inconsistent": 0,
+          "send_fail": 0
+        },
+        {
+          "run_id": "179646748017461274-I-baseline-stall-t10",
+          "sent": 14,
+          "received": 14,
+          "missing_received": [],
+          "unexpected_received": [],
+          "duplicate": 0,
+          "out_of_order": 0,
+          "inconsistent": 0,
+          "send_fail": 0
+        }
+      ]
+    },
+    "cp2_resolution": {
+      "counts": {
+        "trials": 10,
+        "packets": 138,
+        "sent": 140,
+        "send_fail": 0,
+        "missing_received": 2,
+        "unexpected_received": 0,
+        "duplicate": 0,
+        "out_of_order": 0,
+        "inconsistent": 0,
+        "unavailable_snapshots": 9,
+        "stale_snapshots": 41
+      },
+      "trials": [
+        {
+          "run_id": "179646730517461274-I-resolution-stall-t01",
+          "sent": 14,
+          "received": 12,
+          "missing_received": [
+            7,
+            8
+          ],
+          "unexpected_received": [],
+          "duplicate": 0,
+          "out_of_order": 0,
+          "inconsistent": 0,
+          "send_fail": 0
+        },
+        {
+          "run_id": "179646731417461274-I-resolution-stall-t02",
+          "sent": 14,
+          "received": 14,
+          "missing_received": [],
+          "unexpected_received": [],
+          "duplicate": 0,
+          "out_of_order": 0,
+          "inconsistent": 0,
+          "send_fail": 0
+        },
+        {
+          "run_id": "179646732317461274-I-resolution-stall-t03",
+          "sent": 14,
+          "received": 14,
+          "missing_received": [],
+          "unexpected_received": [],
+          "duplicate": 0,
+          "out_of_order": 0,
+          "inconsistent": 0,
+          "send_fail": 0
+        },
+        {
+          "run_id": "179646733217461274-I-resolution-stall-t04",
+          "sent": 14,
+          "received": 14,
+          "missing_received": [],
+          "unexpected_received": [],
+          "duplicate": 0,
+          "out_of_order": 0,
+          "inconsistent": 0,
+          "send_fail": 0
+        },
+        {
+          "run_id": "179646734217461274-I-resolution-stall-t05",
+          "sent": 14,
+          "received": 14,
+          "missing_received": [],
+          "unexpected_received": [],
+          "duplicate": 0,
+          "out_of_order": 0,
+          "inconsistent": 0,
+          "send_fail": 0
+        },
+        {
+          "run_id": "179646735117461274-I-resolution-stall-t06",
+          "sent": 14,
+          "received": 14,
+          "missing_received": [],
+          "unexpected_received": [],
+          "duplicate": 0,
+          "out_of_order": 0,
+          "inconsistent": 0,
+          "send_fail": 0
+        },
+        {
+          "run_id": "179646736017461274-I-resolution-stall-t07",
+          "sent": 14,
+          "received": 14,
+          "missing_received": [],
+          "unexpected_received": [],
+          "duplicate": 0,
+          "out_of_order": 0,
+          "inconsistent": 0,
+          "send_fail": 0
+        },
+        {
+          "run_id": "179646736917461274-I-resolution-stall-t08",
+          "sent": 14,
+          "received": 14,
+          "missing_received": [],
+          "unexpected_received": [],
+          "duplicate": 0,
+          "out_of_order": 0,
+          "inconsistent": 0,
+          "send_fail": 0
+        },
+        {
+          "run_id": "179646737817461274-I-resolution-stall-t09",
+          "sent": 14,
+          "received": 14,
+          "missing_received": [],
+          "unexpected_received": [],
+          "duplicate": 0,
+          "out_of_order": 0,
+          "inconsistent": 0,
+          "send_fail": 0
+        },
+        {
+          "run_id": "179646738817461274-I-resolution-stall-t10",
+          "sent": 14,
+          "received": 14,
+          "missing_received": [],
+          "unexpected_received": [],
+          "duplicate": 0,
+          "out_of_order": 0,
+          "inconsistent": 0,
+          "send_fail": 0
+        }
+      ]
+    },
+    "cp1_baseline": {
+      "counts": {
+        "trials": 10,
+        "packets": 210,
+        "sent": 210,
+        "send_fail": 0,
+        "missing_received": 0,
+        "unexpected_received": 0,
+        "duplicate": 0,
+        "out_of_order": 0,
+        "inconsistent": 0,
+        "unavailable_snapshots": 0,
+        "stale_snapshots": 80
+      },
+      "trials": [
+        {
+          "run_id": "179646759125288730-r01-CP1-baseline-t01",
+          "sent": 21,
+          "received": 21,
+          "missing_received": [],
+          "unexpected_received": [],
+          "duplicate": 0,
+          "out_of_order": 0,
+          "inconsistent": 0,
+          "send_fail": 0
+        },
+        {
+          "run_id": "179646760125288730-r02-CP1-baseline-t01",
+          "sent": 21,
+          "received": 21,
+          "missing_received": [],
+          "unexpected_received": [],
+          "duplicate": 0,
+          "out_of_order": 0,
+          "inconsistent": 0,
+          "send_fail": 0
+        },
+        {
+          "run_id": "179646761125288730-r03-CP1-baseline-t01",
+          "sent": 21,
+          "received": 21,
+          "missing_received": [],
+          "unexpected_received": [],
+          "duplicate": 0,
+          "out_of_order": 0,
+          "inconsistent": 0,
+          "send_fail": 0
+        },
+        {
+          "run_id": "179646762125288730-r04-CP1-baseline-t01",
+          "sent": 21,
+          "received": 21,
+          "missing_received": [],
+          "unexpected_received": [],
+          "duplicate": 0,
+          "out_of_order": 0,
+          "inconsistent": 0,
+          "send_fail": 0
+        },
+        {
+          "run_id": "179646763225288730-r05-CP1-baseline-t01",
+          "sent": 21,
+          "received": 21,
+          "missing_received": [],
+          "unexpected_received": [],
+          "duplicate": 0,
+          "out_of_order": 0,
+          "inconsistent": 0,
+          "send_fail": 0
+        },
+        {
+          "run_id": "179646764225288730-r06-CP1-baseline-t01",
+          "sent": 21,
+          "received": 21,
+          "missing_received": [],
+          "unexpected_received": [],
+          "duplicate": 0,
+          "out_of_order": 0,
+          "inconsistent": 0,
+          "send_fail": 0
+        },
+        {
+          "run_id": "179646765225288730-r07-CP1-baseline-t01",
+          "sent": 21,
+          "received": 21,
+          "missing_received": [],
+          "unexpected_received": [],
+          "duplicate": 0,
+          "out_of_order": 0,
+          "inconsistent": 0,
+          "send_fail": 0
+        },
+        {
+          "run_id": "179646766225288730-r08-CP1-baseline-t01",
+          "sent": 21,
+          "received": 21,
+          "missing_received": [],
+          "unexpected_received": [],
+          "duplicate": 0,
+          "out_of_order": 0,
+          "inconsistent": 0,
+          "send_fail": 0
+        },
+        {
+          "run_id": "179646767325288730-r09-CP1-baseline-t01",
+          "sent": 21,
+          "received": 21,
+          "missing_received": [],
+          "unexpected_received": [],
+          "duplicate": 0,
+          "out_of_order": 0,
+          "inconsistent": 0,
+          "send_fail": 0
+        },
+        {
+          "run_id": "179646768325288730-r10-CP1-baseline-t01",
+          "sent": 21,
+          "received": 21,
+          "missing_received": [],
+          "unexpected_received": [],
+          "duplicate": 0,
+          "out_of_order": 0,
+          "inconsistent": 0,
+          "send_fail": 0
+        }
+      ]
+    },
+    "cp1_resolution": {
+      "counts": {
+        "trials": 10,
+        "packets": 220,
+        "sent": 220,
+        "send_fail": 0,
+        "missing_received": 0,
+        "unexpected_received": 0,
+        "duplicate": 0,
+        "out_of_order": 0,
+        "inconsistent": 0,
+        "unavailable_snapshots": 0,
+        "stale_snapshots": 90
+      },
+      "trials": [
+        {
+          "run_id": "179646779525288730-r01-CP1-resolution-t01",
+          "sent": 22,
+          "received": 22,
+          "missing_received": [],
+          "unexpected_received": [],
+          "duplicate": 0,
+          "out_of_order": 0,
+          "inconsistent": 0,
+          "send_fail": 0
+        },
+        {
+          "run_id": "179646780525288730-r02-CP1-resolution-t01",
+          "sent": 22,
+          "received": 22,
+          "missing_received": [],
+          "unexpected_received": [],
+          "duplicate": 0,
+          "out_of_order": 0,
+          "inconsistent": 0,
+          "send_fail": 0
+        },
+        {
+          "run_id": "179646781625288730-r03-CP1-resolution-t01",
+          "sent": 22,
+          "received": 22,
+          "missing_received": [],
+          "unexpected_received": [],
+          "duplicate": 0,
+          "out_of_order": 0,
+          "inconsistent": 0,
+          "send_fail": 0
+        },
+        {
+          "run_id": "179646782625288730-r04-CP1-resolution-t01",
+          "sent": 22,
+          "received": 22,
+          "missing_received": [],
+          "unexpected_received": [],
+          "duplicate": 0,
+          "out_of_order": 0,
+          "inconsistent": 0,
+          "send_fail": 0
+        },
+        {
+          "run_id": "179646783625288730-r05-CP1-resolution-t01",
+          "sent": 22,
+          "received": 22,
+          "missing_received": [],
+          "unexpected_received": [],
+          "duplicate": 0,
+          "out_of_order": 0,
+          "inconsistent": 0,
+          "send_fail": 0
+        },
+        {
+          "run_id": "179646784625288730-r06-CP1-resolution-t01",
+          "sent": 22,
+          "received": 22,
+          "missing_received": [],
+          "unexpected_received": [],
+          "duplicate": 0,
+          "out_of_order": 0,
+          "inconsistent": 0,
+          "send_fail": 0
+        },
+        {
+          "run_id": "179646785725288730-r07-CP1-resolution-t01",
+          "sent": 22,
+          "received": 22,
+          "missing_received": [],
+          "unexpected_received": [],
+          "duplicate": 0,
+          "out_of_order": 0,
+          "inconsistent": 0,
+          "send_fail": 0
+        },
+        {
+          "run_id": "179646786725288730-r08-CP1-resolution-t01",
+          "sent": 22,
+          "received": 22,
+          "missing_received": [],
+          "unexpected_received": [],
+          "duplicate": 0,
+          "out_of_order": 0,
+          "inconsistent": 0,
+          "send_fail": 0
+        },
+        {
+          "run_id": "179646787725288730-r09-CP1-resolution-t01",
+          "sent": 22,
+          "received": 22,
+          "missing_received": [],
+          "unexpected_received": [],
+          "duplicate": 0,
+          "out_of_order": 0,
+          "inconsistent": 0,
+          "send_fail": 0
+        },
+        {
+          "run_id": "179646788725288730-r10-CP1-resolution-t01",
+          "sent": 22,
+          "received": 22,
+          "missing_received": [],
+          "unexpected_received": [],
+          "duplicate": 0,
+          "out_of_order": 0,
+          "inconsistent": 0,
+          "send_fail": 0
+        }
+      ]
+    }
+  },
+  "issues": [],
+  "verdict": "PASS"
+}

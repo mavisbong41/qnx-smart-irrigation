@@ -1,0 +1,57 @@
+{
+  "scope": "Kernel thread-state presence and application PID/TID correlation; untraced matrix remains the timing comparison",
+  "checks": [
+    {
+      "mode": "baseline",
+      "run_id": "179646868932923675-I-baseline-stall-t01",
+      "dropped_kernel_events": 0,
+      "watchdog": {
+        "running_cpu1": 511,
+        "running_cpu0": 0,
+        "reply_blocked": 1
+      },
+      "broker_stopped": true,
+      "app_trial": "case=I-baseline-stall mode=baseline inject=stop hold_ms=500 trial=01",
+      "verdict": "PASS"
+    },
+    {
+      "mode": "resolution",
+      "run_id": "179646869933284123-I-resolution-stall-t01",
+      "dropped_kernel_events": 0,
+      "watchdog": {
+        "running_cpu1": 559,
+        "running_cpu0": 0,
+        "reply_blocked": 0
+      },
+      "broker_stopped": true,
+      "app_trial": "case=I-resolution-stall mode=resolution inject=stop hold_ms=500 trial=01",
+      "verdict": "PASS"
+    },
+    {
+      "mode": "pi_only",
+      "run_id": "179646870833644571-r01-CP1-pi_only-t01",
+      "dropped_kernel_events": 0,
+      "watchdog": {
+        "running_cpu1": 554,
+        "running_cpu0": 0,
+        "reply_blocked": 1
+      },
+      "server_mutex_wait_priority40": 2,
+      "audit_running_priority40": 5,
+      "stress_running_priority20": 30,
+      "audit": {
+        "trial": "1",
+        "protocol": "1",
+        "acquired_ns": "11751994355292",
+        "work_start_ns": "11752099170302",
+        "released_ns": "11752114329961",
+        "cpu_ns": "15004743",
+        "max_priority": "40",
+        "generation": "1",
+        "rc": "0"
+      },
+      "verdict": "PASS"
+    }
+  ],
+  "verdict": "PASS"
+}

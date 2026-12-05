@@ -1,0 +1,9 @@
+{
+  "branch": "feature/pre-video-integration",
+  "head": "a2125ec4bbd0d7c1721a45402b7c4b62d4c70f6a",
+  "checkout": "fresh local clone at short writable path; not main",
+  "windows_clone": "git -c core.longpaths=true clone --local --no-hardlinks --branch feature/pre-video-integration",
+  "qnx_build": "PASS all + test-qnx strict -Werror",
+  "host_tests": "PASS 34 config, 187 IPC, 77 pump, 901 sensor, 20 telemetry JSON, 11 Python",
+  "runtime_source": "same normalized line endings as paired run; binary SHA differs due build path/debug metadata"
+}

@@ -1,0 +1,56 @@
+{
+  "default": {
+    "suite_exit": "1",
+    "timer_verdict": "PASS",
+    "timer_observed": "pulses=50/50 period_ms=20 release_latency_us mean=1162 max=4941",
+    "all_probes": {
+      "G0-01": "PASS",
+      "G0-02": "PASS",
+      "G0-03": "PASS",
+      "G0-04": "PASS",
+      "G0-05": "PASS",
+      "G0-06": "PASS",
+      "G0-07": "PASS",
+      "G0-08": "PASS",
+      "G0-09": "BLOCKED",
+      "G0-10": "BLOCKED"
+    }
+  },
+  "cpu0": {
+    "suite_exit": "1",
+    "timer_verdict": "PASS",
+    "timer_observed": "pulses=50/50 period_ms=20 release_latency_us mean=247208 max=538549",
+    "all_probes": {
+      "G0-01": "PASS",
+      "G0-02": "PASS",
+      "G0-03": "PASS",
+      "G0-04": "PASS",
+      "G0-05": "PASS",
+      "G0-06": "PASS",
+      "G0-07": "PASS",
+      "G0-08": "PASS",
+      "G0-09": "BLOCKED",
+      "G0-10": "BLOCKED"
+    }
+  },
+  "cpu1": {
+    "suite_exit": "1",
+    "timer_verdict": "PASS",
+    "timer_observed": "pulses=50/50 period_ms=20 release_latency_us mean=1579 max=3129",
+    "all_probes": {
+      "G0-01": "PASS",
+      "G0-02": "PASS",
+      "G0-03": "PASS",
+      "G0-04": "PASS",
+      "G0-05": "PASS",
+      "G0-06": "PASS",
+      "G0-07": "PASS",
+      "G0-08": "PASS",
+      "G0-09": "BLOCKED",
+      "G0-10": "BLOCKED"
+    }
+  },
+  "source_head": "7cd3aecad67e71f5d3ae505fb7b347fbf3554dcc",
+  "binary_sha256": "d9e27eced8a05a12aeb2ebdd3bba85004191e573788a64e9f249c3063c80e561",
+  "vm": "vm1 QNX 8.0 x86_64, application user qnxuser; default vs on -C0 vs on -C1"
+}
