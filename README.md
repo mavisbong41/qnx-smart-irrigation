@@ -117,6 +117,57 @@ dashboard pump state against edge OFF-latch logs. The CPU1 choice is based on
 unsuitable on this two-vCPU VM. For the shorter one-trial compatibility smoke,
 omit `--paired`.
 
+### One-vCPU target over SSH (P2 VM)
+
+The same paired matrix can run on a one-vCPU QNX 8.0 VM, which is the master spec's
+protocol. It uses SSH as `qnxuser` instead of qconn.
+
+**Prerequisites:**
+* An SSH key for `qnxuser` on the target.
+* `/data/home/qnxuser` writable, with about 30 MB free.
+* No irrigation processes running on the target; the script refuses to start otherwise.
+
+**Steps:**
+
+1. Build with the strict flags from Git Bash, SDP environment sourced:
+
+   ```sh
+   make all test-qnx QNX_CFLAGS="-Vgcc_ntox86_64 -std=gnu11 -Wall -Wextra -Werror -Wno-unused-parameter -O2 -g -Iinclude -D_QNX_SOURCE"
+   ```
+
+2. Run the driver:
+
+   ```powershell
+   python scripts/run_onecpu_paired.py --target <vm-ip> --host-ip <host-ip-on-vm-network> --key $HOME/.ssh/qnx_vm --out evidence/summary/onecpu-<date>
+   ```
+
+   For a VMware NAT VM, `--host-ip` is the host's VMnet8 address, for example 192.168.63.1.
+
+**What the driver does:**
+* Uploads the binaries, libraries and the committed `tests/integration` scripts.
+* Writes a per-run copy of `config/experiment.conf` with the real host address and port. This
+  replaces the placeholder `host_addr`.
+* Starts P3's dashboard receiver on `--host-ip`.
+* Runs everything under `on -C0` with `IRR_P3_REQUIRE_CPU=0`. Runs:
+  1. native P3 regression;
+  2. CP2: 10 baseline-stall and resolution-stall trials, 5 PI-only-stall and IPC-only trials,
+     1 normal trial;
+  3. CP1: `run_cp1.sh 10 5`.
+* Copies the raw results back into `--out`. Role keys are generated on the target and deleted
+  there.
+* Has a 40-minute wall-time limit.
+
+**Checking the results** with the committed checkers:
+* `scripts/integrated_check.py`;
+* `scripts/check_cp1_safety.py`;
+* `scripts/check_integrated_recovery.py`;
+* `scripts/compare_integrity.py`;
+* `scripts/check_telemetry_state.py`.
+
+`scripts/cp1_baseline_decompose.py` splits each CP1 baseline latency into the chain and the time
+taken from the M4 burn. For an example of the full set of outputs, see
+[onecpu-20261206](evidence/summary/onecpu-20261206/README.md).
+
 Use `python host/run_integration_traces.py` for three separate representative
 traced trials. Raw `.kev` files stay in ignored `evidence/raw-traces/`; the
 curated trace summary and timing scope are in the acceptance page. On Windows,
