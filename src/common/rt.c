@@ -4,6 +4,10 @@
 #include <pthread.h>
 #include <sched.h>
 #include <string.h>
+#include <stdlib.h>
+#ifdef __QNX__
+#include <sys/neutrino.h>
+#endif
 #include "irrigation/rt.h"
 
 int rt_thread_create(pthread_t *tid, const char *name, int prio,
@@ -57,6 +61,15 @@ int rt_verify_self(int expected_prio, int *actual_prio)
 #ifdef __QNX__
     if (policy != SCHED_FIFO || sp.sched_priority != expected_prio)
         return EPERM;
+    /* Controlled test runs may use inherited CPU-0 affinity on an SMP image.
+     * Read back the calling thread's actual mask; zero requests no change. */
+    if (getenv("IRR_P3_REQUIRE_CPU0")) {
+        unsigned mask = 0;
+        if (ThreadCtl(_NTO_TCTL_RUNMASK_GET_AND_SET, &mask) == -1)
+            return errno;
+        if (mask != 1)
+            return EINVAL;
+    }
 #else
     (void)expected_prio;
 #endif

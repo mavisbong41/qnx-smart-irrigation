@@ -199,9 +199,13 @@ int main(int argc, char **argv)
         sem_post(&t.rpc_gate);
         trial_rc=receive(att,IRR_PULSE_CODE(IRR_PULSE_OFS_BROKER_LOCK_ATTEMPT),trial);
         if (trial_rc) goto trial_done;
-        /* Block promptly after ATTEMPT so the server can enter the real mutex.
-         * The 1 ms delay is coordination, not a substitute for CPU demand. */
-        mono_sleep_until(mono_now_ns()+IRR_NS_PER_MS);
+        /* Let both the priority-40 receiver and priority-10 audit owner reach
+         * their real waits before inspecting them. A timed 1 ms sleep can
+         * instead sample a READY thread between timeout slices on a VM.
+         * No lock is held here; briefly lower this coordinator below both. */
+        trial_rc=rt_set_self(IRR_PRIO_AUDIT-1);
+        if (!trial_rc) trial_rc=rt_set_self(IRR_PRIO_HARNESS_GATE);
+        if (trial_rc) goto trial_done;
         trial_rc=snapshot(states,broker_pid,(pthread_t)receiver_tid,"server",trial,"gated",&waiter);
         if (!trial_rc) trial_rc=snapshot(states,broker_pid,(pthread_t)audit_tid,"audit",trial,"gated",&owner);
         if (!trial_rc) trial_rc=snapshot(states,getpid(),rpc,"client",trial,"gated",&requester);
@@ -216,7 +220,10 @@ int main(int argc, char **argv)
         }
         sem_post(&t.stress_gate);
         if (MsgSendPulse(gate_coid,IRR_PRIO_HARNESS_GATE,IRR_PULSE_CODE(IRR_PULSE_OFS_RELEASE_TEST_LOAD),trial)==-1 && !trial_rc) trial_rc=errno;
-        mono_sleep_until(mono_now_ns()+3*IRR_NS_PER_MS);
+        /* Yield to the equal-priority gate listener. It posts the low owner's
+         * semaphore and blocks; this priority-42 coordinator then samples both
+         * lower-priority workers READY before allowing them to execute. */
+        if (sched_yield()==-1 && !trial_rc) trial_rc=errno;
         if (!trial_rc) trial_rc=snapshot(states,broker_pid,(pthread_t)audit_tid,"audit",trial,"load",&owner);
         if (!trial_rc) trial_rc=snapshot(states,getpid(),stress,"stress",trial,"load",&medium);
         if (!trial_rc && owner.last_cpu!=medium.last_cpu) trial_rc=EPROTO;
