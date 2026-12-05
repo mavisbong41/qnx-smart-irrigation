@@ -1,0 +1,16 @@
+== build/host/test_config.exe
+test_config: 34 passed, 0 failed
+== build/host/test_ipc_protocol.exe
+test_ipc_protocol: 187 passed, 0 failed
+== build/host/test_pump_core.exe
+test_pump_core: 77 passed, 0 failed
+== build/host/test_sensor_core.exe
+test_sensor_core: 901 passed, 0 failed
+== build/host/test_telemetry_json.exe
+test_telemetry_json: 20 passed, 0 failed
+python -m unittest discover -s tests/unit -p "test_*.py"
+...........
+----------------------------------------------------------------------
+Ran 11 tests in 0.110s
+
+OK

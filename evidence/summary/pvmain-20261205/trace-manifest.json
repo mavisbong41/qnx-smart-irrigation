@@ -1,0 +1,17 @@
+{
+  "head": "5a8e70c649aa4ff8c82a5d82bdca89e3ff77d099",
+  "target": "192.168.56.101",
+  "app_uid": 1000,
+  "trace_uid": 0,
+  "raw_trace_directory": "C:\\Users\\yushan\\Documents\\UTM Y3S1\\SCSE3143_Ubiquitous_Compotuing\\qmain2\\evidence\\raw-traces\\integration-trace-1796479228679249800",
+  "source_sha256": {
+    "host/run_integration_traces.py": "7716911d4d88809089352f9891f0bcdc865391649787337df0f7f7543b657c60",
+    "tests/integration/run_integrated.sh": "4675185769d1f85fe2bce71e968aa797f072feaf474df6ac5717f7a13625f6b8",
+    "tests/integration/run_cp1.sh": "3ea1cadd6003b838f05e7d37e2795f2dd59744a54d93d738430390daf2bc240d"
+  },
+  "trace_sha256": {
+    "baseline": "df5c82fe864bb388f8da704e99da844c4a41997303ae9a8e454fbea7dfd2bbed",
+    "resolution": "69cb5e16921cadb235bdda2aac8f0054f6d8e5a5b7ad231e4f80b924f5e6cadd",
+    "pi_only": "31dca57b7dd73ebbe46d94b405236d5780042e4e833c937a211571e2fa408af8"
+  }
+}

@@ -2,6 +2,8 @@
 
 This page records the actual QNX vm1 results on `feature/module4-integration`
 (named `feature/pre-video-integration` when the build evidence was captured).
+The later [fresh-`main` acceptance](POST_MERGE_ACCEPTANCE.md) is the current
+release evidence and discloses watchdog job misses seen in that rerun.
 The VM is QNX 8.0 x86_64 with two virtual CPUs. Experiments requested CPU1;
 the critical watchdog's 511/559/554 `THRUNNING` transitions in the three
 representative traces were all on CPU1. This is evidence for the tested VM,

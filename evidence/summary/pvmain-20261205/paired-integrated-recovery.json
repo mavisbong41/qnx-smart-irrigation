@@ -1,0 +1,491 @@
+{
+  "scope": "Integrated P1 sensor and P2 controller recovery. Duplicate injection is covered by P2 component tests.",
+  "counts": {
+    "CP2": 30,
+    "CP1": 30
+  },
+  "invalid_sample_runs": 45,
+  "trials": [
+    {
+      "run_id": "179647840645146138-I-resolution-stall-t01",
+      "valid_before_recovery": 3,
+      "distinct_valid": 3,
+      "invalid_before_recovery": 5,
+      "verdict": "PASS",
+      "why": []
+    },
+    {
+      "run_id": "179647841545146138-I-resolution-stall-t02",
+      "valid_before_recovery": 3,
+      "distinct_valid": 3,
+      "invalid_before_recovery": 5,
+      "verdict": "PASS",
+      "why": []
+    },
+    {
+      "run_id": "179647842445146138-I-resolution-stall-t03",
+      "valid_before_recovery": 3,
+      "distinct_valid": 3,
+      "invalid_before_recovery": 5,
+      "verdict": "PASS",
+      "why": []
+    },
+    {
+      "run_id": "179647843345146138-I-resolution-stall-t04",
+      "valid_before_recovery": 3,
+      "distinct_valid": 3,
+      "invalid_before_recovery": 5,
+      "verdict": "PASS",
+      "why": []
+    },
+    {
+      "run_id": "179647844345146138-I-resolution-stall-t05",
+      "valid_before_recovery": 3,
+      "distinct_valid": 3,
+      "invalid_before_recovery": 5,
+      "verdict": "PASS",
+      "why": []
+    },
+    {
+      "run_id": "179647845245146138-I-resolution-stall-t06",
+      "valid_before_recovery": 3,
+      "distinct_valid": 3,
+      "invalid_before_recovery": 5,
+      "verdict": "PASS",
+      "why": []
+    },
+    {
+      "run_id": "179647846145146138-I-resolution-stall-t07",
+      "valid_before_recovery": 3,
+      "distinct_valid": 3,
+      "invalid_before_recovery": 5,
+      "verdict": "PASS",
+      "why": []
+    },
+    {
+      "run_id": "179647847045146138-I-resolution-stall-t08",
+      "valid_before_recovery": 3,
+      "distinct_valid": 3,
+      "invalid_before_recovery": 5,
+      "verdict": "PASS",
+      "why": []
+    },
+    {
+      "run_id": "179647848045146138-I-resolution-stall-t09",
+      "valid_before_recovery": 3,
+      "distinct_valid": 3,
+      "invalid_before_recovery": 5,
+      "verdict": "PASS",
+      "why": []
+    },
+    {
+      "run_id": "179647848945146138-I-resolution-stall-t10",
+      "valid_before_recovery": 3,
+      "distinct_valid": 3,
+      "invalid_before_recovery": 5,
+      "verdict": "PASS",
+      "why": []
+    },
+    {
+      "run_id": "179647849845146138-I-baseline-stall-t01",
+      "valid_before_recovery": 3,
+      "distinct_valid": 3,
+      "invalid_before_recovery": 0,
+      "verdict": "PASS",
+      "why": []
+    },
+    {
+      "run_id": "179647850745146138-I-baseline-stall-t02",
+      "valid_before_recovery": 3,
+      "distinct_valid": 3,
+      "invalid_before_recovery": 0,
+      "verdict": "PASS",
+      "why": []
+    },
+    {
+      "run_id": "179647851745146138-I-baseline-stall-t03",
+      "valid_before_recovery": 3,
+      "distinct_valid": 3,
+      "invalid_before_recovery": 0,
+      "verdict": "PASS",
+      "why": []
+    },
+    {
+      "run_id": "179647852645146138-I-baseline-stall-t04",
+      "valid_before_recovery": 3,
+      "distinct_valid": 3,
+      "invalid_before_recovery": 0,
+      "verdict": "PASS",
+      "why": []
+    },
+    {
+      "run_id": "179647853545146138-I-baseline-stall-t05",
+      "valid_before_recovery": 3,
+      "distinct_valid": 3,
+      "invalid_before_recovery": 0,
+      "verdict": "PASS",
+      "why": []
+    },
+    {
+      "run_id": "179647854445146138-I-baseline-stall-t06",
+      "valid_before_recovery": 3,
+      "distinct_valid": 3,
+      "invalid_before_recovery": 0,
+      "verdict": "PASS",
+      "why": []
+    },
+    {
+      "run_id": "179647855445146138-I-baseline-stall-t07",
+      "valid_before_recovery": 3,
+      "distinct_valid": 3,
+      "invalid_before_recovery": 0,
+      "verdict": "PASS",
+      "why": []
+    },
+    {
+      "run_id": "179647856345146138-I-baseline-stall-t08",
+      "valid_before_recovery": 3,
+      "distinct_valid": 3,
+      "invalid_before_recovery": 0,
+      "verdict": "PASS",
+      "why": []
+    },
+    {
+      "run_id": "179647857245146138-I-baseline-stall-t09",
+      "valid_before_recovery": 3,
+      "distinct_valid": 3,
+      "invalid_before_recovery": 0,
+      "verdict": "PASS",
+      "why": []
+    },
+    {
+      "run_id": "179647858145146138-I-baseline-stall-t10",
+      "valid_before_recovery": 3,
+      "distinct_valid": 3,
+      "invalid_before_recovery": 0,
+      "verdict": "PASS",
+      "why": []
+    },
+    {
+      "run_id": "179647859150343962-I-ipc_only-t01",
+      "valid_before_recovery": 3,
+      "distinct_valid": 3,
+      "invalid_before_recovery": 5,
+      "verdict": "PASS",
+      "why": []
+    },
+    {
+      "run_id": "179647860050343962-I-ipc_only-t02",
+      "valid_before_recovery": 3,
+      "distinct_valid": 3,
+      "invalid_before_recovery": 5,
+      "verdict": "PASS",
+      "why": []
+    },
+    {
+      "run_id": "179647860950343962-I-ipc_only-t03",
+      "valid_before_recovery": 3,
+      "distinct_valid": 3,
+      "invalid_before_recovery": 5,
+      "verdict": "PASS",
+      "why": []
+    },
+    {
+      "run_id": "179647861850343962-I-ipc_only-t04",
+      "valid_before_recovery": 3,
+      "distinct_valid": 3,
+      "invalid_before_recovery": 5,
+      "verdict": "PASS",
+      "why": []
+    },
+    {
+      "run_id": "179647862850343962-I-ipc_only-t05",
+      "valid_before_recovery": 3,
+      "distinct_valid": 3,
+      "invalid_before_recovery": 5,
+      "verdict": "PASS",
+      "why": []
+    },
+    {
+      "run_id": "179647863750343962-I-pi_only-stall-t01",
+      "valid_before_recovery": 3,
+      "distinct_valid": 3,
+      "invalid_before_recovery": 0,
+      "verdict": "PASS",
+      "why": []
+    },
+    {
+      "run_id": "179647864650343962-I-pi_only-stall-t02",
+      "valid_before_recovery": 3,
+      "distinct_valid": 3,
+      "invalid_before_recovery": 0,
+      "verdict": "PASS",
+      "why": []
+    },
+    {
+      "run_id": "179647865550343962-I-pi_only-stall-t03",
+      "valid_before_recovery": 3,
+      "distinct_valid": 3,
+      "invalid_before_recovery": 0,
+      "verdict": "PASS",
+      "why": []
+    },
+    {
+      "run_id": "179647866550343962-I-pi_only-stall-t04",
+      "valid_before_recovery": 3,
+      "distinct_valid": 3,
+      "invalid_before_recovery": 0,
+      "verdict": "PASS",
+      "why": []
+    },
+    {
+      "run_id": "179647867450343962-I-pi_only-stall-t05",
+      "valid_before_recovery": 3,
+      "distinct_valid": 3,
+      "invalid_before_recovery": 0,
+      "verdict": "PASS",
+      "why": []
+    },
+    {
+      "run_id": "179647869252912154-r01-CP1-baseline-t01",
+      "valid_before_recovery": 3,
+      "distinct_valid": 3,
+      "invalid_before_recovery": 3,
+      "verdict": "PASS",
+      "why": []
+    },
+    {
+      "run_id": "179647870352912154-r02-CP1-baseline-t01",
+      "valid_before_recovery": 3,
+      "distinct_valid": 3,
+      "invalid_before_recovery": 3,
+      "verdict": "PASS",
+      "why": []
+    },
+    {
+      "run_id": "179647871352912154-r03-CP1-baseline-t01",
+      "valid_before_recovery": 3,
+      "distinct_valid": 3,
+      "invalid_before_recovery": 3,
+      "verdict": "PASS",
+      "why": []
+    },
+    {
+      "run_id": "179647872352912154-r04-CP1-baseline-t01",
+      "valid_before_recovery": 3,
+      "distinct_valid": 3,
+      "invalid_before_recovery": 3,
+      "verdict": "PASS",
+      "why": []
+    },
+    {
+      "run_id": "179647873352912154-r05-CP1-baseline-t01",
+      "valid_before_recovery": 3,
+      "distinct_valid": 3,
+      "invalid_before_recovery": 3,
+      "verdict": "PASS",
+      "why": []
+    },
+    {
+      "run_id": "179647874452912154-r06-CP1-baseline-t01",
+      "valid_before_recovery": 3,
+      "distinct_valid": 3,
+      "invalid_before_recovery": 3,
+      "verdict": "PASS",
+      "why": []
+    },
+    {
+      "run_id": "179647875452912154-r07-CP1-baseline-t01",
+      "valid_before_recovery": 3,
+      "distinct_valid": 3,
+      "invalid_before_recovery": 3,
+      "verdict": "PASS",
+      "why": []
+    },
+    {
+      "run_id": "179647876452912154-r08-CP1-baseline-t01",
+      "valid_before_recovery": 3,
+      "distinct_valid": 3,
+      "invalid_before_recovery": 3,
+      "verdict": "PASS",
+      "why": []
+    },
+    {
+      "run_id": "179647877452912154-r09-CP1-baseline-t01",
+      "valid_before_recovery": 3,
+      "distinct_valid": 3,
+      "invalid_before_recovery": 3,
+      "verdict": "PASS",
+      "why": []
+    },
+    {
+      "run_id": "179647878552912154-r10-CP1-baseline-t01",
+      "valid_before_recovery": 3,
+      "distinct_valid": 3,
+      "invalid_before_recovery": 1,
+      "verdict": "PASS",
+      "why": []
+    },
+    {
+      "run_id": "179647879552912154-r01-CP1-pi_only-t01",
+      "valid_before_recovery": 3,
+      "distinct_valid": 3,
+      "invalid_before_recovery": 5,
+      "verdict": "PASS",
+      "why": []
+    },
+    {
+      "run_id": "179647880552912154-r02-CP1-pi_only-t01",
+      "valid_before_recovery": 3,
+      "distinct_valid": 3,
+      "invalid_before_recovery": 5,
+      "verdict": "PASS",
+      "why": []
+    },
+    {
+      "run_id": "179647881652912154-r03-CP1-pi_only-t01",
+      "valid_before_recovery": 3,
+      "distinct_valid": 3,
+      "invalid_before_recovery": 5,
+      "verdict": "PASS",
+      "why": []
+    },
+    {
+      "run_id": "179647882652912154-r04-CP1-pi_only-t01",
+      "valid_before_recovery": 3,
+      "distinct_valid": 3,
+      "invalid_before_recovery": 5,
+      "verdict": "PASS",
+      "why": []
+    },
+    {
+      "run_id": "179647883652912154-r05-CP1-pi_only-t01",
+      "valid_before_recovery": 3,
+      "distinct_valid": 3,
+      "invalid_before_recovery": 5,
+      "verdict": "PASS",
+      "why": []
+    },
+    {
+      "run_id": "179647884752912154-r01-CP1-ipc_only-t01",
+      "valid_before_recovery": 3,
+      "distinct_valid": 3,
+      "invalid_before_recovery": 5,
+      "verdict": "PASS",
+      "why": []
+    },
+    {
+      "run_id": "179647885752912154-r02-CP1-ipc_only-t01",
+      "valid_before_recovery": 3,
+      "distinct_valid": 3,
+      "invalid_before_recovery": 5,
+      "verdict": "PASS",
+      "why": []
+    },
+    {
+      "run_id": "179647886752912154-r03-CP1-ipc_only-t01",
+      "valid_before_recovery": 3,
+      "distinct_valid": 3,
+      "invalid_before_recovery": 5,
+      "verdict": "PASS",
+      "why": []
+    },
+    {
+      "run_id": "179647887752912154-r04-CP1-ipc_only-t01",
+      "valid_before_recovery": 3,
+      "distinct_valid": 3,
+      "invalid_before_recovery": 5,
+      "verdict": "PASS",
+      "why": []
+    },
+    {
+      "run_id": "179647888852912154-r05-CP1-ipc_only-t01",
+      "valid_before_recovery": 3,
+      "distinct_valid": 3,
+      "invalid_before_recovery": 5,
+      "verdict": "PASS",
+      "why": []
+    },
+    {
+      "run_id": "179647889852912154-r01-CP1-resolution-t01",
+      "valid_before_recovery": 3,
+      "distinct_valid": 3,
+      "invalid_before_recovery": 5,
+      "verdict": "PASS",
+      "why": []
+    },
+    {
+      "run_id": "179647890852912154-r02-CP1-resolution-t01",
+      "valid_before_recovery": 3,
+      "distinct_valid": 3,
+      "invalid_before_recovery": 5,
+      "verdict": "PASS",
+      "why": []
+    },
+    {
+      "run_id": "179647891852912154-r03-CP1-resolution-t01",
+      "valid_before_recovery": 3,
+      "distinct_valid": 3,
+      "invalid_before_recovery": 5,
+      "verdict": "PASS",
+      "why": []
+    },
+    {
+      "run_id": "179647892952912154-r04-CP1-resolution-t01",
+      "valid_before_recovery": 3,
+      "distinct_valid": 3,
+      "invalid_before_recovery": 5,
+      "verdict": "PASS",
+      "why": []
+    },
+    {
+      "run_id": "179647893952912154-r05-CP1-resolution-t01",
+      "valid_before_recovery": 3,
+      "distinct_valid": 3,
+      "invalid_before_recovery": 5,
+      "verdict": "PASS",
+      "why": []
+    },
+    {
+      "run_id": "179647894952912154-r06-CP1-resolution-t01",
+      "valid_before_recovery": 3,
+      "distinct_valid": 3,
+      "invalid_before_recovery": 5,
+      "verdict": "PASS",
+      "why": []
+    },
+    {
+      "run_id": "179647895952912154-r07-CP1-resolution-t01",
+      "valid_before_recovery": 3,
+      "distinct_valid": 3,
+      "invalid_before_recovery": 5,
+      "verdict": "PASS",
+      "why": []
+    },
+    {
+      "run_id": "179647897052912154-r08-CP1-resolution-t01",
+      "valid_before_recovery": 3,
+      "distinct_valid": 3,
+      "invalid_before_recovery": 5,
+      "verdict": "PASS",
+      "why": []
+    },
+    {
+      "run_id": "179647898052912154-r09-CP1-resolution-t01",
+      "valid_before_recovery": 3,
+      "distinct_valid": 3,
+      "invalid_before_recovery": 5,
+      "verdict": "PASS",
+      "why": []
+    },
+    {
+      "run_id": "179647899052912154-r10-CP1-resolution-t01",
+      "valid_before_recovery": 3,
+      "distinct_valid": 3,
+      "invalid_before_recovery": 5,
+      "verdict": "PASS",
+      "why": []
+    }
+  ],
+  "verdict": "PASS"
+}

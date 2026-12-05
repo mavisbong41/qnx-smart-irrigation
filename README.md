@@ -18,10 +18,11 @@ The integrated tree includes P1's real sensor and P2's controller/stress impleme
 from team main. Integration fixes publish actual local OFF states to the broker
 and connect the explicit CP1 test harness. The labeled P3 report publisher remains
 component-test infrastructure; it is separate from the real integrated edge.
-The pre-video branch has completed the repeated QNX CP1/CP2 matrix and
-representative zero-drop trace review. See
-[pre-video acceptance](docs/PRE_VIDEO_ACCEPTANCE.md) for exact results and
-remaining team review gates.
+The shared Module 4 integration is merged to `main`. A fresh `main` clone
+completed the repeated QNX CP1/CP2 matrix and representative zero-drop trace
+review. See [post-merge acceptance](docs/POST_MERGE_ACCEPTANCE.md) for exact
+results, including observed watchdog job misses, and
+[the earlier branch acceptance](docs/PRE_VIDEO_ACCEPTANCE.md) for comparison.
 
 ## Ownership
 

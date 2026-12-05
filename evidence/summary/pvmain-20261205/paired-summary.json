@@ -1,0 +1,708 @@
+{
+  "scope": "paired functional matrix with required trial counts; separate .kev trace review still required",
+  "integrated_check_rc": 0,
+  "packets_received": 1093,
+  "receiver": {
+    "received": 1093,
+    "invalid": 0,
+    "unexpected_source": 0,
+    "storage_drops": 0,
+    "storage_error": null
+  },
+  "telemetry_exit_codes": {
+    "179647840645146138-I-resolution-stall-t01": "0",
+    "179647841545146138-I-resolution-stall-t02": "0",
+    "179647842445146138-I-resolution-stall-t03": "0",
+    "179647843345146138-I-resolution-stall-t04": "0",
+    "179647844345146138-I-resolution-stall-t05": "0",
+    "179647845245146138-I-resolution-stall-t06": "0",
+    "179647846145146138-I-resolution-stall-t07": "0",
+    "179647847045146138-I-resolution-stall-t08": "0",
+    "179647848045146138-I-resolution-stall-t09": "0",
+    "179647848945146138-I-resolution-stall-t10": "0",
+    "179647849845146138-I-baseline-stall-t01": "0",
+    "179647850745146138-I-baseline-stall-t02": "0",
+    "179647851745146138-I-baseline-stall-t03": "0",
+    "179647852645146138-I-baseline-stall-t04": "0",
+    "179647853545146138-I-baseline-stall-t05": "0",
+    "179647854445146138-I-baseline-stall-t06": "0",
+    "179647855445146138-I-baseline-stall-t07": "0",
+    "179647856345146138-I-baseline-stall-t08": "0",
+    "179647857245146138-I-baseline-stall-t09": "0",
+    "179647858145146138-I-baseline-stall-t10": "0",
+    "179647859150343962-I-ipc_only-t01": "0",
+    "179647860050343962-I-ipc_only-t02": "0",
+    "179647860950343962-I-ipc_only-t03": "0",
+    "179647861850343962-I-ipc_only-t04": "0",
+    "179647862850343962-I-ipc_only-t05": "0",
+    "179647863750343962-I-pi_only-stall-t01": "0",
+    "179647864650343962-I-pi_only-stall-t02": "0",
+    "179647865550343962-I-pi_only-stall-t03": "0",
+    "179647866550343962-I-pi_only-stall-t04": "0",
+    "179647867450343962-I-pi_only-stall-t05": "0",
+    "179647868352658202-I-normal-t01": "0",
+    "179647869252912154-r01-CP1-baseline-t01": "0",
+    "179647870352912154-r02-CP1-baseline-t01": "0",
+    "179647871352912154-r03-CP1-baseline-t01": "0",
+    "179647872352912154-r04-CP1-baseline-t01": "0",
+    "179647873352912154-r05-CP1-baseline-t01": "0",
+    "179647874452912154-r06-CP1-baseline-t01": "0",
+    "179647875452912154-r07-CP1-baseline-t01": "0",
+    "179647876452912154-r08-CP1-baseline-t01": "0",
+    "179647877452912154-r09-CP1-baseline-t01": "0",
+    "179647878552912154-r10-CP1-baseline-t01": "0",
+    "179647879552912154-r01-CP1-pi_only-t01": "0",
+    "179647880552912154-r02-CP1-pi_only-t01": "0",
+    "179647881652912154-r03-CP1-pi_only-t01": "0",
+    "179647882652912154-r04-CP1-pi_only-t01": "0",
+    "179647883652912154-r05-CP1-pi_only-t01": "0",
+    "179647884752912154-r01-CP1-ipc_only-t01": "0",
+    "179647885752912154-r02-CP1-ipc_only-t01": "0",
+    "179647886752912154-r03-CP1-ipc_only-t01": "0",
+    "179647887752912154-r04-CP1-ipc_only-t01": "0",
+    "179647888852912154-r05-CP1-ipc_only-t01": "0",
+    "179647889852912154-r01-CP1-resolution-t01": "0",
+    "179647890852912154-r02-CP1-resolution-t01": "0",
+    "179647891852912154-r03-CP1-resolution-t01": "0",
+    "179647892952912154-r04-CP1-resolution-t01": "0",
+    "179647893952912154-r05-CP1-resolution-t01": "0",
+    "179647894952912154-r06-CP1-resolution-t01": "0",
+    "179647895952912154-r07-CP1-resolution-t01": "0",
+    "179647897052912154-r08-CP1-resolution-t01": "0",
+    "179647898052912154-r09-CP1-resolution-t01": "0",
+    "179647899052912154-r10-CP1-resolution-t01": "0"
+  },
+  "application_sources": [
+    "APPLICATION"
+  ],
+  "event_packets": 253,
+  "receiver_outage": [
+    {
+      "action": "pause",
+      "host_mono_ns": 1977125698823900
+    },
+    {
+      "action": "resume",
+      "host_mono_ns": 1977126904595900
+    }
+  ],
+  "pump_alignment": "PASS",
+  "cp1": [
+    {
+      "run_id": "179647869252912154-r01-CP1-baseline-t01",
+      "mode": "baseline",
+      "result": "rc=0 valid=1",
+      "audit": [
+        {
+          "trial": "1",
+          "protocol": "0",
+          "acquired_ns": "21736223868588",
+          "work_start_ns": "21736520066998",
+          "released_ns": "21736536023631",
+          "cpu_ns": "15005591",
+          "max_priority": "10",
+          "generation": "1",
+          "rc": "0"
+        }
+      ],
+      "stress_end": "trial=1 cpu_ns=180006230 wall_ns=186836071 completed=1",
+      "verdict": "PASS"
+    },
+    {
+      "run_id": "179647870352912154-r02-CP1-baseline-t01",
+      "mode": "baseline",
+      "result": "rc=0 valid=1",
+      "audit": [
+        {
+          "trial": "1",
+          "protocol": "0",
+          "acquired_ns": "21746449386462",
+          "work_start_ns": "21746745731311",
+          "released_ns": "21746761356073",
+          "cpu_ns": "15002449",
+          "max_priority": "10",
+          "generation": "1",
+          "rc": "0"
+        }
+      ],
+      "stress_end": "trial=1 cpu_ns=180040865 wall_ns=187865113 completed=1",
+      "verdict": "PASS"
+    },
+    {
+      "run_id": "179647871352912154-r03-CP1-baseline-t01",
+      "mode": "baseline",
+      "result": "rc=0 valid=1",
+      "audit": [
+        {
+          "trial": "1",
+          "protocol": "0",
+          "acquired_ns": "21756692335507",
+          "work_start_ns": "21756989870278",
+          "released_ns": "21757005582638",
+          "cpu_ns": "15007400",
+          "max_priority": "10",
+          "generation": "1",
+          "rc": "0"
+        }
+      ],
+      "stress_end": "trial=1 cpu_ns=180009439 wall_ns=189776722 completed=1",
+      "verdict": "PASS"
+    },
+    {
+      "run_id": "179647872352912154-r04-CP1-baseline-t01",
+      "mode": "baseline",
+      "result": "rc=0 valid=1",
+      "audit": [
+        {
+          "trial": "1",
+          "protocol": "0",
+          "acquired_ns": "21766937804831",
+          "work_start_ns": "21767237752455",
+          "released_ns": "21767253480306",
+          "cpu_ns": "15001473",
+          "max_priority": "10",
+          "generation": "1",
+          "rc": "0"
+        }
+      ],
+      "stress_end": "trial=1 cpu_ns=180018789 wall_ns=190871865 completed=1",
+      "verdict": "PASS"
+    },
+    {
+      "run_id": "179647873352912154-r05-CP1-baseline-t01",
+      "mode": "baseline",
+      "result": "rc=0 valid=1",
+      "audit": [
+        {
+          "trial": "1",
+          "protocol": "0",
+          "acquired_ns": "21777165213530",
+          "work_start_ns": "21777460787942",
+          "released_ns": "21777476497816",
+          "cpu_ns": "15002670",
+          "max_priority": "10",
+          "generation": "1",
+          "rc": "0"
+        }
+      ],
+      "stress_end": "trial=1 cpu_ns=180028283 wall_ns=188784342 completed=1",
+      "verdict": "PASS"
+    },
+    {
+      "run_id": "179647874452912154-r06-CP1-baseline-t01",
+      "mode": "baseline",
+      "result": "rc=0 valid=1",
+      "audit": [
+        {
+          "trial": "1",
+          "protocol": "0",
+          "acquired_ns": "21787438720330",
+          "work_start_ns": "21787737184235",
+          "released_ns": "21787752994811",
+          "cpu_ns": "15004282",
+          "max_priority": "10",
+          "generation": "1",
+          "rc": "0"
+        }
+      ],
+      "stress_end": "trial=1 cpu_ns=180032882 wall_ns=189905021 completed=1",
+      "verdict": "PASS"
+    },
+    {
+      "run_id": "179647875452912154-r07-CP1-baseline-t01",
+      "mode": "baseline",
+      "result": "rc=0 valid=1",
+      "audit": [
+        {
+          "trial": "1",
+          "protocol": "0",
+          "acquired_ns": "21797704084760",
+          "work_start_ns": "21798000384903",
+          "released_ns": "21798016237040",
+          "cpu_ns": "15001994",
+          "max_priority": "10",
+          "generation": "1",
+          "rc": "0"
+        }
+      ],
+      "stress_end": "trial=1 cpu_ns=180011033 wall_ns=189325344 completed=1",
+      "verdict": "PASS"
+    },
+    {
+      "run_id": "179647876452912154-r08-CP1-baseline-t01",
+      "mode": "baseline",
+      "result": "rc=0 valid=1",
+      "audit": [
+        {
+          "trial": "1",
+          "protocol": "0",
+          "acquired_ns": "21807907033794",
+          "work_start_ns": "21808204414850",
+          "released_ns": "21808220381842",
+          "cpu_ns": "15001803",
+          "max_priority": "10",
+          "generation": "1",
+          "rc": "0"
+        }
+      ],
+      "stress_end": "trial=1 cpu_ns=180000155 wall_ns=188292036 completed=1",
+      "verdict": "PASS"
+    },
+    {
+      "run_id": "179647877452912154-r09-CP1-baseline-t01",
+      "mode": "baseline",
+      "result": "rc=0 valid=1",
+      "audit": [
+        {
+          "trial": "1",
+          "protocol": "0",
+          "acquired_ns": "21818199389952",
+          "work_start_ns": "21818496226403",
+          "released_ns": "21818512816647",
+          "cpu_ns": "15000696",
+          "max_priority": "10",
+          "generation": "1",
+          "rc": "0"
+        }
+      ],
+      "stress_end": "trial=1 cpu_ns=180021779 wall_ns=189272774 completed=1",
+      "verdict": "PASS"
+    },
+    {
+      "run_id": "179647878552912154-r10-CP1-baseline-t01",
+      "mode": "baseline",
+      "result": "rc=0 valid=1",
+      "audit": [
+        {
+          "trial": "1",
+          "protocol": "0",
+          "acquired_ns": "21828439922542",
+          "work_start_ns": "21828872038877",
+          "released_ns": "21828933659717",
+          "cpu_ns": "15148477",
+          "max_priority": "10",
+          "generation": "1",
+          "rc": "0"
+        }
+      ],
+      "stress_end": "trial=1 cpu_ns=183916641 wall_ns=311724428 completed=1",
+      "verdict": "PASS"
+    },
+    {
+      "run_id": "179647879552912154-r01-CP1-pi_only-t01",
+      "mode": "pi_only",
+      "result": "rc=0 valid=1",
+      "audit": [
+        {
+          "trial": "1",
+          "protocol": "1",
+          "acquired_ns": "21838865136834",
+          "work_start_ns": "21838974926516",
+          "released_ns": "21838990021460",
+          "cpu_ns": "15003002",
+          "max_priority": "40",
+          "generation": "1",
+          "rc": "0"
+        }
+      ],
+      "stress_end": "trial=1 cpu_ns=180014081 wall_ns=183425496 completed=1",
+      "verdict": "PASS"
+    },
+    {
+      "run_id": "179647880552912154-r02-CP1-pi_only-t01",
+      "mode": "pi_only",
+      "result": "rc=0 valid=1",
+      "audit": [
+        {
+          "trial": "1",
+          "protocol": "1",
+          "acquired_ns": "21849124303326",
+          "work_start_ns": "21849229968825",
+          "released_ns": "21849245133432",
+          "cpu_ns": "15002813",
+          "max_priority": "40",
+          "generation": "1",
+          "rc": "0"
+        }
+      ],
+      "stress_end": "trial=1 cpu_ns=180012733 wall_ns=183767662 completed=1",
+      "verdict": "PASS"
+    },
+    {
+      "run_id": "179647881652912154-r03-CP1-pi_only-t01",
+      "mode": "pi_only",
+      "result": "rc=0 valid=1",
+      "audit": [
+        {
+          "trial": "1",
+          "protocol": "1",
+          "acquired_ns": "21859334862256",
+          "work_start_ns": "21859444726867",
+          "released_ns": "21859460139960",
+          "cpu_ns": "15001756",
+          "max_priority": "40",
+          "generation": "1",
+          "rc": "0"
+        }
+      ],
+      "stress_end": "trial=1 cpu_ns=180005270 wall_ns=183000767 completed=1",
+      "verdict": "PASS"
+    },
+    {
+      "run_id": "179647882652912154-r04-CP1-pi_only-t01",
+      "mode": "pi_only",
+      "result": "rc=0 valid=1",
+      "audit": [
+        {
+          "trial": "1",
+          "protocol": "1",
+          "acquired_ns": "21869614042576",
+          "work_start_ns": "21869720902635",
+          "released_ns": "21869736069180",
+          "cpu_ns": "15001639",
+          "max_priority": "40",
+          "generation": "1",
+          "rc": "0"
+        }
+      ],
+      "stress_end": "trial=1 cpu_ns=180007769 wall_ns=182440735 completed=1",
+      "verdict": "PASS"
+    },
+    {
+      "run_id": "179647883652912154-r05-CP1-pi_only-t01",
+      "mode": "pi_only",
+      "result": "rc=0 valid=1",
+      "audit": [
+        {
+          "trial": "1",
+          "protocol": "1",
+          "acquired_ns": "21880175366382",
+          "work_start_ns": "21880278549980",
+          "released_ns": "21880294508718",
+          "cpu_ns": "15103182",
+          "max_priority": "40",
+          "generation": "1",
+          "rc": "0"
+        }
+      ],
+      "stress_end": "trial=1 cpu_ns=180007519 wall_ns=189198471 completed=1",
+      "verdict": "PASS"
+    },
+    {
+      "run_id": "179647884752912154-r01-CP1-ipc_only-t01",
+      "mode": "ipc_only",
+      "result": "rc=0 valid=1",
+      "audit": [
+        {
+          "trial": "1",
+          "protocol": "0",
+          "acquired_ns": "21890422095337",
+          "work_start_ns": "21890606969373",
+          "released_ns": "21890622287375",
+          "cpu_ns": "15002936",
+          "max_priority": "10",
+          "generation": "1",
+          "rc": "0"
+        }
+      ],
+      "stress_end": "trial=1 cpu_ns=180000823 wall_ns=184314094 completed=1",
+      "verdict": "PASS"
+    },
+    {
+      "run_id": "179647885752912154-r02-CP1-ipc_only-t01",
+      "mode": "ipc_only",
+      "result": "rc=0 valid=1",
+      "audit": [
+        {
+          "trial": "1",
+          "protocol": "0",
+          "acquired_ns": "21900669901700",
+          "work_start_ns": "21900854020105",
+          "released_ns": "21900869291347",
+          "cpu_ns": "15002222",
+          "max_priority": "10",
+          "generation": "1",
+          "rc": "0"
+        }
+      ],
+      "stress_end": "trial=1 cpu_ns=180005729 wall_ns=183731929 completed=1",
+      "verdict": "PASS"
+    },
+    {
+      "run_id": "179647886752912154-r03-CP1-ipc_only-t01",
+      "mode": "ipc_only",
+      "result": "rc=0 valid=1",
+      "audit": [
+        {
+          "trial": "1",
+          "protocol": "0",
+          "acquired_ns": "21910905557855",
+          "work_start_ns": "21911090793295",
+          "released_ns": "21911106111864",
+          "cpu_ns": "15003810",
+          "max_priority": "10",
+          "generation": "1",
+          "rc": "0"
+        }
+      ],
+      "stress_end": "trial=1 cpu_ns=180001940 wall_ns=184619771 completed=1",
+      "verdict": "PASS"
+    },
+    {
+      "run_id": "179647887752912154-r04-CP1-ipc_only-t01",
+      "mode": "ipc_only",
+      "result": "rc=0 valid=1",
+      "audit": [
+        {
+          "trial": "1",
+          "protocol": "0",
+          "acquired_ns": "21921178831104",
+          "work_start_ns": "21921363848781",
+          "released_ns": "21921379113761",
+          "cpu_ns": "15001331",
+          "max_priority": "10",
+          "generation": "1",
+          "rc": "0"
+        }
+      ],
+      "stress_end": "trial=1 cpu_ns=180002418 wall_ns=184263817 completed=1",
+      "verdict": "PASS"
+    },
+    {
+      "run_id": "179647888852912154-r05-CP1-ipc_only-t01",
+      "mode": "ipc_only",
+      "result": "rc=0 valid=1",
+      "audit": [
+        {
+          "trial": "1",
+          "protocol": "0",
+          "acquired_ns": "21931401883364",
+          "work_start_ns": "21931586180064",
+          "released_ns": "21931601644833",
+          "cpu_ns": "15001434",
+          "max_priority": "10",
+          "generation": "1",
+          "rc": "0"
+        }
+      ],
+      "stress_end": "trial=1 cpu_ns=180027155 wall_ns=183529896 completed=1",
+      "verdict": "PASS"
+    },
+    {
+      "run_id": "179647889852912154-r01-CP1-resolution-t01",
+      "mode": "resolution",
+      "result": "rc=0 valid=1",
+      "audit": [
+        {
+          "trial": "1",
+          "protocol": "1",
+          "acquired_ns": "21941619116714",
+          "work_start_ns": "21941619401357",
+          "released_ns": "21941634552759",
+          "cpu_ns": "15003588",
+          "max_priority": "40",
+          "generation": "1",
+          "rc": "0"
+        }
+      ],
+      "stress_end": "trial=1 cpu_ns=180025103 wall_ns=183988130 completed=1",
+      "verdict": "PASS"
+    },
+    {
+      "run_id": "179647890852912154-r02-CP1-resolution-t01",
+      "mode": "resolution",
+      "result": "rc=0 valid=1",
+      "audit": [
+        {
+          "trial": "1",
+          "protocol": "1",
+          "acquired_ns": "21951874868844",
+          "work_start_ns": "21951874997047",
+          "released_ns": "21951890143790",
+          "cpu_ns": "15000057",
+          "max_priority": "40",
+          "generation": "1",
+          "rc": "0"
+        }
+      ],
+      "stress_end": "trial=1 cpu_ns=180016637 wall_ns=183280473 completed=1",
+      "verdict": "PASS"
+    },
+    {
+      "run_id": "179647891852912154-r03-CP1-resolution-t01",
+      "mode": "resolution",
+      "result": "rc=0 valid=1",
+      "audit": [
+        {
+          "trial": "1",
+          "protocol": "1",
+          "acquired_ns": "21962089897897",
+          "work_start_ns": "21962090027285",
+          "released_ns": "21962105137677",
+          "cpu_ns": "15002224",
+          "max_priority": "40",
+          "generation": "1",
+          "rc": "0"
+        }
+      ],
+      "stress_end": "trial=1 cpu_ns=180024840 wall_ns=182700481 completed=1",
+      "verdict": "PASS"
+    },
+    {
+      "run_id": "179647892952912154-r04-CP1-resolution-t01",
+      "mode": "resolution",
+      "result": "rc=0 valid=1",
+      "audit": [
+        {
+          "trial": "1",
+          "protocol": "1",
+          "acquired_ns": "21972311908399",
+          "work_start_ns": "21972312041917",
+          "released_ns": "21972327215220",
+          "cpu_ns": "15022416",
+          "max_priority": "40",
+          "generation": "1",
+          "rc": "0"
+        }
+      ],
+      "stress_end": "trial=1 cpu_ns=180003628 wall_ns=183225405 completed=1",
+      "verdict": "PASS"
+    },
+    {
+      "run_id": "179647893952912154-r05-CP1-resolution-t01",
+      "mode": "resolution",
+      "result": "rc=0 valid=1",
+      "audit": [
+        {
+          "trial": "1",
+          "protocol": "1",
+          "acquired_ns": "21982594080313",
+          "work_start_ns": "21982594306854",
+          "released_ns": "21982609560812",
+          "cpu_ns": "15002406",
+          "max_priority": "40",
+          "generation": "1",
+          "rc": "0"
+        }
+      ],
+      "stress_end": "trial=1 cpu_ns=180011844 wall_ns=183779227 completed=1",
+      "verdict": "PASS"
+    },
+    {
+      "run_id": "179647894952912154-r06-CP1-resolution-t01",
+      "mode": "resolution",
+      "result": "rc=0 valid=1",
+      "audit": [
+        {
+          "trial": "1",
+          "protocol": "1",
+          "acquired_ns": "21992821778696",
+          "work_start_ns": "21992821908461",
+          "released_ns": "21992837103430",
+          "cpu_ns": "15004235",
+          "max_priority": "40",
+          "generation": "1",
+          "rc": "0"
+        }
+      ],
+      "stress_end": "trial=1 cpu_ns=180017774 wall_ns=183374623 completed=1",
+      "verdict": "PASS"
+    },
+    {
+      "run_id": "179647895952912154-r07-CP1-resolution-t01",
+      "mode": "resolution",
+      "result": "rc=0 valid=1",
+      "audit": [
+        {
+          "trial": "1",
+          "protocol": "1",
+          "acquired_ns": "22003071854717",
+          "work_start_ns": "22003071988709",
+          "released_ns": "22003087124794",
+          "cpu_ns": "15004467",
+          "max_priority": "40",
+          "generation": "1",
+          "rc": "0"
+        }
+      ],
+      "stress_end": "trial=1 cpu_ns=180016843 wall_ns=183889289 completed=1",
+      "verdict": "PASS"
+    },
+    {
+      "run_id": "179647897052912154-r08-CP1-resolution-t01",
+      "mode": "resolution",
+      "result": "rc=0 valid=1",
+      "audit": [
+        {
+          "trial": "1",
+          "protocol": "1",
+          "acquired_ns": "22013296280927",
+          "work_start_ns": "22013296409498",
+          "released_ns": "22013311637882",
+          "cpu_ns": "15001175",
+          "max_priority": "40",
+          "generation": "1",
+          "rc": "0"
+        }
+      ],
+      "stress_end": "trial=1 cpu_ns=180011497 wall_ns=183569685 completed=1",
+      "verdict": "PASS"
+    },
+    {
+      "run_id": "179647898052912154-r09-CP1-resolution-t01",
+      "mode": "resolution",
+      "result": "rc=0 valid=1",
+      "audit": [
+        {
+          "trial": "1",
+          "protocol": "1",
+          "acquired_ns": "22023542906814",
+          "work_start_ns": "22023543040652",
+          "released_ns": "22023558111269",
+          "cpu_ns": "15001284",
+          "max_priority": "40",
+          "generation": "1",
+          "rc": "0"
+        }
+      ],
+      "stress_end": "trial=1 cpu_ns=180020095 wall_ns=183937426 completed=1",
+      "verdict": "PASS"
+    },
+    {
+      "run_id": "179647899052912154-r10-CP1-resolution-t01",
+      "mode": "resolution",
+      "result": "rc=0 valid=1",
+      "audit": [
+        {
+          "trial": "1",
+          "protocol": "1",
+          "acquired_ns": "22033763014861",
+          "work_start_ns": "22033763195840",
+          "released_ns": "22033778279505",
+          "cpu_ns": "15002153",
+          "max_priority": "40",
+          "generation": "1",
+          "rc": "0"
+        }
+      ],
+      "stress_end": "trial=1 cpu_ns=180001121 wall_ns=183206705 completed=1",
+      "verdict": "PASS"
+    }
+  ],
+  "native_p3_exit": "0",
+  "cp1_counts": {
+    "baseline": 10,
+    "pi_only": 5,
+    "ipc_only": 5,
+    "resolution": 10
+  },
+  "cp2_counts": {
+    "I-resolution-stall": 10,
+    "I-baseline-stall": 10,
+    "I-ipc_only": 5,
+    "I-pi_only-stall": 5,
+    "I-normal": 1
+  },
+  "cp2_requested": true,
+  "verdict": "PASS"
+}

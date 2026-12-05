@@ -1,0 +1,3 @@
+case,trial,run,latency_us,detect_us,wd_miss,verdict,why
+I-baseline-stall,01,179647922959125787-I-baseline-stall-t01,501111,9012,24,PASS,
+I-resolution-stall,01,179647923859486235-I-resolution-stall-t01,9874,9874,0,PASS,
