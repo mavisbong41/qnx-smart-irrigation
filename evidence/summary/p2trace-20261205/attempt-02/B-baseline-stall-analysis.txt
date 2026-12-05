@@ -1,0 +1,28 @@
+trace: build/trace2/B-baseline-stall.txt  cycles/s=2112008000  span=20001.3 ms  events=429521
+test pid=31281182 broker pid=31268893
+
+[ctl_watchdog] pid=31281182 tid=8 ran at priorities ['40']
+  READY->RUNNING (dispatch) n=279 median=7.4 us max=168.6 us
+  m4_stress burn windows: 3059.1+0.0 ms, 3660.9+189.0 ms, 5060.9+185.4 ms, 6461.0+186.1 ms, 7262.1+0.0 ms
+  watchdog releases inside burn windows: 9; dispatch max 168.6 us
+  SEND/REPLY-blocked intervals >= 1 ms: 3; max 490.380 ms
+  SEND-blocked t=3720.919 ms dur=490.380 ms prio=40 TimerTimeout=none armed send_ret=status=72
+      broker tid1 during: STOPPED@32 3720.919-4211.282; READY@40 4211.282-4211.288; RUNNING@40 4211.288-4211.300
+  SEND-blocked t=5120.909 ms dur=490.368 ms prio=40 TimerTimeout=none armed send_ret=status=72
+      broker tid1 during: STOPPED@32 5120.909-5611.255; READY@40 5611.255-5611.262; RUNNING@40 5611.262-5611.277
+  SEND-blocked t=6520.797 ms dur=490.321 ms prio=40 TimerTimeout=none armed send_ret=status=72
+      broker tid1 during: STOPPED@32 6520.797-7011.107; READY@40 7011.107-7011.111; RUNNING@40 7011.111-7011.118
+
+[broker_tid1] pid=31268893 tid=1 ran at priorities ['10', '15', '26', '32', '40']
+  READY->RUNNING (dispatch) n=291 median=2.4 us max=3820.0 us
+  STOPPED intervals: 3; 3575.9+635.4 ms, 5020.2+591.1 ms, 6419.3+591.8 ms
+
+[ctl_notify] pid=31281182 tid=6 ran at priorities ['32', '40']
+  READY->RUNNING (dispatch) n=180 median=9.2 us max=122.0 us
+  SEND/REPLY-blocked intervals >= 1 ms: 1; max 2.961 ms
+  REPLY-blocked t=3165.111 ms dur=2.961 ms prio=32 TimerTimeout=30.000 ms send_ret=status=72
+      broker tid1 during: READY@32 3165.111-3165.111; RUNNING@32 3165.111-3165.235; READY@32 3165.263-3165.264; RUNNING@32 3165.264-3165.268; READY@32 3165.305-3165.307; RUNNING@32 3165.307-3165.309
+
+[m4_stress] pid=31281182 tid=4 ran at priorities ['20']
+  READY->RUNNING (dispatch) n=496 median=31.6 us max=801.8 us
+  RUNNING total 540.0 ms

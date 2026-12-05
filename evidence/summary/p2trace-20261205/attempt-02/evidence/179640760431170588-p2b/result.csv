@@ -1,0 +1,2 @@
+suite,id,name,verdict,observed
+p2ctl,B-baseline-stall,CP2: broker frozen, watchdog blocked, deadline miss reproduced,PASS,mode=baseline broker=P3 inject=SIGSTOP trials=3 ok=3 deadline_miss_reproduced=3 hold_ms=500 onset_to_OFF_us min=500977 median=501107 p95=501195 max=501195 limit_us=100000 (nearest-rank; M4 burn 180000 us at prio 20 overlapping onset); health=0 wd_jobs=140 wd_miss=72 act_jobs=88 act_miss=0 notify_sent=28 notify_failed=0 notify_timeouts=0 log_drop=0 crit_drop=0 monitor_polls=1163 stale_on_violations=354

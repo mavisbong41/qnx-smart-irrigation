@@ -1,0 +1,2 @@
+suite,id,name,verdict,observed
+p2ctl,B-pi_only,real P3 broker, uncontended: synchronous SAFETY_STOP then OFF,PASS,mode=pi_only broker=P3 inject=none trials=20 ok=20 onset_to_OFF_us min=9103 median=9992 p95=10234 max=10547 limit_us=100000 (nearest-rank; M4 burn 180000 us at prio 20 overlapping onset); health=0 wd_jobs=1200 wd_miss=0 act_jobs=720 act_miss=0 notify_sent=252 notify_failed=0 notify_timeouts=0 log_drop=0 crit_drop=0 monitor_polls=6564 stale_on_violations=0

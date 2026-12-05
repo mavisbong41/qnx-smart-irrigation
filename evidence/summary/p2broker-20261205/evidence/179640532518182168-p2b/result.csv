@@ -1,0 +1,2 @@
+suite,id,name,verdict,observed
+p2ctl,B-resolution-kill,T21: broker killed before onset, local OFF within deadline,PASS,mode=resolution broker=P3 inject=SIGKILL trials=20 ok=20 onset_to_OFF_us min=9065 median=9598 p95=10021 max=10123 limit_us=100000 (nearest-rank; M4 burn 180000 us at prio 20 overlapping onset); health=0 wd_jobs=1200 wd_miss=0 act_jobs=720 act_miss=0 notify_sent=5 notify_failed=268 notify_timeouts=0 log_drop=0 crit_drop=0 monitor_polls=6459 stale_on_violations=0

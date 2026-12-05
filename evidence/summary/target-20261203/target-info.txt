@@ -1,0 +1,11 @@
+Thu Dec  3 13:21:59 GMT 2026
+QNX SmartIrrigation-QNX 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+CPU:X86_64 Release:8.0.0  FreeMem:844MB/1023MB BootTime:Dec 03 12:48:37 UTC 2026
+Processes: 3, Threads: 3
+Processor1: 590510 Intel 686 F6M154S3 2112MHz FPU 
+Processor2: 590510 Intel 686 F6M154S3 2112MHz FPU 
+
+2158291675 78568 ipc_security_broker
+1075075894 142928 irrigation_edge
+3417317920 221688 qnx_tests
+2915882066 111528 telemetry_genai_client

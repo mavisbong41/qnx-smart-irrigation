@@ -56,7 +56,9 @@ HOST_LIB_SRCS  := src/common/config.c src/common/clock.c \
 HOST_TEST_SRCS := $(wildcard tests/unit/test_*.c)
 HOST_TESTS     := $(patsubst tests/unit/%.c,$(HOST_OUT)/%$(EXE),$(HOST_TEST_SRCS))
 
-.PHONY: all test-qnx test-host clean
+PYTHON ?= python3
+
+.PHONY: all test-qnx test-host test-scripts clean
 
 all: $(QNX_OUT)/irrigation_edge $(QNX_OUT)/ipc_security_broker \
      $(QNX_OUT)/telemetry_genai_client $(QNX_OUT)/qnx_tests $(QNX_OUT)/p3_timeout_peer $(QNX_OUT)/p3_contention_tests $(QNX_OUT)/p3_telemetry_fixture
@@ -88,13 +90,35 @@ $(QNX_OUT)/p3_contention_tests: tests/p3/contention_main.c $(COMMON_SRCS) $(IPC_
 $(QNX_OUT)/p3_telemetry_fixture: tests/p3/telemetry_fixture_main.c $(COMMON_SRCS) $(IPC_HEADERS) | $(QNX_OUT)
 	$(QCC) $(QNX_CFLAGS) -o $@ tests/p3/telemetry_fixture_main.c $(COMMON_SRCS) $(QNX_LDLIBS)
 
-test-qnx: $(QNX_OUT)/qnx_tests $(QNX_OUT)/p3_timeout_peer
+# P2 control component tests: real control.c + stress.c threads driven by a
+# scripted sensor TEST DOUBLE (tests/p2/sensor_double.c), never linked into
+# irrigation_edge. Component evidence only, not the integrated experiment.
+P2CTL_ALL := tests/p2/p2_control_tests.c tests/p2/sensor_double.c $(COMMON_SRCS) \
+             $(filter-out %_main.c,$(CONTROL_SRCS)) $(STRESS_SRCS)
+
+$(QNX_OUT)/p2_control_tests: $(P2CTL_ALL) $(IPC_HEADERS) tests/p2/sensor_double.h | $(QNX_OUT)
+	$(QCC) $(QNX_CFLAGS) -o $@ $(P2CTL_ALL) $(QNX_LDLIBS)
+
+# P2 test-only load/fault driver for the integrated P1+P2+P3 run
+# (tests/integration/run_integrated.sh). Never part of the product processes.
+M4LOAD_ALL := tests/integration/m4_load_main.c $(COMMON_SRCS) $(STRESS_SRCS)
+
+$(QNX_OUT)/m4_load: $(M4LOAD_ALL) $(IPC_HEADERS) | $(QNX_OUT)
+	$(QCC) $(QNX_CFLAGS) -o $@ $(M4LOAD_ALL) $(QNX_LDLIBS)
+
+test-qnx: $(QNX_OUT)/qnx_tests $(QNX_OUT)/p3_timeout_peer $(QNX_OUT)/p2_control_tests \
+          $(QNX_OUT)/m4_load $(QNX_OUT)/p3_contention_tests $(QNX_OUT)/p3_telemetry_fixture
 
 $(HOST_OUT)/%$(EXE): tests/unit/%.c $(HOST_LIB_SRCS) $(IPC_HEADERS) $(wildcard src/telemetry/*.h) | $(HOST_OUT)
 	$(HOSTCC) $(HOST_CFLAGS) -o $@ $< $(HOST_LIB_SRCS) $(HOST_LDLIBS)
 
 test-host: $(HOST_TESTS)
 	@set -e; for t in $(HOST_TESTS); do echo "== $$t"; ./$$t; done
+
+# Analysis-script unit tests (synthetic fixtures; not QNX evidence).
+# On Windows: mingw32-make test-scripts PYTHON="py -3"
+test-scripts:
+	$(PYTHON) -m unittest discover -s tests/unit -p "test_*.py"
 
 clean:
 	rm -rf build

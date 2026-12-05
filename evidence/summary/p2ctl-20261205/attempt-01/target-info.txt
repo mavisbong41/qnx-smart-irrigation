@@ -1,0 +1,7 @@
+Fri Dec  4 16:48:35 UTC 2026
+QNX SmartIrrigation-QNX 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+CPU:X86_64 Release:8.0.0  FreeMem:859MB/1023MB BootTime:Dec 04 16:46:35 UTC 2026
+Processes: 3, Threads: 3
+Processor1: 590510 Intel 686 F6M154S3 2112MHz FPU 
+uid=1000(qnxuser) gid=1000(qnxuser) groups=1000(qnxuser)
+998007256 203568 bin/p2_control_tests

@@ -1,0 +1,46 @@
+trace: build/trace2/B-resolution-stall.txt  cycles/s=2112008000  span=20001.1 ms  events=452512
+test pid=31846430 broker pid=31834141
+
+[ctl_watchdog] pid=31846430 tid=8 ran at priorities ['40']
+  READY->RUNNING (dispatch) n=337 median=9.3 us max=836.9 us
+  m4_stress burn windows: 3061.4+0.0 ms, 3663.6+185.7 ms, 4863.9+184.8 ms, 6064.1+186.9 ms, 6666.1+0.0 ms
+  watchdog releases inside burn windows: 27; dispatch max 61.0 us
+  SEND/REPLY-blocked intervals >= 1 ms: 0; max 0.000 ms
+
+[broker_tid1] pid=31834141 tid=1 ran at priorities ['10', '15', '26', '32']
+  READY->RUNNING (dispatch) n=285 median=2.8 us max=4356.2 us
+  STOPPED intervals: 3; 3584.2+429.8 ms, 4822.8+391.3 ms, 6024.2+389.6 ms
+
+[ctl_notify] pid=31846430 tid=6 ran at priorities ['32']
+  READY->RUNNING (dispatch) n=172 median=8.6 us max=220.4 us
+  SEND/REPLY-blocked intervals >= 1 ms: 13; max 31.587 ms
+  REPLY-blocked t=3169.201 ms dur=4.342 ms prio=32 TimerTimeout=30.000 ms send_ret=status=72
+      broker tid1 during: READY@32 3169.201-3169.201; RUNNING@32 3169.201-3169.367; READY@32 3169.375-3169.377; RUNNING@32 3169.377-3169.382; READY@32 3169.433-3169.435; RUNNING@32 3169.435-3169.437
+  SEND-blocked t=3635.616 ms dur=31.376 ms prio=32 TimerTimeout=30.000 ms send_ret=-1 errno=260
+      broker tid1 during: STOPPED@32 3635.616-3666.992
+  SEND-blocked t=3722.624 ms dur=31.132 ms prio=32 TimerTimeout=30.000 ms send_ret=-1 errno=260
+      broker tid1 during: STOPPED@32 3722.624-3753.756
+  SEND-blocked t=3804.782 ms dur=30.782 ms prio=32 TimerTimeout=30.000 ms send_ret=-1 errno=260
+      broker tid1 during: STOPPED@32 3804.782-3835.564
+  SEND-blocked t=3938.662 ms dur=31.096 ms prio=32 TimerTimeout=30.000 ms send_ret=-1 errno=260
+      broker tid1 during: STOPPED@32 3938.662-3969.757
+  SEND-blocked t=4873.977 ms dur=31.087 ms prio=32 TimerTimeout=30.000 ms send_ret=-1 errno=260
+      broker tid1 during: STOPPED@32 4873.977-4905.065
+  SEND-blocked t=4923.430 ms dur=31.587 ms prio=32 TimerTimeout=30.000 ms send_ret=-1 errno=260
+      broker tid1 during: STOPPED@32 4923.430-4955.017
+  SEND-blocked t=5005.796 ms dur=30.820 ms prio=32 TimerTimeout=30.000 ms send_ret=-1 errno=260
+      broker tid1 during: STOPPED@32 5005.796-5036.616
+  SEND-blocked t=5139.768 ms dur=31.438 ms prio=32 TimerTimeout=30.000 ms send_ret=-1 errno=260
+      broker tid1 during: STOPPED@32 5139.768-5171.206
+  SEND-blocked t=6074.968 ms dur=30.973 ms prio=32 TimerTimeout=30.000 ms send_ret=-1 errno=260
+      broker tid1 during: STOPPED@32 6074.968-6105.942
+  SEND-blocked t=6122.727 ms dur=31.192 ms prio=32 TimerTimeout=30.000 ms send_ret=-1 errno=260
+      broker tid1 during: STOPPED@32 6122.727-6153.920
+  SEND-blocked t=6204.854 ms dur=30.692 ms prio=32 TimerTimeout=30.000 ms send_ret=-1 errno=260
+      broker tid1 during: STOPPED@32 6204.854-6235.546
+  SEND-blocked t=6338.112 ms dur=31.166 ms prio=32 TimerTimeout=30.000 ms send_ret=-1 errno=260
+      broker tid1 during: STOPPED@32 6338.112-6369.278
+
+[m4_stress] pid=31846430 tid=4 ran at priorities ['20']
+  READY->RUNNING (dispatch) n=502 median=24.8 us max=680.1 us
+  RUNNING total 540.1 ms

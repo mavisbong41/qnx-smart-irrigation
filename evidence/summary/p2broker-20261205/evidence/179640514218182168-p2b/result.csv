@@ -1,0 +1,2 @@
+suite,id,name,verdict,observed
+p2ctl,B-resolution,real P3 broker: local OFF within deadline, notifications acked,PASS,mode=resolution broker=P3 inject=none trials=20 ok=20 onset_to_OFF_us min=9050 median=9808 p95=10373 max=10407 limit_us=100000 (nearest-rank; M4 burn 180000 us at prio 20 overlapping onset); health=0 wd_jobs=1200 wd_miss=0 act_jobs=720 act_miss=0 notify_sent=276 notify_failed=0 notify_timeouts=0 log_drop=0 crit_drop=0 monitor_polls=6609 stale_on_violations=0
