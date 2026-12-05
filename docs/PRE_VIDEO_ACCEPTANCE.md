@@ -31,6 +31,10 @@ not a portable worst-case execution-time guarantee.
   CPU0 showed the timer anomaly. It demonstrates the observed mechanisms on
   this target, but is a documented protocol deviation. The team must decide
   whether a separate one-vCPU rerun is required for its final claims.
+  *Update 2026-12-06:* a one-vCPU rerun of the same paired matrix from
+  `main` `602861d` passed 61/61 with every checker PASS
+  ([summary](../evidence/summary/onecpu-20261206/README.md)). The team still
+  decides which run its final claims cite.
 - G0-01..08 passed on CPU1. G0-09/10 remain `BLOCKED` in `qnx_tests g0`
   because they are manual rows. G0-09 has now been checked separately: the
   accepted `resolution.kev` opened in Momentics 8.0.3 System Profiler, its

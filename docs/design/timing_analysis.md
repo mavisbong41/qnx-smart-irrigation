@@ -46,6 +46,53 @@ deadline. Baseline CP1 ranged 214.107–392.661 ms and baseline CP2 ranged
 501.050–502.273 ms; both missed the pump deadline in all ten trials.
 This rerun also remains a two-vCPU VM sample, not a one-vCPU WCET bound.
 
+## One-vCPU rerun of the paired matrix (2026-12-06)
+
+The same commit (`602861d`), scripts, trial counts and checkers were run on a one-vCPU QNX 8.0 VM,
+the protocol of the master spec. Every process ran under `on -C0`, and every real-time thread
+verified its CPU0 runmask. See the [evidence README](../../evidence/summary/onecpu-20261206/README.md).
+
+All six checkers pass and all 61 trials pass:
+
+| Fault | Mode | Trials | Stale onset → OFF |
+|---|---|---:|---|
+| CP1 | baseline | 10 | 219.8–229.0 ms |
+| CP1 | PI-only | 5 | 25.0–28.2 ms |
+| CP1 | IPC-only | 5 | 7.6–10.0 ms |
+| CP1 | resolution | 10 | 7.0–9.9 ms |
+| CP2 | baseline-stall | 10 | 500.9–502.8 ms |
+| CP2 | PI-only-stall | 5 | 501.9–502.9 ms |
+| CP2 | IPC-only | 5 | 7.9–9.4 ms |
+| CP2 | resolution-stall | 10 | 5.2–9.6 ms |
+
+The fixed modes had 0 watchdog misses. In this sample every value lies inside its analytical
+bound: local_off 22.5 ms, pi_only 40 ms, baseline 265 ms.
+
+**Where the CP1 baseline bound fails.** Thirty further one-vCPU CP1 baseline trials ranged from
+231.9 to 1956.5 ms, three of them above 265 ms. `scripts/cp1_baseline_decompose.py` splits each
+latency into:
+
+* the time the M4 burn spent off the CPU (burn wall time − 180 ms CPU);
+* the rest, the chain.
+
+In all 40 trials the chain is 203–217 ms. The rest is time taken from the burn.
+
+This is what the model predicts:
+* The prio-10 owner cannot finish until the prio-20 burn ends.
+* The prio-40 watchdog waits behind the owner (CP1 + CP2).
+* So R(audit CS) grows one-for-one with any interference the burn suffers.
+
+The baseline row above assumes that interference comes only from the modelled tasks. In the
+1956.5 ms trial, the sensor (prio 30) and the actuator (prio 38) also stalled for up to about 1.1 s
+with no blocking. The CPU was therefore taken above all application priorities, by a system thread
+or interrupt load, or by the hypervisor; the run cannot tell which.
+
+So the baseline has no platform-independent bound. This is the most likely cause of the two-vCPU
+392.7 ms trial as well, but its raw logs were not available to check.
+
+The local-OFF path does not depend on the burn finishing. It is still exposed to any stall that
+hits the prio-40 watchdog itself, and none occurred in the 45 fixed-mode trials of this rerun.
+
 ## One-core probe measurements (not integrated timing)
 
 The 2026-12-03 QNX 8.0.0 x86_64 rerun reported syspage `#Cpu=1`.
@@ -84,7 +131,7 @@ re-derives every value from the raw event log. The sensor and watchdog grids
 keep a fixed phase within the run, so these values sample one detection phase
 (about 10 ms after onset), not the full 0..20 ms quantisation the bound
 covers. They are measured maxima on a VM, not a WCET, and they say nothing
-about the baseline/pi_only chain, which needs the P3 broker mutex (P3-07).
+about the baseline/pi_only chain, which needed the P3 broker mutex (P3-07; measured later, see the integrated sections above).
 
 ## One-core component measurement with P3's broker
 

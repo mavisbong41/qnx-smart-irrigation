@@ -6,6 +6,8 @@ with `core.longpaths=true`. Its tracked QNX shell scripts checked out as LF.
 The real P1 sensor, P2 controller/stress and P3 broker/telemetry ran together.
 Critical threads requested CPU1 on a two-vCPU VM. The one-vCPU protocol
 deviation remains as described in [the earlier acceptance](PRE_VIDEO_ACCEPTANCE.md).
+A later one-vCPU rerun of the same matrix passed 61/61
+([onecpu-20261206](../evidence/summary/onecpu-20261206/README.md)).
 
 ## Build and test result
 

@@ -1,0 +1,1 @@
+Telemetry pump-state crosscheck: PASS mismatch packets: 0 missing observable latches: 0

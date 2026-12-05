@@ -69,7 +69,7 @@ Ordinary reports are paused in baseline/pi_only once moisture age reaches
 `stale_ms - 150 ms`, so the watchdog's broker call is not queued behind an unrelated edge
 report on the shared EDGE client (contract section 3).
 
-## 4. Proposed contention handshake (needs P1 + P3 agreement before recorded runs)
+## 4. Contention handshake (implemented with P3's broker gate; used by `run_cp1.sh`)
 
 ```
 edge (P1 sensor)  --FAULT_ACK pulse (prio 42, value=trial)-->        harness_gate
@@ -120,13 +120,13 @@ Drops are counted and reported (`LOG_DROP`), never silent; check the count in ev
 | P2-01 | `edge_main.c` | qcc build; with P1's sensor merged, the integrated run starts sensor + control + P3 client and exits 0 in 90/90 trials (`integrated-20261205`) |
 | P2-02 | `pump_core.c` | earlier host: 77 checks pass; one-core target T06 PASS |
 | P2-03 | `control.c` FIFO threads, readback, timer/pulse watchdog, cond actuator | one-core target T09a/T09b PASS (probe level); component run: real threads, health 0, 0 watchdog/actuator misses under M4 load; kernel trace shows FIFO priorities, timer-pulse release and preemption of the burn (T09 PASS); integrated run: 0 actuator misses in 90 trials |
-| P2-04 | baseline reserve + unbounded broker call | with P3's broker: live broker OFF <= 10.6 ms after onset (20/20); stalled broker reproduces the CP2 miss 20/20 (pump ON for the whole 500 ms stall). CP1 chain needs P3-07 |
+| P2-04 | baseline reserve + unbounded broker call | with P3's broker: live broker OFF <= 10.6 ms after onset (20/20); stalled broker reproduces the CP2 miss 20/20 (pump ON for the whole 500 ms stall). Integrated CP1 baseline: miss reproduced 10/10 on two vCPU (214.1..392.7 ms) and 10/10 on one vCPU (219.8..229.0 ms); latency = 203..217 ms chain + time stolen from the M4 burn (`onecpu-20261206`) |
 | P2-05 | local OFF + queued bounded notification | component runs: OFF <= 11.6 ms after onset with the broker unavailable, live, stalled (SIGSTOP) or killed (SIGKILL), 20 trials each; stalled-broker notifications time out at 30 ms without touching the watchdog. Integrated T07 PASS: OFF <= 10.6 ms with the P1 sensor |
-| P2-06 | PI on edge locks; NONE/INHERIT mode selection | pi_only against P3's broker: live OFF <= 10.5 ms; stalled broker misses like baseline (PI does not bound a stalled server). Inheritance effect needs the broker mutex (P3-07); T17 comparison NOT RUN |
+| P2-06 | PI on edge locks; NONE/INHERIT mode selection | pi_only against P3's broker: live OFF <= 10.5 ms; stalled broker misses like baseline (PI does not bound a stalled server). Integrated CP1 PI-only: audit owner inherits 40, OFF 24.4..32.8 ms (two vCPU) and 25.0..28.2 ms (one vCPU), against 214..393 / 220..229 ms in baseline (T17 PASS) |
 | P2-07 | 3 distinct fresh samples recovery | host checks pass; one-core target T08 logic PASS; component T08-C recovery and 40-cycle stale-threshold race PASS (0 invariant violations); integrated: RECOVERY after P1 dropout in 80/80 fault trials |
 | P2-08 | `stress.c` | one-core target M4-STRESS PASS (50 ms budget -> 50.001 ms thread CPU) |
-| P2-09 | `run_experiment.sh`, `harness.c`, `analyze_run.py`, `summarize_trials.py`, `tests/integration/` (`m4_load`, `run_integrated.sh`), `integrated_check.py` | integrated P1+P2+P3 run 90/90 PASS (`integrated-20261205`); `harness.c` CP1 path waits on P3-07 and P3-09 |
-| P2-10 | `rta.py`, `timing_analysis.md`, `tests/p2/p2_control_tests.c`, `p2ctl_crosscheck.py` | analytical bound plus component measurements (cross-checked from raw logs); baseline/PI comparison needs P3-07 |
+| P2-09 | `run_experiment.sh`, `harness.c`, `analyze_run.py`, `summarize_trials.py`, `tests/integration/` (`m4_load`, `run_integrated.sh`), `integrated_check.py` | integrated P1+P2+P3 run 90/90 PASS (`integrated-20261205`); `harness.c` CP1 path wired to P3's gate and telemetry by Member C, paired matrix PASS on two vCPU (`pvmain-20261205`) and one vCPU (`onecpu-20261206`, `scripts/run_onecpu_paired.py`) |
+| P2-10 | `rta.py`, `timing_analysis.md`, `tests/p2/p2_control_tests.c`, `p2ctl_crosscheck.py` | analytical bounds compared with integrated CP1/CP2 measurements on two and one vCPU; `cp1_baseline_decompose.py` shows where the baseline bound fails (platform time taken from the M4 burn) |
 | P2-11 | `docs/literature/P2.md` | notes on Al Arafat et al. 2024, Becker et al. 2023 and PASAN 2021 written from the full texts with page references; reading dates and annotations to be added by the P2 member |
 | T25 | `p2_tests.c` isolated lock-cycle child | one-core target PASS |
 
@@ -150,3 +150,21 @@ the control lock across IPC. Cache/event ordering and actual edge-to-host state
 are covered by the new telemetry crosscheck. The targeted P2 changes and private
 CP1 metadata/gate adapter still need Member B's coursework review; no
 personal authorship/review is asserted by these notes.
+
+## 7. One-vCPU rerun and review of Member C's changes to P2 files (2026-12-06)
+
+**One-vCPU rerun.** `docs/PRE_VIDEO_ACCEPTANCE.md` left one item open: the one-vCPU protocol
+deviation. The paired matrix was repeated on a one-vCPU QNX 8.0 VM from `main` at `602861d`
+(`evidence/summary/onecpu-20261206/`). All 61 trials and all checkers PASS. Numbers and the CP1
+baseline decomposition are in `timing_analysis.md`.
+
+**Review of Member C's changes to P2-owned files** (`bed0b75..602861d`). These notes were prepared
+with AI assistance. Member B must still read the diff and confirm or correct them.
+
+| File | Change | Finding |
+|---|---|---|
+| `control.c` | Notify worker sends the captured `PUMP_REPORT` before the advisory `SAFETY_STOP_REQUEST`. It retries the latest unacknowledged pump state on idle releases. `control_stop` enqueues a final OFF report, and the report pause is lifted once stopping. | Keeps the P2 rules: no IPC on the watchdog; the `ctl lock` is held only to copy a snapshot, never across IPC; every request is bounded by `ipc_timeout_ms`. The retry still respects the baseline/pi_only pre-stale pause. A failed retry blocks only the notify thread, for at most 30 ms. No defect found. |
+| `harness.c` | Gate discovery through `p3-broker-meta.csv` and `ConnectAttach`. LOCK_HELD/ATTEMPT pulses must match the trial. The verdict waits for `stress_wait_done` and checks the full CPU budget. New prio-40 diagnostic `GET_SNAPSHOT` probe in local-OFF modes. `harness_stop` now joins ctl/probe before the gate. | The probe is test-only, bounded, and separate from the edge watchdog. Its ETIMEDOUT is accepted only in ipc_only, which matches T18. The deadline arithmetic is unsigned 64-bit (`IRR_NS_PER_MS` is `ull`). Join order: ctl and probe wake on `stop` + broadcast, and ctl's longest wait is bounded by onset + 2 s. No defect found. |
+| `stress.h` | Comment-only: documents the opt-in `IRR_CP1_HARNESS`, the private gate and exclusivity with `m4_load`. | Matches the code. |
+| `rt.c` | `rt_verify_self` optionally checks the runmask against `IRR_P3_REQUIRE_CPU`. | Off unless the variable is set. Used for both the two-vCPU (CPU1) and one-vCPU (CPU0) runs. No defect found. |
+
