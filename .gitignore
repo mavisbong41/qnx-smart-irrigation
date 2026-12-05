@@ -15,6 +15,8 @@ config/keys/
 # Raw evidence stays local until curated (see evidence/README.md)
 evidence/*/
 !evidence/summary/
+# Keep large raw trial bundles local; commit the curated summaries and digests.
+evidence/summary/*/*-raw.tar.gz
 
 # Host tooling
 __pycache__/

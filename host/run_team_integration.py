@@ -3,12 +3,21 @@
 python host/run_team_integration.py [--cp1-only]
 One trial per case; no claim of final repeated performance acceptance.
 """
-import csv, hashlib, json, os, pathlib, shutil, socket, subprocess, sys, tarfile, time
+import argparse, csv, hashlib, json, os, pathlib, shutil, socket, subprocess, sys, tarfile, time
+from collections import Counter
 
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 ORIGINAL=ROOT
-cp1_only="--cp1-only" in sys.argv[1:]
-if any(x!="--cp1-only" for x in sys.argv[1:]):raise SystemExit(__doc__)
+parser=argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--cp1-only',action='store_true')
+parser.add_argument('--paired',action='store_true',
+                    help='run required 10 baseline/resolution and 5 auxiliary trials per CP')
+parser.add_argument('--cpu',type=int,choices=(0,1),default=1,
+                    help='single QNX VM CPU for the whole test process tree (default: 1)')
+args=parser.parse_args()
+cp1_only=args.cp1_only
+paired=args.paired
+cpu=args.cpu
 sys.path.insert(0,str(ROOT/'host'))
 from telemetry_dashboard import Dashboard
 sys.path.insert(0,str(ROOT/"scripts"))
@@ -51,9 +60,18 @@ cd {remote} || exit 2
 chmod 700 bin/* keys
 chmod 600 keys/*.key
 chown -R 1000:1000 {remote}
-su qnxuser -c 'on -C0 /proc/boot/ksh {remote}/run.sh'
+su qnxuser -c 'on -C{cpu} /proc/boot/ksh {remote}/run.sh'
 '''
 (stage/'bootstrap.sh').write_text(bootstrap,newline='\n')
+cp2_run = ('''sh run_integrated.sh 10 I-baseline-stall I-resolution-stall > results/run-main-console.txt 2>&1
+main_rc=$?
+sh run_integrated.sh 5 I-pi_only-stall I-ipc_only > results/run-aux-console.txt 2>&1
+aux_rc=$?
+sh run_integrated.sh 1 I-normal > results/run-normal-console.txt 2>&1
+normal_rc=$?
+test "$main_rc" = 0 && test "$aux_rc" = 0 && test "$normal_rc" = 0
+''' if paired else 'sh run_integrated.sh 1 > results/run-console.txt 2>&1\n')
+cp1_run = 'sh run_cp1.sh 10 5' if paired else 'sh run_cp1.sh'
 (stage/'run.sh').write_text(f'''#!/bin/sh
 set -u
 cd {remote} || exit 2
@@ -64,7 +82,7 @@ uname -a > results/target-info.txt
 id >> results/target-info.txt
 pidin info >> results/target-info.txt
 pidin ar > results/processes-before.txt
-export IRR_P3_REQUIRE_CPU0=1
+export IRR_P3_REQUIRE_CPU={cpu}
 sed 's/^run_duration_ms=.*/run_duration_ms=60000/' experiment.conf > native.conf
 native_run="$(date +%s)$$-p3-native"
 export IRR_P3_CONFIG="$PWD/native.conf" IRR_P3_RUN_ID="$native_run" IRR_P3_MODE=resolution IRR_P3_TIMEOUT_PEER="$PWD/bin/p3_timeout_peer"
@@ -75,9 +93,14 @@ sleep 1
 printf '%s\n' "$?" > results/p3-exit.txt
 kill -TERM "$npid" 2>/dev/null
 wait "$npid"
-if [ "{int(cp1_only)}" = 0 ]; then sh run_integrated.sh 1 > results/run-console.txt 2>&1; fi
-sh run_cp1.sh > results/cp1-console.txt 2>&1
-rc=$?
+cp2_rc=0
+if [ "{int(cp1_only)}" = 0 ]; then
+{cp2_run}cp2_rc=$?
+fi
+{cp1_run} > results/cp1-console.txt 2>&1
+cp1_rc=$?
+rc=0
+test "$cp2_rc" = 0 && test "$cp1_rc" = 0 || rc=1
 printf '%s\\n' "$rc" > results/script-exit.txt
 pidin ar > results/processes-after.txt
 tar -cf {archive} results evidence experiment.conf native.conf cp1.conf cp1-broker.conf cp1-telemetry.conf run_integrated.sh run_cp1.sh || exit 3
@@ -115,7 +138,7 @@ try:
             app.pause_udp();paused=now;actions.append({'action':'pause','host_mono_ns':time.monotonic_ns()})
         if paused and not resumed and now-paused>=1.2:
             app.resume_udp();resumed=True;actions.append({'action':'resume','host_mono_ns':time.monotonic_ns()})
-        if now-began>240:raise TimeoutError('Integration run exceeded 240 seconds; native scripts have finite per-process cutoffs')
+        if now-began>(1100 if paired else 240):raise TimeoutError('Integration run exceeded bounded wall time; native scripts have finite per-process cutoffs')
         time.sleep(.1)
     console.close()
     if proc.returncode or not (stage/'evidence.tar').is_file():raise RuntimeError('Deployment/collection failed')
@@ -130,7 +153,7 @@ try:
     (out/'integrated-check.txt').write_text(checked.stdout+checked.stderr)
     print(checked.stdout+checked.stderr,flush=True)
     runs=[json.loads(s)['packet'] for s in (out/'host/capture.jsonl').read_text().splitlines()]
-    summary={'scope':'compatibility smoke test, one trial per case; full paired counts and CP1 trace acceptance not claimed',
+    summary={'scope':('paired functional matrix with required trial counts; separate .kev trace review still required' if paired else 'compatibility smoke test, one trial per case; full paired counts and CP1 trace acceptance not claimed'),
              'integrated_check_rc':checked.returncode,'packets_received':len(runs),'receiver':state['receiver'],
              'telemetry_exit_codes':{p.parent.name:p.read_text().strip() for p in (out/'evidence').glob('*/telemetry-exit.txt')},
              'application_sources':sorted({r['event']['source'] for r in runs}),
@@ -139,7 +162,7 @@ try:
     sources=[p for d in ['include','src','tests/integration','host','scripts'] for p in (ROOT/d).rglob('*') if p.is_file() and p.suffix in {'.c','.h','.py','.sh','.html','.css','.js'}]
     manifest={'p3_head':subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
               'team_main':subprocess.check_output(['git','rev-parse','origin/main'],cwd=ROOT,text=True).strip(),
-              'checkout':str(ROOT),'working_tree_changes':subprocess.check_output(['git','status','--short'],cwd=ROOT,text=True).splitlines(), 'cp1_only':cp1_only,'target':'192.168.56.101','application_uid':1000,
+              'checkout':str(ROOT),'working_tree_changes':subprocess.check_output(['git','status','--short'],cwd=ROOT,text=True).splitlines(), 'cp1_only':cp1_only,'paired':paired,'target':'192.168.56.101','application_uid':1000,'cpu_affinity':cpu,
               'source_sha256':{p.relative_to(ROOT).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in [ROOT/'Makefile',*sources]},
               'binary_sha256':{n:hashlib.sha256((ROOT/'build/qnx'/n).read_bytes()).hexdigest() for n in binaries},
               'deployment_script_sha256':hashlib.sha256(script.encode()).hexdigest(),'public_signatures_or_wire_payloads_changed':False}
@@ -172,13 +195,23 @@ try:
             demand=dict(x.split('=',1) for x in ended.split() if '=' in x)
             ok=int(a['protocol'])==protocol and int(a['generation'])==1 and int(a['max_priority'])==(40 if protocol else 10) and 180_000_000<=int(demand['cpu_ns'])<=185_000_000
             ok=ok and bool(starts and ends) and (int(a['released_ns'])<=starts[0] if protocol else ends[0]<=int(a['work_start_ns']))
-        cp1.append(dict(run_id=d.name,result=result,audit=audit,stress_end=ended,verdict='PASS' if ok else 'FAIL'))
+        cp1.append(dict(run_id=d.name,mode=mode,result=result,audit=audit,stress_end=ended,verdict='PASS' if ok else 'FAIL'))
     summary.update(pump_alignment=aligned['verdict'],cp1=cp1,native_p3_exit=(out/'results/p3-exit.txt').read_text().strip())
+    cp1_counts=dict(Counter(x['mode'] for x in cp1))
+    expected_cp1_counts={'baseline':10,'pi_only':5,'ipc_only':5,'resolution':10} if paired else dict.fromkeys(['baseline','pi_only','ipc_only','resolution'],1)
+    cp2_rows=list(csv.DictReader((out/'integrated-trials.csv').open(newline=''))) if not cp1_only else []
+    cp2_counts=dict(Counter(x['case'] for x in cp2_rows))
+    expected_cp2_counts=({} if cp1_only else
+                         ({'I-baseline-stall':10,'I-resolution-stall':10,'I-pi_only-stall':5,'I-ipc_only':5,'I-normal':1}
+                          if paired else dict.fromkeys(['I-normal','I-resolution','I-ipc_only','I-baseline','I-pi_only','I-resolution-stall','I-baseline-stall','I-pi_only-stall','I-resolution-kill'],1)))
+    summary.update(cp1_counts=cp1_counts,cp2_counts=cp2_counts)
     receiver_ok=state['receiver']['invalid']==0 and state['receiver']['unexpected_source']==0 and state['receiver']['storage_drops']==0 and state['receiver']['storage_error'] is None
     exits=summary['telemetry_exit_codes']
-    exits_ok=len(exits)==(4 if cp1_only else 13) and all(v=='0' for v in exits.values())
+    expected_cp1=(30 if paired else 4)
+    expected_cp2=(0 if cp1_only else (31 if paired else 9))
+    exits_ok=len(exits)==expected_cp1+expected_cp2 and all(v=='0' for v in exits.values())
     summary['cp2_requested']=not cp1_only
-    summary['verdict']='PASS' if checked.returncode==0 and aligned['verdict']=='PASS' and len(cp1)==4 and all(x['verdict']=='PASS' for x in cp1) and summary['native_p3_exit']=='0' and receiver_ok and exits_ok and summary['application_sources']==['APPLICATION'] else 'FAIL'
+    summary['verdict']='PASS' if checked.returncode==0 and aligned['verdict']=='PASS' and len(cp1)==expected_cp1 and cp1_counts==expected_cp1_counts and cp2_counts==expected_cp2_counts and all(x['verdict']=='PASS' for x in cp1) and summary['native_p3_exit']=='0' and receiver_ok and exits_ok and summary['application_sources']==['APPLICATION'] else 'FAIL'
     (out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
     print('Final:',summary['verdict'],'pump alignment:',aligned['verdict'],'CP1:',[x['verdict'] for x in cp1],flush=True)
     if summary['verdict']!='PASS':raise SystemExit(1)

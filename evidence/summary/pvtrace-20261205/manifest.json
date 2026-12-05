@@ -1,0 +1,17 @@
+{
+  "head": "3a232b8aaeb1053a0cf90876a6a6ff99fa3d13e3",
+  "target": "192.168.56.101",
+  "app_uid": 1000,
+  "trace_uid": 0,
+  "raw_trace_directory": "C:\\Users\\yushan\\Documents\\UTM Y3S1\\SCSE3143_Ubiquitous_Compotuing\\Group Assignment\\qnx-smart-irrigation\\evidence\\raw-traces\\integration-trace-1796468688925438600",
+  "source_sha256": {
+    "host/run_integration_traces.py": "305c905002bac52bc35d3e6268af8ecd0d177a81702601a68e6479c67fadc1a8",
+    "tests/integration/run_integrated.sh": "40c6ae712bbfcf3bc30f87a01b285a40930872f02b9124468640e299d858d350",
+    "tests/integration/run_cp1.sh": "13bc23b08b161b1ee63c64ffb73b2c1ed0ae0b0c60cdcb17f84a567bd9f85000"
+  },
+  "trace_sha256": {
+    "baseline": "899d5404023401a6764223ccbff21daf1dab596da01f733357970227a12b7d72",
+    "resolution": "b00aa628a3f294eea1c96dfc1c5585928b17900fba2add468a2b5386ee8d6f88",
+    "pi_only": "eaae42cfd395cdd30c97e20f4711c9532fc32dbb0f80d0c639150ed54ef6f758"
+  }
+}

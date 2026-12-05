@@ -1,0 +1,79 @@
+{
+  "scope": "Representative traced integrated runs; untraced paired matrix is timing evidence",
+  "cpu_affinity": 1,
+  "key_scan_limit": "Only bootstrap keys were scanned; per-trial keys are ephemeral. Raw traces remain private.",
+  "runs": [
+    {
+      "mode": "baseline",
+      "trace_sha256": "899d5404023401a6764223ccbff21daf1dab596da01f733357970227a12b7d72",
+      "trace_bytes": 3565133,
+      "app_exit": "0",
+      "tracelogger_exit": "0",
+      "traceprinter_exit": 0,
+      "bootstrap_key_fragment_found": false,
+      "dropped_kernel_events": 0,
+      "process_events": {
+        "broker": 4526,
+        "edge": 12569,
+        "telemetry": 2197,
+        "m4load": 1722
+      },
+      "thread_states": {
+        "THRUNNING": 36871,
+        "THMUTEX": 1433,
+        "THREPLY": 9526,
+        "THSEND": 5
+      },
+      "run_id": "179646868932923675-I-baseline-stall-t01",
+      "verdict": "PASS"
+    },
+    {
+      "mode": "resolution",
+      "trace_sha256": "b00aa628a3f294eea1c96dfc1c5585928b17900fba2add468a2b5386ee8d6f88",
+      "trace_bytes": 3423249,
+      "app_exit": "0",
+      "tracelogger_exit": "0",
+      "traceprinter_exit": 0,
+      "bootstrap_key_fragment_found": false,
+      "dropped_kernel_events": 0,
+      "process_events": {
+        "broker": 4522,
+        "edge": 13451,
+        "telemetry": 2082,
+        "m4load": 1734
+      },
+      "thread_states": {
+        "THRUNNING": 35301,
+        "THMUTEX": 1459,
+        "THREPLY": 9460,
+        "THSEND": 14
+      },
+      "run_id": "179646869933284123-I-resolution-stall-t01",
+      "verdict": "PASS"
+    },
+    {
+      "mode": "pi_only",
+      "trace_sha256": "eaae42cfd395cdd30c97e20f4711c9532fc32dbb0f80d0c639150ed54ef6f758",
+      "trace_bytes": 3054427,
+      "app_exit": "0",
+      "tracelogger_exit": "0",
+      "traceprinter_exit": 0,
+      "bootstrap_key_fragment_found": false,
+      "dropped_kernel_events": 0,
+      "process_events": {
+        "broker": 4834,
+        "edge": 13432,
+        "telemetry": 2754
+      },
+      "thread_states": {
+        "THRUNNING": 31677,
+        "THMUTEX": 1494,
+        "THREPLY": 7968,
+        "THSEND": 2
+      },
+      "run_id": "179646870833644571-r01-CP1-pi_only-t01",
+      "verdict": "PASS"
+    }
+  ],
+  "verdict": "PASS"
+}

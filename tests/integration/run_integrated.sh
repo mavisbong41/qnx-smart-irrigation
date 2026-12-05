@@ -31,10 +31,6 @@ unset IRR_CP1_HARNESS IRR_TELEMETRY_SOURCE
 KEYS="$HERE/keys"
 rm -rf "$KEYS"
 mkdir -m 700 "$KEYS" || exit 3
-for k in edge telemetry test; do
-    dd if=/dev/urandom of="$KEYS/$k.key" bs=32 count=1 2>/dev/null || exit 3
-    chmod 600 "$KEYS/$k.key"
-done
 trap 'rm -rf "$KEYS"' EXIT INT TERM
 
 sed -e "s#^role_key_dir=.*#role_key_dir=$KEYS#" experiment.conf > i.conf || exit 3
@@ -71,6 +67,10 @@ for spec in I-normal:normal:-:0 \
     fi
     t=1
     while [ $t -le "$TRIALS" ]; do
+        for k in edge telemetry test; do
+            dd if=/dev/urandom of="$KEYS/$k.key" bs=32 count=1 2>/dev/null || exit 3
+            chmod 600 "$KEYS/$k.key"
+        done
         tt=$(printf %02d $t)
         run_id="$(date +%s)$$-${case_id}-t${tt}"
         dir="$HERE/evidence/$run_id"

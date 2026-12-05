@@ -8,7 +8,7 @@ order before changing code. Coding agents must follow [`AGENTS.md`](AGENTS.md).
 
 ## Status
 
-The Member C branch implements the native IPC broker/client, security codec,
+The integrated tree implements the native IPC broker/client, security codec,
 contention diagnostic, telemetry process, UDP receiver, live/replay dashboard
 and local GenAI adapter. See [IPC tests](docs/design/p3_ipc.md),
 [contention evidence](docs/design/p3_contention.md) and the
@@ -18,7 +18,10 @@ The integrated tree includes P1's real sensor and P2's controller/stress impleme
 from team main. Integration fixes publish actual local OFF states to the broker
 and connect the explicit CP1 test harness. The labeled P3 report publisher remains
 component-test infrastructure; it is separate from the real integrated edge.
-Full repeated experiments and final trace review remain required.
+The pre-video branch has completed the repeated QNX CP1/CP2 matrix and
+representative zero-drop trace review. See
+[pre-video acceptance](docs/PRE_VIDEO_ACCEPTANCE.md) for exact results and
+remaining team review gates.
 
 ## Ownership
 
@@ -102,11 +105,19 @@ GenAI is interpretation requiring review and has no pump-control API.
 For actual P1 sensor + P2 control + P3 telemetry integration on this PC/vm1:
 
 ```powershell
-python host/run_team_integration.py
+python host/run_team_integration.py --paired --cpu 1
 ```
 
-This runs native P3 regression, one trial per CP2 scenario, and a separate CP1
-run per mode. It pins the test process tree to CPU 0, verifies RT-thread affinity,
-captures real APPLICATION packets, pauses/restarts the host receiver, and checks
-dashboard pump state against edge OFF-latch logs. It records all attempts and is
-not a substitute for the final repeated experiment and System Profiler review.
+This runs native P3 regression, 10 baseline/resolution and 5 auxiliary trials
+per CP on vm1, requests CPU1 and verifies critical RT-thread affinity, captures
+real APPLICATION packets, pauses/restarts the host receiver, and checks
+dashboard pump state against edge OFF-latch logs. The CPU1 choice is based on
+[the timer probe](evidence/summary/pvg0-20261205/summary.json); CPU0 was
+unsuitable on this two-vCPU VM. For the shorter one-trial compatibility smoke,
+omit `--paired`.
+
+Use `python host/run_integration_traces.py` for three separate representative
+traced trials. Raw `.kev` files stay in ignored `evidence/raw-traces/`; the
+curated trace summary and timing scope are in the acceptance page. On Windows,
+clone to a short path with `git -c core.longpaths=true clone ...` because older
+evidence filenames exceed the default path length in deep directories.
