@@ -1,0 +1,11 @@
+test_harness_invalid_propagates (test_analyze_run.AnalyzeTests.test_harness_invalid_propagates) ... ok
+test_late_off_is_miss (test_analyze_run.AnalyzeTests.test_late_off_is_miss) ... ok
+test_local_off_within_deadline (test_analyze_run.AnalyzeTests.test_local_off_within_deadline) ... ok
+test_nearest_rank (test_analyze_run.AnalyzeTests.test_nearest_rank) ... ok
+test_no_off_is_censored_miss (test_analyze_run.AnalyzeTests.test_no_off_is_censored_miss) ... ok
+test_pump_not_on_is_invalid (test_analyze_run.AnalyzeTests.test_pump_not_on_is_invalid) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.026s
+
+OK

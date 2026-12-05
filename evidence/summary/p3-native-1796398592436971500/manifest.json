@@ -1,0 +1,43 @@
+{
+  "base_commit": "35d863c5568c0367c4cec5290e370d8e27df7f6d",
+  "target": "192.168.56.101",
+  "qconn_port": 8000,
+  "remote_directory": "/tmp/irrigation-p3-1796398592436971500",
+  "source_sha256": {
+    "Makefile": "4a6523d75778e697d2bf7d3d6ea5342f18329eef7a7b51f1bdc1eb92c05b7957",
+    "src/common/ipc_client.c": "32addd4e5e5824330427c0466ac0ef3687312f281d2f4aecb8f32d782065e393",
+    "src/common/ipc_protocol_core.c": "b72d324898bd189deb4f36e826361278b441d94c5020905cf10fd7bf0de01731",
+    "src/common/ipc_cancel.c": "debd65b8e44dd1b076b81d61cca86f8c92cc033cea19529b78607bdd1911aeff",
+    "src/common/ipc_native.h": "0be3d17288ad5803bf053b9a23b3734981a463c8b4e9c75a76a1a9a0440605f4",
+    "src/broker/broker_main.c": "2f07995c0bdc32b6d0086d9c7df0aada2775f97a2bdafd7301f7d25ca9fa173d",
+    "tests/qnx/p3_tests.c": "93dc4c8932174f8486a960a63910ab80414aaf9748b7612a354cb61395b1957d",
+    "tests/qnx/p3_timeout_tests.c": "1ef3745175cb2c5535fc2d5db34073817d17fc8a3fda8c396e469ece80ce15d3",
+    "tests/p3/timeout_fixture.h": "2577daa5800906268d440b01f54f76424411a27ecc3bb52b8c3144233e0a3274",
+    "tests/p3/timeout_peer_main.c": "1525930de7ec91b42fce056e1cf471ca89cb3d4ec9734dda0a10a58c4570ad61",
+    "src/broker/contention.c": "f24aef4f17e361b09223fe836debc73b461beb5d1eb85e346e2e036a00d46b4d",
+    "src/broker/contention.h": "a92ca74f8ee0822174f840e633aca1d41242fba9f9f70b580adbbbbf8f334774",
+    "tests/p3/contention_main.c": "a726e3a4f9cb0a955e3bf4bdd7a004c3a01f82a0d271931cd7881f4082e19d02",
+    "host/run_p3_tests.py": "877c724225225b48027651d9e47193442498edf2330795d9a76aeed441fb3f21",
+    "host/analyze_p3_contention.py": "6beefa6237135f58551f578300e1ecd09d85b47adc786ba907031de2903640b8"
+  },
+  "binary_sha256": {
+    "ipc_security_broker": "22fd902a05574dc5e4ddfab59f14bad8e81aefa3075fe1ed584f8578d0ddfade",
+    "qnx_tests": "29fcb712c7d733af9003c38d82ba35a4b9c7d6a6e7c2cfcaa40fbf3d0b46782d",
+    "p3_timeout_peer": "a47408283a834b29e9d16399567eef5aedca73c7cd2d214b21831753462099f1",
+    "p3_contention_tests": "b7a63dbb61ac785fcb4db5a1283e263d21dd3115fe6fdcdf31513008e8e80d54"
+  },
+  "contention_diagnostics": true,
+  "diagnostic_uid": 0,
+  "application_suite_uid": 1000,
+  "crypto_runtime_sha256": "d7781535f2e487683f501e77c2719e50641a7851e864285027321a04297ec87b",
+  "trace_requested": true,
+  "raw_trace_directory": "C:\\Users\\yushan\\Documents\\UTM Y3S1\\SCSE3143_Ubiquitous_Compotuing\\Group Assignment\\qnx-smart-irrigation\\evidence\\p3-raw-1796398592436971500",
+  "trace_sha256": {
+    "trace-baseline.kev": "2b3efee97baf5c601c76bf0462644059a7f042352dba299cb97090d68d155db9",
+    "trace-ipc_only.kev": "3694cbc560fdbc98213adef486491ea80cfd3602ef9c09bbb1c456a81011d5c2",
+    "trace-pi_only.kev": "632c9b69b6336cae92f649a0dad915d9c606557e3005f39ec663eb9fec9b0d7a",
+    "trace-resolution.kev": "376737a285234bb44c8aafa3171d703352424b94e4ffc6b93b50dab21975f39f"
+  },
+  "collection_note": "Original archive hit VM /tmp disk limit. Recovered the same unmodified target results via /dev/shmem archive and downloaded each trace separately after cleaning archived test deployments. No test rerun or result replacement.",
+  "trace_retention": "Sensitive raw trace/decoded/partial archive copies removed after detecting ephemeral test-key fragments. Non-secret original CSV and thread-event excerpts retained. Accepted replacement capture: p3-native-1796399244203901400."
+}

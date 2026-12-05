@@ -1,0 +1,1 @@
+case=I-resolution-stall mode=resolution inject=stop hold_ms=500 trial=01

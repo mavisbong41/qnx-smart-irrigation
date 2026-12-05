@@ -1,0 +1,2 @@
+status open /proc/3411994/ctl rc=1
+P3-07 baseline trial=1 scenario=contention rpc=0 ipc_us=18385 result=FAIL rc=1

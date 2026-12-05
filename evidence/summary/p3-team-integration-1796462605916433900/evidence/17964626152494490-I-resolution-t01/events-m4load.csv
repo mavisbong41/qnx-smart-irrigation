@@ -1,0 +1,10 @@
+run_id,mode,mono_ns,pid,tid,task,event,job_id,sample_seq,detail
+17964626152494490-I-resolution-t01,resolution,5655783683551,2764828,1,m4load,RUN_START,0,,mode=resolution inject=none broker_pid=2752539 hold_ms=0
+17964626152494490-I-resolution-t01,resolution,5655783821680,2764828,3,stress,PRIO_OK,0,,policy=FIFO want=20 got=20 rc=0
+17964626152494490-I-resolution-t01,resolution,5655786361573,2764828,1,m4load,READY,0,,scse3143.irrigation.test.v1
+17964626152494490-I-resolution-t01,resolution,5658823064108,2764828,5,m4load_gate,FAULT_ACK_RX,0,,trial=1
+17964626152494490-I-resolution-t01,resolution,5658826666233,2764828,1,m4load,ONSET_KNOWN,0,,last_valid=5658723023372 dropout_sample=5658822363149 stale_onset=5659073023372 ack=5658823064108
+17964626152494490-I-resolution-t01,resolution,5659023976190,2764828,3,stress,STRESS_START,1,,trial=1 budget_cpu_ns=180000000 cpu_clock=1
+17964626152494490-I-resolution-t01,resolution,5659023961251,2764828,1,m4load,BURN_RELEASE,0,,stress_rc=0 onset_minus_us=49062
+17964626152494490-I-resolution-t01,resolution,5659205790835,2764828,3,stress,STRESS_END,1,,trial=1 cpu_ns=180089075 wall_ns=181742922 completed=1
+17964626152494490-I-resolution-t01,resolution,5659205990199,2764828,1,m4load,TRIAL_RESULT,0,,valid=1 reason=ok burn_cpu_ns=180089075 burn_wall_ns=181742922

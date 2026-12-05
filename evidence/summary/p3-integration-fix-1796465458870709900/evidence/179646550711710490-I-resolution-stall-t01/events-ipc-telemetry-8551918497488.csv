@@ -1,0 +1,15 @@
+run_id,mode,mono_ns,pid,tid,task,event,job_id,sample_seq,detail
+179646550711710490-I-resolution-stall-t01,resolution,8551919629101,12599326,3,ipc_client,IPC_SEND,8551919612396,,type=517 rc=0 wait_ns=0
+179646550711710490-I-resolution-stall-t01,resolution,8551919693029,12599326,3,ipc_client,IPC_RETURN,8551919612396,,type=517 rc=0 wait_ns=72729
+179646550711710490-I-resolution-stall-t01,resolution,8551919701477,12599326,3,ipc_client,IPC_SEND,8551919695395,,type=516 rc=0 wait_ns=0
+179646550711710490-I-resolution-stall-t01,resolution,8551919743246,12599326,3,ipc_client,IPC_RETURN,8551919695395,,type=516 rc=0 wait_ns=41345
+179646550711710490-I-resolution-stall-t01,resolution,8552414146796,12599326,3,ipc_client,IPC_SEND,8552414129524,,type=516 rc=0 wait_ns=0
+179646550711710490-I-resolution-stall-t01,resolution,8552414195324,12599326,3,ipc_client,IPC_RETURN,8552414129524,,type=516 rc=0 wait_ns=57126
+179646550711710490-I-resolution-stall-t01,resolution,8552908534285,12599326,3,ipc_client,IPC_SEND,8552908511097,,type=516 rc=0 wait_ns=0
+179646550711710490-I-resolution-stall-t01,resolution,8552908599395,12599326,3,ipc_client,IPC_RETURN,8552908511097,,type=516 rc=0 wait_ns=80144
+179646550711710490-I-resolution-stall-t01,resolution,8553403465166,12599326,3,ipc_client,IPC_SEND,8553403438468,,type=516 rc=0 wait_ns=0
+179646550711710490-I-resolution-stall-t01,resolution,8553403569772,12599326,3,ipc_client,IPC_RETURN,8553403438468,,type=516 rc=0 wait_ns=118211
+179646550711710490-I-resolution-stall-t01,resolution,8553897758501,12599326,3,ipc_client,IPC_SEND,8553897741618,,type=516 rc=0 wait_ns=0
+179646550711710490-I-resolution-stall-t01,resolution,8553897809353,12599326,3,ipc_client,IPC_RETURN,8553897741618,,type=516 rc=0 wait_ns=58785
+179646550711710490-I-resolution-stall-t01,resolution,8554404372689,12599326,3,ipc_client,IPC_SEND,8554404342737,,type=516 rc=0 wait_ns=0
+179646550711710490-I-resolution-stall-t01,resolution,8554404440855,12599326,3,ipc_client,IPC_RETURN,8554404342737,,type=516 rc=0 wait_ns=89681

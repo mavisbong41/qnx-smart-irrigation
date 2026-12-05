@@ -1,0 +1,2 @@
+mingw32-make.EXE: Nothing to be done for 'all'.
+mingw32-make.EXE: Nothing to be done for 'test-qnx'.

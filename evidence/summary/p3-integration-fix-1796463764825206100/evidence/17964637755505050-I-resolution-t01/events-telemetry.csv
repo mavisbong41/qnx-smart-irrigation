@@ -1,0 +1,26 @@
+run_id,mode,mono_ns,pid,tid,task,event,job_id,sample_seq,detail
+17964637755505050-I-resolution-t01,resolution,6816719771587,5787678,1,telemetry,RUN_START,0,,main=15 worker=12 logger=8; no pump command path
+17964637755505050-I-resolution-t01,resolution,6816724375942,5787678,3,telemetry,READY,0,,fifo_priority=12 UDP nonblocking; read-only broker queries
+17964637755505050-I-resolution-t01,resolution,6816733068010,5787678,3,telemetry,UDP_SEND,1,,packet_seq=1 bytes=379 snapshot_rc=0 source=APPLICATION
+17964637755505050-I-resolution-t01,resolution,6816805633538,5787678,3,telemetry,EVENT_RECEIVE,1,,registered safety pulse; query authenticated state
+17964637755505050-I-resolution-t01,resolution,6816806009104,5787678,3,telemetry,UDP_SEND,2,,packet_seq=2 bytes=425 snapshot_rc=0 source=APPLICATION
+17964637755505050-I-resolution-t01,resolution,6816841204099,5787678,3,telemetry,EVENT_RECEIVE,2,,registered safety pulse; query authenticated state
+17964637755505050-I-resolution-t01,resolution,6816841407168,5787678,3,telemetry,UDP_SEND,3,,packet_seq=3 bytes=425 snapshot_rc=0 source=APPLICATION
+17964637755505050-I-resolution-t01,resolution,6817238930322,5787678,3,telemetry,UDP_SEND,4,,packet_seq=4 bytes=543 snapshot_rc=0 source=APPLICATION
+17964637755505050-I-resolution-t01,resolution,6817737542656,5787678,3,telemetry,UDP_SEND,5,,packet_seq=5 bytes=543 snapshot_rc=0 source=APPLICATION
+17964637755505050-I-resolution-t01,resolution,6818226842741,5787678,3,telemetry,UDP_SEND,6,,packet_seq=6 bytes=544 snapshot_rc=0 source=APPLICATION
+17964637755505050-I-resolution-t01,resolution,6818722447433,5787678,3,telemetry,UDP_SEND,7,,packet_seq=7 bytes=544 snapshot_rc=0 source=APPLICATION
+17964637755505050-I-resolution-t01,resolution,6819125876433,5787678,3,telemetry,EVENT_RECEIVE,7,,registered safety pulse; query authenticated state
+17964637755505050-I-resolution-t01,resolution,6819126256921,5787678,3,telemetry,UDP_SEND,8,,packet_seq=8 bytes=545 snapshot_rc=0 source=APPLICATION
+17964637755505050-I-resolution-t01,resolution,6819126303568,5787678,3,telemetry,EVENT_RECEIVE,8,,registered safety pulse; query authenticated state
+17964637755505050-I-resolution-t01,resolution,6819162837446,5787678,3,telemetry,UDP_SEND,9,,packet_seq=9 bytes=545 snapshot_rc=0 source=APPLICATION
+17964637755505050-I-resolution-t01,resolution,6819273495697,5787678,3,telemetry,UDP_SEND,10,,packet_seq=10 bytes=545 snapshot_rc=0 source=APPLICATION
+17964637755505050-I-resolution-t01,resolution,6819723570333,5787678,3,telemetry,UDP_SEND,11,,packet_seq=11 bytes=545 snapshot_rc=0 source=APPLICATION
+17964637755505050-I-resolution-t01,resolution,6819724406399,5787678,3,telemetry,EVENT_RECEIVE,11,,registered safety pulse; query authenticated state
+17964637755505050-I-resolution-t01,resolution,6819766879069,5787678,3,telemetry,UDP_SEND,12,,packet_seq=12 bytes=546 snapshot_rc=0 source=APPLICATION
+17964637755505050-I-resolution-t01,resolution,6820261760259,5787678,3,telemetry,UDP_SEND,13,,packet_seq=13 bytes=545 snapshot_rc=0 source=APPLICATION
+17964637755505050-I-resolution-t01,resolution,6820754477456,5787678,3,telemetry,UDP_SEND,14,,packet_seq=14 bytes=545 snapshot_rc=0 source=APPLICATION
+17964637755505050-I-resolution-t01,resolution,6821249819463,5787678,3,telemetry,UDP_SEND,15,,packet_seq=15 bytes=545 snapshot_rc=0 source=APPLICATION
+17964637755505050-I-resolution-t01,resolution,6821744571414,5787678,3,telemetry,UDP_SEND,16,,packet_seq=16 bytes=545 snapshot_rc=0 source=APPLICATION
+17964637755505050-I-resolution-t01,resolution,6822238468265,5787678,3,telemetry,UDP_SEND,17,,packet_seq=17 bytes=545 snapshot_rc=0 source=APPLICATION
+17964637755505050-I-resolution-t01,resolution,6822732188140,5787678,1,telemetry,RUN_END,0,,packets=17 authenticated_snapshots=17 rc=0

@@ -1,0 +1,2 @@
+trial,protocol,acquired_ns,work_start_ns,released_ns,cpu_ns,max_priority,generation,rc
+1,1,9647376419442,9647379773304,9647394877704,15015706,40,1,0

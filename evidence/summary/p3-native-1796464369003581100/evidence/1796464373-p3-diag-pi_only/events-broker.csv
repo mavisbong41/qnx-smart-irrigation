@@ -1,0 +1,80 @@
+run_id,mode,mono_ns,pid,tid,task,event,job_id,sample_seq,detail
+1796464373-p3-diag-pi_only,pi_only,7414283006861,9658391,1,broker,MUTEX_PROTOCOL,0,,protocol=INHERIT readback=verified audit_prio=10 gate_prio=42
+1796464373-p3-diag-pi_only,pi_only,7414283052187,9658391,1,broker,RUN_START,0,,type=0 role=0 rc=0
+1796464373-p3-diag-pi_only,pi_only,7414283067242,9658391,1,broker,READY,0,,type=0 role=0 rc=0
+1796464373-p3-diag-pi_only,pi_only,7415295234881,9658391,1,broker,CLIENT_DISCONNECT,0,,type=0 role=0 rc=0
+1796464373-p3-diag-pi_only,pi_only,7415296999858,9658391,1,broker,CLIENT_DISCONNECT,0,,type=0 role=0 rc=0
+1796464373-p3-diag-pi_only,pi_only,7415303758308,9658391,1,broker,IPC_RECEIVE,7415297933757,,type=518 role=3 rc=0
+1796464373-p3-diag-pi_only,pi_only,7415303857859,9658391,1,broker,IPC_REPLY,7415297933757,,type=518 role=3 rc=0
+1796464373-p3-diag-pi_only,pi_only,7415304044177,9658391,1,broker,IPC_RECEIVE,7415304017771,,type=516 role=3 rc=0
+1796464373-p3-diag-pi_only,pi_only,7415304046668,9658391,1,broker,LOCK_WAIT,7415304017771,,wait_ns=15540683 generation=1
+1796464373-p3-diag-pi_only,pi_only,7415319587351,9658391,1,broker,LOCK_ACQUIRE,7415304017771,,wait_ns=15540683 generation=1
+1796464373-p3-diag-pi_only,pi_only,7415319661981,9658391,1,broker,IPC_REPLY,7415304017771,,type=516 role=3 rc=0
+1796464373-p3-diag-pi_only,pi_only,7415502795662,9658391,1,broker,IPC_RECEIVE,7415502738142,,type=512 role=3 rc=0
+1796464373-p3-diag-pi_only,pi_only,7415502809037,9658391,1,broker,IPC_REPLY,7415502738142,,type=512 role=3 rc=0
+1796464373-p3-diag-pi_only,pi_only,7415502849871,9658391,1,broker,IPC_RECEIVE,7415502829676,,type=519 role=3 rc=0
+1796464373-p3-diag-pi_only,pi_only,7415502909185,9658391,1,broker,IPC_REPLY,7415502829676,,type=519 role=3 rc=0
+1796464373-p3-diag-pi_only,pi_only,7415303994680,9658391,4,broker_audit,LOCK_ACQUIRE,1,,trial=1 protocol=1 prio_max=40 cpu_ns=15001431 rc=0
+1796464373-p3-diag-pi_only,pi_only,7415319559698,9658391,4,broker_audit,LOCK_RELEASE,1,,trial=1 protocol=1 prio_max=40 cpu_ns=15001431 rc=0
+1796464373-p3-diag-pi_only,pi_only,7415505013851,9658391,1,broker,IPC_RECEIVE,7415504971770,,type=519 role=3 rc=0
+1796464373-p3-diag-pi_only,pi_only,7415505028948,9658391,1,broker,IPC_REPLY,7415504971770,,type=519 role=3 rc=0
+1796464373-p3-diag-pi_only,pi_only,7415505796264,9658391,1,broker,IPC_RECEIVE,7415505764698,,type=518 role=3 rc=0
+1796464373-p3-diag-pi_only,pi_only,7415505812078,9658391,1,broker,IPC_REPLY,7415505764698,,type=518 role=3 rc=0
+1796464373-p3-diag-pi_only,pi_only,7415505978666,9658391,1,broker,IPC_RECEIVE,7415505952003,,type=516 role=3 rc=0
+1796464373-p3-diag-pi_only,pi_only,7415505980861,9658391,1,broker,LOCK_WAIT,7415505952003,,wait_ns=15484612 generation=2
+1796464373-p3-diag-pi_only,pi_only,7415521465473,9658391,1,broker,LOCK_ACQUIRE,7415505952003,,wait_ns=15484612 generation=2
+1796464373-p3-diag-pi_only,pi_only,7415521503231,9658391,1,broker,IPC_REPLY,7415505952003,,type=516 role=3 rc=0
+1796464373-p3-diag-pi_only,pi_only,7415703785618,9658391,1,broker,IPC_RECEIVE,7415703703151,,type=512 role=3 rc=0
+1796464373-p3-diag-pi_only,pi_only,7415703808517,9658391,1,broker,IPC_REPLY,7415703703151,,type=512 role=3 rc=0
+1796464373-p3-diag-pi_only,pi_only,7415703883596,9658391,1,broker,IPC_RECEIVE,7415703848337,,type=519 role=3 rc=0
+1796464373-p3-diag-pi_only,pi_only,7415703903672,9658391,1,broker,IPC_REPLY,7415703848337,,type=519 role=3 rc=0
+1796464373-p3-diag-pi_only,pi_only,7415505929017,9658391,4,broker_audit,LOCK_ACQUIRE,2,,trial=2 protocol=1 prio_max=40 cpu_ns=15004853 rc=0
+1796464373-p3-diag-pi_only,pi_only,7415521449342,9658391,4,broker_audit,LOCK_RELEASE,2,,trial=2 protocol=1 prio_max=40 cpu_ns=15004853 rc=0
+1796464373-p3-diag-pi_only,pi_only,7415707688087,9658391,1,broker,IPC_RECEIVE,7415707611934,,type=519 role=3 rc=0
+1796464373-p3-diag-pi_only,pi_only,7415707704619,9658391,1,broker,IPC_REPLY,7415707611934,,type=519 role=3 rc=0
+1796464373-p3-diag-pi_only,pi_only,7415708552568,9658391,1,broker,IPC_RECEIVE,7415708518052,,type=518 role=3 rc=0
+1796464373-p3-diag-pi_only,pi_only,7415708568306,9658391,1,broker,IPC_REPLY,7415708518052,,type=518 role=3 rc=0
+1796464373-p3-diag-pi_only,pi_only,7415708692716,9658391,1,broker,IPC_RECEIVE,7415708668932,,type=516 role=3 rc=0
+1796464373-p3-diag-pi_only,pi_only,7415708694816,9658391,1,broker,LOCK_WAIT,7415708668932,,wait_ns=15681839 generation=3
+1796464373-p3-diag-pi_only,pi_only,7415724376655,9658391,1,broker,LOCK_ACQUIRE,7415708668932,,wait_ns=15681839 generation=3
+1796464373-p3-diag-pi_only,pi_only,7415724424428,9658391,1,broker,IPC_REPLY,7415708668932,,type=516 role=3 rc=0
+1796464373-p3-diag-pi_only,pi_only,7415909162670,9658391,1,broker,IPC_RECEIVE,7415908944352,,type=512 role=3 rc=0
+1796464373-p3-diag-pi_only,pi_only,7415909185063,9658391,1,broker,IPC_REPLY,7415908944352,,type=512 role=3 rc=0
+1796464373-p3-diag-pi_only,pi_only,7415909256415,9658391,1,broker,IPC_RECEIVE,7415909222019,,type=519 role=3 rc=0
+1796464373-p3-diag-pi_only,pi_only,7415909276975,9658391,1,broker,IPC_REPLY,7415909222019,,type=519 role=3 rc=0
+1796464373-p3-diag-pi_only,pi_only,7415708647462,9658391,4,broker_audit,LOCK_ACQUIRE,3,,trial=3 protocol=1 prio_max=40 cpu_ns=15190711 rc=0
+1796464373-p3-diag-pi_only,pi_only,7415724356966,9658391,4,broker_audit,LOCK_RELEASE,3,,trial=3 protocol=1 prio_max=40 cpu_ns=15190711 rc=0
+1796464373-p3-diag-pi_only,pi_only,7415912171443,9658391,1,broker,IPC_RECEIVE,7415912099637,,type=519 role=3 rc=0
+1796464373-p3-diag-pi_only,pi_only,7415912187860,9658391,1,broker,IPC_REPLY,7415912099637,,type=519 role=3 rc=0
+1796464373-p3-diag-pi_only,pi_only,7415912817171,9658391,1,broker,IPC_RECEIVE,7415912783415,,type=518 role=3 rc=0
+1796464373-p3-diag-pi_only,pi_only,7415912832841,9658391,1,broker,IPC_REPLY,7415912783415,,type=518 role=3 rc=0
+1796464373-p3-diag-pi_only,pi_only,7415912979135,9658391,1,broker,IPC_RECEIVE,7415912934478,,type=516 role=3 rc=0
+1796464373-p3-diag-pi_only,pi_only,7416007610793,9658391,1,broker,IPC_CANCEL_PENDING,7415912934478,,type=516 role=3 rc=0
+1796464373-p3-diag-pi_only,pi_only,7416007627413,9658391,1,broker,IPC_CANCEL,0,,type=0 role=0 rc=0
+1796464373-p3-diag-pi_only,pi_only,7416189210767,9658391,1,broker,IPC_RECEIVE,7416189102805,,type=512 role=3 rc=0
+1796464373-p3-diag-pi_only,pi_only,7416189233168,9658391,1,broker,IPC_REPLY,7416189102805,,type=512 role=3 rc=0
+1796464373-p3-diag-pi_only,pi_only,7416189304914,9658391,1,broker,IPC_RECEIVE,7416189270227,,type=519 role=3 rc=0
+1796464373-p3-diag-pi_only,pi_only,7416189324565,9658391,1,broker,IPC_REPLY,7416189270227,,type=519 role=3 rc=0
+1796464373-p3-diag-pi_only,pi_only,7416190957945,9658391,1,broker,IPC_RECEIVE,7416190895646,,type=519 role=3 rc=0
+1796464373-p3-diag-pi_only,pi_only,7416190971489,9658391,1,broker,IPC_REPLY,7416190895646,,type=519 role=3 rc=0
+1796464373-p3-diag-pi_only,pi_only,7416192961420,9658391,1,broker,IPC_RECEIVE,7416192911496,,type=519 role=3 rc=0
+1796464373-p3-diag-pi_only,pi_only,7416192974125,9658391,1,broker,IPC_REPLY,7416192911496,,type=519 role=3 rc=0
+1796464373-p3-diag-pi_only,pi_only,7416195001416,9658391,1,broker,IPC_RECEIVE,7416194936701,,type=519 role=3 rc=0
+1796464373-p3-diag-pi_only,pi_only,7416195057220,9658391,1,broker,IPC_REPLY,7416194936701,,type=519 role=3 rc=0
+1796464373-p3-diag-pi_only,pi_only,7416196914203,9658391,1,broker,IPC_RECEIVE,7416196888210,,type=519 role=3 rc=0
+1796464373-p3-diag-pi_only,pi_only,7416196925491,9658391,1,broker,IPC_REPLY,7416196888210,,type=519 role=3 rc=0
+1796464373-p3-diag-pi_only,pi_only,7416198902220,9658391,1,broker,IPC_RECEIVE,7416198878737,,type=519 role=3 rc=0
+1796464373-p3-diag-pi_only,pi_only,7416198913572,9658391,1,broker,IPC_REPLY,7416198878737,,type=519 role=3 rc=0
+1796464373-p3-diag-pi_only,pi_only,7416200937466,9658391,1,broker,IPC_RECEIVE,7416200897512,,type=519 role=3 rc=0
+1796464373-p3-diag-pi_only,pi_only,7416200950298,9658391,1,broker,IPC_REPLY,7416200897512,,type=519 role=3 rc=0
+1796464373-p3-diag-pi_only,pi_only,7416202930806,9658391,1,broker,IPC_RECEIVE,7416202892511,,type=519 role=3 rc=0
+1796464373-p3-diag-pi_only,pi_only,7416202943525,9658391,1,broker,IPC_REPLY,7416202892511,,type=519 role=3 rc=0
+1796464373-p3-diag-pi_only,pi_only,7416205000700,9658391,1,broker,IPC_RECEIVE,7416204936600,,type=519 role=3 rc=0
+1796464373-p3-diag-pi_only,pi_only,7416205022930,9658391,1,broker,IPC_REPLY,7416204936600,,type=519 role=3 rc=0
+1796464373-p3-diag-pi_only,pi_only,7415912912920,9658391,4,broker_audit,LOCK_ACQUIRE,4,,trial=4 protocol=1 prio_max=10 cpu_ns=15000158 rc=0
+1796464373-p3-diag-pi_only,pi_only,7416205720073,9658391,4,broker_audit,LOCK_RELEASE,4,,trial=4 protocol=1 prio_max=10 cpu_ns=15000158 rc=0
+1796464373-p3-diag-pi_only,pi_only,7416227516941,9658391,1,broker,IPC_RECEIVE,7416227445640,,type=519 role=3 rc=0
+1796464373-p3-diag-pi_only,pi_only,7416227533260,9658391,1,broker,IPC_REPLY,7416227445640,,type=519 role=3 rc=0
+1796464373-p3-diag-pi_only,pi_only,7416227986804,9658391,1,broker,CLIENT_DISCONNECT,0,,type=0 role=0 rc=0
+1796464373-p3-diag-pi_only,pi_only,7416229322467,9658391,1,broker,CLIENT_DISCONNECT,0,,type=0 role=0 rc=0
+1796464373-p3-diag-pi_only,pi_only,7416258122355,9658391,1,broker,RUN_END,0,,type=0 role=0 rc=0

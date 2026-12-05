@@ -1,0 +1,113 @@
+{
+  "scope": "compatibility smoke test, one trial per case; full paired counts and CP1 trace acceptance not claimed",
+  "integrated_check_rc": 0,
+  "packets_received": 80,
+  "receiver": {
+    "received": 80,
+    "invalid": 0,
+    "unexpected_source": 0,
+    "storage_drops": 0,
+    "storage_error": null
+  },
+  "telemetry_exit_codes": {
+    "17964639927995418-CP1-baseline-t01": "0",
+    "17964640027995418-CP1-pi_only-t01": "0",
+    "17964640137995418-CP1-ipc_only-t01": "0",
+    "17964640237995418-CP1-resolution-t01": "0"
+  },
+  "application_sources": [
+    "APPLICATION"
+  ],
+  "event_packets": 19,
+  "receiver_outage": [
+    {
+      "action": "pause",
+      "host_mono_ns": 1962710379822300
+    },
+    {
+      "action": "resume",
+      "host_mono_ns": 1962711584485200
+    }
+  ],
+  "pump_alignment": "PASS",
+  "cp1": [
+    {
+      "run_id": "17964639927995418-CP1-baseline-t01",
+      "result": "rc=0 valid=1",
+      "audit": [
+        {
+          "trial": "1",
+          "protocol": "0",
+          "acquired_ns": "7035722724621",
+          "work_start_ns": "7036016293852",
+          "released_ns": "7036031492219",
+          "cpu_ns": "15004868",
+          "max_priority": "10",
+          "generation": "1",
+          "rc": "0"
+        }
+      ],
+      "stress_end": "trial=1 cpu_ns=180009929 wall_ns=183713234 completed=1",
+      "verdict": "PASS"
+    },
+    {
+      "run_id": "17964640027995418-CP1-pi_only-t01",
+      "result": "rc=0 valid=1",
+      "audit": [
+        {
+          "trial": "1",
+          "protocol": "1",
+          "acquired_ns": "7046046360790",
+          "work_start_ns": "7046157327650",
+          "released_ns": "7046172446220",
+          "cpu_ns": "15002987",
+          "max_priority": "40",
+          "generation": "1",
+          "rc": "0"
+        }
+      ],
+      "stress_end": "trial=1 cpu_ns=180023879 wall_ns=183193787 completed=1",
+      "verdict": "PASS"
+    },
+    {
+      "run_id": "17964640137995418-CP1-ipc_only-t01",
+      "result": "rc=0 valid=1",
+      "audit": [
+        {
+          "trial": "1",
+          "protocol": "0",
+          "acquired_ns": "7056371345658",
+          "work_start_ns": "7056556057073",
+          "released_ns": "7056571539693",
+          "cpu_ns": "15003004",
+          "max_priority": "10",
+          "generation": "1",
+          "rc": "0"
+        }
+      ],
+      "stress_end": "trial=1 cpu_ns=180011427 wall_ns=183849311 completed=1",
+      "verdict": "PASS"
+    },
+    {
+      "run_id": "17964640237995418-CP1-resolution-t01",
+      "result": "rc=0 valid=1",
+      "audit": [
+        {
+          "trial": "1",
+          "protocol": "1",
+          "acquired_ns": "7066643083579",
+          "work_start_ns": "7066643353908",
+          "released_ns": "7066658478448",
+          "cpu_ns": "15001466",
+          "max_priority": "40",
+          "generation": "1",
+          "rc": "0"
+        }
+      ],
+      "stress_end": "trial=1 cpu_ns=180019611 wall_ns=185163670 completed=1",
+      "verdict": "PASS"
+    }
+  ],
+  "native_p3_exit": "0",
+  "verdict": "PASS"
+}

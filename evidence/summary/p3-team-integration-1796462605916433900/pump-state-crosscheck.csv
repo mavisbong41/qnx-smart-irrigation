@@ -1,0 +1,10 @@
+run_id,packets_received,sequence_gaps,latched_interval_snapshots,snapshots_disagreeing_with_edge_latch,first_wrong_ns,watchdog_stats
+17964626072494490-I-normal-t01,10,2,0,0,,wd_jobs=289 wd_miss=10 wd_skipped=10 act_jobs=177 act_miss=0 notify_ok=59 notify_fail=0 notify_timeout=0
+17964626152494490-I-resolution-t01,13,0,3,3,5659092266183,wd_jobs=304 wd_miss=0 wd_skipped=0 act_jobs=181 act_miss=0 notify_ok=61 notify_fail=0 notify_timeout=0
+17964626252494490-I-ipc_only-t01,13,0,3,3,5669288344856,wd_jobs=304 wd_miss=0 wd_skipped=0 act_jobs=181 act_miss=0 notify_ok=61 notify_fail=0 notify_timeout=0
+17964626362494490-I-baseline-t01,13,0,3,0,,wd_jobs=302 wd_miss=2 wd_skipped=2 act_jobs=181 act_miss=0 notify_ok=58 notify_fail=0 notify_timeout=0
+17964626462494490-I-pi_only-t01,13,0,3,0,,wd_jobs=303 wd_miss=0 wd_skipped=0 act_jobs=181 act_miss=0 notify_ok=59 notify_fail=0 notify_timeout=0
+17964626562494490-I-resolution-stall-t01,12,0,1,1,5700586304146,wd_jobs=304 wd_miss=0 wd_skipped=0 act_jobs=172 act_miss=0 notify_ok=55 notify_fail=5 notify_timeout=5
+17964626662494490-I-baseline-stall-t01,12,0,1,0,,wd_jobs=256 wd_miss=47 wd_skipped=46 act_jobs=179 act_miss=0 notify_ok=54 notify_fail=0 notify_timeout=0
+17964626762494490-I-pi_only-stall-t01,12,0,1,0,,wd_jobs=281 wd_miss=24 wd_skipped=23 act_jobs=180 act_miss=0 notify_ok=54 notify_fail=0 notify_timeout=0
+17964626872494490-I-resolution-kill-t01,12,0,0,0,,wd_jobs=304 wd_miss=0 wd_skipped=0 act_jobs=171 act_miss=0 notify_ok=21 notify_fail=39 notify_timeout=0

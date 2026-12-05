@@ -1,0 +1,113 @@
+{
+  "scope": "compatibility smoke test, one trial per case; full paired counts and CP1 trace acceptance not claimed",
+  "integrated_check_rc": 0,
+  "packets_received": 78,
+  "receiver": {
+    "received": 78,
+    "invalid": 0,
+    "unexpected_source": 0,
+    "storage_drops": 0,
+    "storage_error": null
+  },
+  "telemetry_exit_codes": {
+    "17964636574579354-CP1-baseline": "4",
+    "17964636674579354-CP1-pi_only": "4",
+    "17964636784579354-CP1-ipc_only": "4",
+    "17964636884579354-CP1-resolution": "4"
+  },
+  "application_sources": [
+    "APPLICATION"
+  ],
+  "event_packets": 16,
+  "receiver_outage": [
+    {
+      "action": "pause",
+      "host_mono_ns": 1962375375853900
+    },
+    {
+      "action": "resume",
+      "host_mono_ns": 1962376581528400
+    }
+  ],
+  "pump_alignment": "PASS",
+  "cp1": [
+    {
+      "run_id": "17964636574579354-CP1-baseline",
+      "result": "rc=0 valid=0",
+      "audit": [
+        {
+          "trial": "1",
+          "protocol": "0",
+          "acquired_ns": "6700808059912",
+          "work_start_ns": "6701846550302",
+          "released_ns": "6701846553669",
+          "cpu_ns": "0",
+          "max_priority": "10",
+          "generation": "0",
+          "rc": "260"
+        }
+      ],
+      "stress_end": "missing",
+      "verdict": "FAIL"
+    },
+    {
+      "run_id": "17964636674579354-CP1-pi_only",
+      "result": "rc=0 valid=0",
+      "audit": [
+        {
+          "trial": "1",
+          "protocol": "1",
+          "acquired_ns": "6711135630283",
+          "work_start_ns": "6712169606140",
+          "released_ns": "6712169613103",
+          "cpu_ns": "0",
+          "max_priority": "10",
+          "generation": "0",
+          "rc": "260"
+        }
+      ],
+      "stress_end": "missing",
+      "verdict": "FAIL"
+    },
+    {
+      "run_id": "17964636784579354-CP1-ipc_only",
+      "result": "rc=0 valid=0",
+      "audit": [
+        {
+          "trial": "1",
+          "protocol": "0",
+          "acquired_ns": "6721403407097",
+          "work_start_ns": "6722441625310",
+          "released_ns": "6722441628594",
+          "cpu_ns": "0",
+          "max_priority": "10",
+          "generation": "0",
+          "rc": "260"
+        }
+      ],
+      "stress_end": "missing",
+      "verdict": "FAIL"
+    },
+    {
+      "run_id": "17964636884579354-CP1-resolution",
+      "result": "rc=0 valid=0",
+      "audit": [
+        {
+          "trial": "1",
+          "protocol": "1",
+          "acquired_ns": "6731810303109",
+          "work_start_ns": "6732824502898",
+          "released_ns": "6732824509009",
+          "cpu_ns": "0",
+          "max_priority": "10",
+          "generation": "0",
+          "rc": "260"
+        }
+      ],
+      "stress_end": "missing",
+      "verdict": "FAIL"
+    }
+  ],
+  "native_p3_exit": "0",
+  "verdict": "FAIL"
+}

@@ -1,0 +1,12 @@
+run_id,mode,mono_ns,pid,tid,task,event,job_id,sample_seq,detail
+17964626762494490-I-pi_only-stall-t01,pi_only,5716956434132,3837980,1,m4load,RUN_START,0,,mode=pi_only inject=SIGSTOP broker_pid=3825691 hold_ms=500
+17964626762494490-I-pi_only-stall-t01,pi_only,5716956570695,3837980,3,stress,PRIO_OK,0,,policy=FIFO want=20 got=20 rc=0
+17964626762494490-I-pi_only-stall-t01,pi_only,5716958254957,3837980,1,m4load,READY,0,,scse3143.irrigation.test.v1
+17964626762494490-I-pi_only-stall-t01,pi_only,5719988009053,3837980,5,m4load_gate,FAULT_ACK_RX,0,,trial=1
+17964626762494490-I-pi_only-stall-t01,pi_only,5719992702576,3837980,1,m4load,ONSET_KNOWN,0,,last_valid=5719887731055 dropout_sample=5719987420923 stale_onset=5720237731055 ack=5719988009053
+17964626762494490-I-pi_only-stall-t01,pi_only,5720098660904,3837980,1,m4load,BROKER_FAULT,0,,signal=SIGSTOP rc=0 state=1 seen_after_us=55862
+17964626762494490-I-pi_only-stall-t01,pi_only,5720187975321,3837980,3,stress,STRESS_START,1,,trial=1 budget_cpu_ns=180000000 cpu_clock=1
+17964626762494490-I-pi_only-stall-t01,pi_only,5720187959725,3837980,1,m4load,BURN_RELEASE,0,,stress_rc=0 onset_minus_us=49771
+17964626762494490-I-pi_only-stall-t01,pi_only,5720369375240,3837980,3,stress,STRESS_END,1,,trial=1 cpu_ns=180156673 wall_ns=181390388 completed=1
+17964626762494490-I-pi_only-stall-t01,pi_only,5720738534817,3837980,1,m4load,BROKER_RESUMED,0,,rc=0 onset_plus_us=500803
+17964626762494490-I-pi_only-stall-t01,pi_only,5720738807714,3837980,1,m4load,TRIAL_RESULT,0,,valid=1 reason=ok burn_cpu_ns=180156673 burn_wall_ns=181390388

@@ -1,0 +1,56 @@
+{
+  "label": "GENAI INTERPRETATION — human review required",
+  "provider": "OpenAI-compatible model API",
+  "endpoint": "http://127.0.0.1:18081/v1",
+  "requested_model": "irrigation-local",
+  "started_host_ns": 1796460120624616500,
+  "facts_sha256": "0bd8f631c77ad495cbf92bb7c9ec8098269c10e7879766778e3b5920a2c7e637",
+  "status": "COMPLETED",
+  "review_status": "FACT_REFERENCES_MATCH",
+  "review_policy": "fact-values-numbers-known-state-v2",
+  "issues": [],
+  "actual_model": "irrigation-local",
+  "raw_text": "{\n  \"summary\": \"This telemetry run recorded 21 valid packets, with no sequence gaps, duplicates, or out-of-order packets observed. The last pump state was ON, and the last soil moisture was 1900 basis points. The last broker was connected.\",\n  \"claims\": [\n    {\n      \"fact_id\": \"run_id\",\n      \"value\": \"1796458476351952901-udp-b\",\n      \"interpretation\": \"Actual telemetry run identifier\"\n    },\n    {\n      \"fact_id\": \"feed_mode\",\n      \"value\": \"REPLAY\",\n      \"interpretation\": \"LIVE or explicitly labeled REPLAY\"\n    },\n    {\n      \"fact_id\": \"source\",\n      \"value\": \"COMPONENT_TEST\",\n      \"interpretation\": \"COMPONENT_TEST means scripted inputs, not integrated pump-safety evidence\"\n    },\n    {\n      \"fact_id\": \"packets_received\",\n      \"value\": 21,\n      \"interpretation\": \"Validated packets received for this run\"\n    }\n  ],\n  \"limitations\": [\n    \"Sequence gaps are not proven network loss\",\n    \"Duplicate and out-of-order packets are observed but not confirmed\"\n  ],\n  \"suggested_checks\": [\n    \"Verify the pump state and soil moisture\"\n  ]\n}",
+  "usage": {
+    "completion_tokens": 284,
+    "prompt_tokens": 1118,
+    "total_tokens": 1402,
+    "prompt_tokens_details": {
+      "cached_tokens": 222
+    }
+  },
+  "response_sha256": "2e5a8109baab4b5f3dc7721877480f4655f84933445e0d312facaaafa6a41ab5",
+  "interpretation": {
+    "summary": "This telemetry run recorded 21 valid packets, with no sequence gaps, duplicates, or out-of-order packets observed. The last pump state was ON, and the last soil moisture was 1900 basis points. The last broker was connected.",
+    "claims": [
+      {
+        "fact_id": "run_id",
+        "value": "1796458476351952901-udp-b",
+        "interpretation": "Actual telemetry run identifier"
+      },
+      {
+        "fact_id": "feed_mode",
+        "value": "REPLAY",
+        "interpretation": "LIVE or explicitly labeled REPLAY"
+      },
+      {
+        "fact_id": "source",
+        "value": "COMPONENT_TEST",
+        "interpretation": "COMPONENT_TEST means scripted inputs, not integrated pump-safety evidence"
+      },
+      {
+        "fact_id": "packets_received",
+        "value": 21,
+        "interpretation": "Validated packets received for this run"
+      }
+    ],
+    "limitations": [
+      "Sequence gaps are not proven network loss",
+      "Duplicate and out-of-order packets are observed but not confirmed"
+    ],
+    "suggested_checks": [
+      "Verify the pump state and soil moisture"
+    ]
+  },
+  "finished_host_ns": 1796460150257855800
+}

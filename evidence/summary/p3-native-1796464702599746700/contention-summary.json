@@ -1,0 +1,49 @@
+{
+  "scope": "P3-07 standalone native broker diagnostic, not pump safety acceptance",
+  "diagnostic_uid": 0,
+  "cpu_affinity": "CPU 0; explicit thread readback required by harness",
+  "summary": [
+    {
+      "mode": "baseline",
+      "protocol": "NONE",
+      "trials": 3,
+      "min_ipc_ms": 202.435608,
+      "median_ipc_ms": 202.744607,
+      "max_ipc_ms": 204.248429,
+      "cancellation_ms": 82.385434,
+      "verdict": "PASS"
+    },
+    {
+      "mode": "pi_only",
+      "protocol": "INHERIT",
+      "trials": 3,
+      "min_ipc_ms": 15.519737,
+      "median_ipc_ms": 15.620134,
+      "max_ipc_ms": 16.684741,
+      "cancellation_ms": 90.272683,
+      "verdict": "PASS"
+    },
+    {
+      "mode": "ipc_only",
+      "protocol": "NONE",
+      "trials": 3,
+      "min_ipc_ms": 202.088419,
+      "median_ipc_ms": 203.380868,
+      "max_ipc_ms": 204.626694,
+      "cancellation_ms": 56.349797,
+      "verdict": "PASS"
+    },
+    {
+      "mode": "resolution",
+      "protocol": "INHERIT",
+      "trials": 3,
+      "min_ipc_ms": 15.585978,
+      "median_ipc_ms": 15.607827,
+      "max_ipc_ms": 15.690391,
+      "cancellation_ms": 86.334125,
+      "verdict": "PASS"
+    }
+  ],
+  "errors": [],
+  "verdict": "PASS"
+}

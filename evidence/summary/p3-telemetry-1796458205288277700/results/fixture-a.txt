@@ -1,0 +1,1 @@
+telemetry component fixture: accepted_report_pairs=70 event_triggers=7

@@ -1,0 +1,3 @@
+run_id,mode,mono_ns,pid,tid,task,event,job_id,sample_seq,detail
+179646551711710490-I-baseline-stall-t01,baseline,8560162996445,12812316,1,ipc_client,IPC_SEND,8560159234614,,type=516 rc=0 wait_ns=0
+179646551711710490-I-baseline-stall-t01,baseline,8560163097776,12812316,1,ipc_client,IPC_RETURN,8560159234614,,type=516 rc=0 wait_ns=3849740

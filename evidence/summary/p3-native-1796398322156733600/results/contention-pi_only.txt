@@ -1,0 +1,2 @@
+status open /proc/3469338/ctl rc=1
+P3-07 pi_only trial=1 scenario=contention rpc=0 ipc_us=17382 result=FAIL rc=1

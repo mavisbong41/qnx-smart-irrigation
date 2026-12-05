@@ -1,6 +1,6 @@
 /* M4 CPU stress worker and contention harness (P2 lead, P2-08/P2-09).
  * Implemented in src/stress/, linked into telemetry_genai_client.
- * New public header: needs P1/P3 review before merge (contract change). */
+ * P1/P2/P3 integration review required before merging to main. */
 #ifndef IRRIGATION_STRESS_H
 #define IRRIGATION_STRESS_H
 
@@ -30,9 +30,18 @@ void stress_destroy(stress_t *s);
  * Owns the named test channel IRR_TEST_CHANNEL_NAME. Gate listener runs at
  * IRR_PRIO_HARNESS_GATE (42) with bounded work; a low-priority control
  * thread (IRR_PRIO_TELEMETRY) does all blocking IPC so it never donates a
- * high priority to the broker.
+ * high priority to the broker. Fixed modes additionally use an explicit
+ * priority-40 test GET_SNAPSHOT probe with the configured bounded timeout;
+ * the local watchdog remains independent. ipc_only may time out on this probe.
  *
- * Handshake (proposal for joint P1/P2/P3 freeze, docs/design/p2_control.md):
+ * Private gate attachment reads p3-broker-meta.csv in the shared evidence
+ * directory and uses ConnectAttach(pid, gate_chid), matching P3's native
+ * diagnostic. Do not send release pulses to the named application receiver.
+ * The harness is opt-in via IRR_CP1_HARNESS=1 in telemetry, never normal mode;
+ * it must not run concurrently with m4_load (exclusive test-channel owner).
+ * No public API signature, wire payload or production configuration changes.
+ *
+ * Handshake (joint review, docs/design/p2_control.md and p3_contention.md):
  *   edge (P1)   -> harness  FAULT_ACK pulse          (value = trial)
  *   harness ctl -> broker   GET_SNAPSHOT (TEST)      -> actual last_valid
  *   harness ctl -> broker   TEST_ARM_CONTENTION(onset = last_valid + stale)

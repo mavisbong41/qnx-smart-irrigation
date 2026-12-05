@@ -1,0 +1,10 @@
+run_id,mode,mono_ns,pid,tid,task,event,job_id,sample_seq,detail
+179646547911710490-I-ipc_only-t01,ipc_only,8519933359550,12132380,1,m4load,RUN_START,0,,mode=ipc_only inject=none broker_pid=12120091 hold_ms=0
+179646547911710490-I-ipc_only-t01,ipc_only,8519933477758,12132380,3,stress,PRIO_OK,0,,policy=FIFO want=20 got=20 rc=0
+179646547911710490-I-ipc_only-t01,ipc_only,8519935347959,12132380,1,m4load,READY,0,,scse3143.irrigation.test.v1
+179646547911710490-I-ipc_only-t01,ipc_only,8522973169634,12132380,5,m4load_gate,FAULT_ACK_RX,0,,trial=1
+179646547911710490-I-ipc_only-t01,ipc_only,8522976207737,12132380,1,m4load,ONSET_KNOWN,0,,last_valid=8522865661210 dropout_sample=8522865661210 stale_onset=8523215661210 ack=8522973169634
+179646547911710490-I-ipc_only-t01,ipc_only,8523196759807,12132380,3,stress,STRESS_START,1,,trial=1 budget_cpu_ns=180000000 cpu_clock=1
+179646547911710490-I-ipc_only-t01,ipc_only,8523385005314,12132380,3,stress,STRESS_END,1,,trial=1 cpu_ns=180024674 wall_ns=188235029 completed=1
+179646547911710490-I-ipc_only-t01,ipc_only,8523196747112,12132380,1,m4load,BURN_RELEASE,0,,stress_rc=0 onset_minus_us=18914
+179646547911710490-I-ipc_only-t01,ipc_only,8523385155344,12132380,1,m4load,TRIAL_RESULT,0,,valid=1 reason=ok burn_cpu_ns=180024674 burn_wall_ns=188235029

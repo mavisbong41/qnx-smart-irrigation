@@ -1,7 +1,8 @@
 # QNX Smart Irrigation - root Makefile (contract v1, section 1)
 #
 #   make all        cross-build build/qnx/{irrigation_edge,ipc_security_broker,
-#                   telemetry_genai_client,qnx_tests} with qcc (QNX SDP sourced)
+#                   telemetry_genai_client,qnx_tests,p3_timeout_peer,
+#                   p3_contention_tests} with qcc (QNX SDP sourced)
 #   make test-qnx   build build/qnx/qnx_tests (run it on the target)
 #   make test-host  build and run portable logic tests with the host compiler
 #                   (NOT QNX evidence). On Windows/MinGW: mingw32-make test-host
@@ -60,7 +61,7 @@ PYTHON ?= python3
 .PHONY: all test-qnx test-host test-scripts clean
 
 all: $(QNX_OUT)/irrigation_edge $(QNX_OUT)/ipc_security_broker \
-     $(QNX_OUT)/telemetry_genai_client $(QNX_OUT)/qnx_tests $(QNX_OUT)/p3_timeout_peer
+     $(QNX_OUT)/telemetry_genai_client $(QNX_OUT)/qnx_tests $(QNX_OUT)/p3_timeout_peer $(QNX_OUT)/p3_contention_tests $(QNX_OUT)/p3_telemetry_fixture
 
 $(QNX_OUT):
 	mkdir -p $@
@@ -71,10 +72,10 @@ $(HOST_OUT):
 $(QNX_OUT)/irrigation_edge: $(EDGE_SRCS) $(IPC_HEADERS) | $(QNX_OUT)
 	$(QCC) $(QNX_CFLAGS) -o $@ $(EDGE_SRCS) $(QNX_LDLIBS)
 
-$(QNX_OUT)/ipc_security_broker: $(BROKER_ALL) $(IPC_HEADERS) | $(QNX_OUT)
+$(QNX_OUT)/ipc_security_broker: $(BROKER_ALL) $(IPC_HEADERS) $(wildcard src/broker/*.h) | $(QNX_OUT)
 	$(QCC) $(QNX_CFLAGS) -o $@ $(BROKER_ALL) $(QNX_LDLIBS)
 
-$(QNX_OUT)/telemetry_genai_client: $(TELEMETRY_ALL) $(IPC_HEADERS) | $(QNX_OUT)
+$(QNX_OUT)/telemetry_genai_client: $(TELEMETRY_ALL) $(IPC_HEADERS) $(wildcard src/telemetry/*.h) | $(QNX_OUT)
 	$(QCC) $(QNX_CFLAGS) -o $@ $(TELEMETRY_ALL) $(QNX_LDLIBS) $(TELEMETRY_LDLIBS)
 
 $(QNX_OUT)/qnx_tests: $(QNX_TESTS_ALL) $(IPC_HEADERS) tests/p3/timeout_fixture.h | $(QNX_OUT)
@@ -82,6 +83,12 @@ $(QNX_OUT)/qnx_tests: $(QNX_TESTS_ALL) $(IPC_HEADERS) tests/p3/timeout_fixture.h
 
 $(QNX_OUT)/p3_timeout_peer: tests/p3/timeout_peer_main.c tests/p3/timeout_fixture.h $(COMMON_SRCS) $(IPC_HEADERS) | $(QNX_OUT)
 	$(QCC) $(QNX_CFLAGS) -o $@ tests/p3/timeout_peer_main.c $(COMMON_SRCS) $(QNX_LDLIBS)
+
+$(QNX_OUT)/p3_contention_tests: tests/p3/contention_main.c $(COMMON_SRCS) $(IPC_HEADERS) | $(QNX_OUT)
+	$(QCC) $(QNX_CFLAGS) -o $@ tests/p3/contention_main.c $(COMMON_SRCS) $(QNX_LDLIBS)
+
+$(QNX_OUT)/p3_telemetry_fixture: tests/p3/telemetry_fixture_main.c $(COMMON_SRCS) $(IPC_HEADERS) | $(QNX_OUT)
+	$(QCC) $(QNX_CFLAGS) -o $@ tests/p3/telemetry_fixture_main.c $(COMMON_SRCS) $(QNX_LDLIBS)
 
 # P2 control component tests: real control.c + stress.c threads driven by a
 # scripted sensor TEST DOUBLE (tests/p2/sensor_double.c), never linked into
@@ -100,9 +107,9 @@ $(QNX_OUT)/m4_load: $(M4LOAD_ALL) $(IPC_HEADERS) | $(QNX_OUT)
 	$(QCC) $(QNX_CFLAGS) -o $@ $(M4LOAD_ALL) $(QNX_LDLIBS)
 
 test-qnx: $(QNX_OUT)/qnx_tests $(QNX_OUT)/p3_timeout_peer $(QNX_OUT)/p2_control_tests \
-          $(QNX_OUT)/m4_load
+          $(QNX_OUT)/m4_load $(QNX_OUT)/p3_contention_tests $(QNX_OUT)/p3_telemetry_fixture
 
-$(HOST_OUT)/%$(EXE): tests/unit/%.c $(HOST_LIB_SRCS) $(IPC_HEADERS) | $(HOST_OUT)
+$(HOST_OUT)/%$(EXE): tests/unit/%.c $(HOST_LIB_SRCS) $(IPC_HEADERS) $(wildcard src/telemetry/*.h) | $(HOST_OUT)
 	$(HOSTCC) $(HOST_CFLAGS) -o $@ $< $(HOST_LIB_SRCS) $(HOST_LDLIBS)
 
 test-host: $(HOST_TESTS)

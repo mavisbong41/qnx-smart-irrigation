@@ -1,0 +1,10 @@
+case,trial,run,latency_us,detect_us,wd_miss,verdict,why
+I-normal,01,17964626072494490-I-normal-t01,,,10,PASS,
+I-resolution,01,17964626152494490-I-resolution-t01,18973,18973,0,PASS,
+I-ipc_only,01,17964626252494490-I-ipc_only-t01,17174,17174,0,PASS,
+I-baseline,01,17964626362494490-I-baseline-t01,8627,8456,2,PASS,
+I-pi_only,01,17964626462494490-I-pi_only-t01,9160,9001,0,PASS,
+I-resolution-stall,01,17964626562494490-I-resolution-stall-t01,10069,10069,0,PASS,
+I-baseline-stall,01,17964626662494490-I-baseline-stall-t01,500981,3889,47,PASS,
+I-pi_only-stall,01,17964626762494490-I-pi_only-stall-t01,501273,8210,24,PASS,
+I-resolution-kill,01,17964626872494490-I-resolution-kill-t01,9084,9084,0,PASS,

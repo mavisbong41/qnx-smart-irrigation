@@ -1,0 +1,3 @@
+run_id,mode,mono_ns,pid,tid,task,event,job_id,sample_seq,detail
+17964626362494490-I-baseline-t01,baseline,5679244585947,3084316,1,ipc_client,IPC_SEND,5679241288726,,type=516 rc=0 wait_ns=0
+17964626362494490-I-baseline-t01,baseline,5679244666155,3084316,1,ipc_client,IPC_RETURN,5679241288726,,type=516 rc=0 wait_ns=3370016

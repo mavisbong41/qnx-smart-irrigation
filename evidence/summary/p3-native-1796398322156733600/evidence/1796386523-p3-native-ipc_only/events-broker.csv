@@ -1,0 +1,19 @@
+run_id,mode,mono_ns,pid,tid,task,event,job_id,sample_seq,detail
+1796386523-p3-native-ipc_only,ipc_only,9644964470728,3526682,1,broker,MUTEX_PROTOCOL,0,,protocol=NONE readback=verified audit_prio=10 gate_prio=42
+1796386523-p3-native-ipc_only,ipc_only,9644964496890,3526682,1,broker,RUN_START,0,,type=0 role=0 rc=0
+1796386523-p3-native-ipc_only,ipc_only,9644964505693,3526682,1,broker,READY,0,,type=0 role=0 rc=0
+1796386523-p3-native-ipc_only,ipc_only,9645971706783,3526682,1,broker,CLIENT_DISCONNECT,0,,type=0 role=0 rc=0
+1796386523-p3-native-ipc_only,ipc_only,9645973075823,3526682,1,broker,CLIENT_DISCONNECT,0,,type=0 role=0 rc=0
+1796386523-p3-native-ipc_only,ipc_only,9645980547763,3526682,1,broker,IPC_RECEIVE,9645973743605,,type=518 role=3 rc=0
+1796386523-p3-native-ipc_only,ipc_only,9645980641888,3526682,1,broker,IPC_REPLY,9645973743605,,type=518 role=3 rc=0
+1796386523-p3-native-ipc_only,ipc_only,9646034494525,3526682,1,broker,IPC_RECEIVE,9646034424772,,type=515 role=1 rc=0
+1796386523-p3-native-ipc_only,ipc_only,9646034511185,3526682,1,broker,IPC_REPLY,9646034424772,,type=515 role=1 rc=0
+1796386523-p3-native-ipc_only,ipc_only,9646034602858,3526682,1,broker,IPC_RECEIVE,9646034577389,,type=516 role=3 rc=0
+1796386523-p3-native-ipc_only,ipc_only,9646034605076,3526682,1,broker,LOCK_WAIT,9646034577389,,wait_ns=17644416 generation=1
+1796386523-p3-native-ipc_only,ipc_only,9646052249492,3526682,1,broker,LOCK_ACQUIRE,9646034577389,,wait_ns=17644416 generation=1
+1796386523-p3-native-ipc_only,ipc_only,9646052302010,3526682,1,broker,IPC_REPLY,9646034577389,,type=516 role=3 rc=0
+1796386523-p3-native-ipc_only,ipc_only,9646234246748,3526682,1,broker,CLIENT_DISCONNECT,0,,type=0 role=0 rc=0
+1796386523-p3-native-ipc_only,ipc_only,9646034404571,3526682,4,broker_audit,LOCK_ACQUIRE,1,,trial=1 protocol=0 prio_max=10 cpu_ns=15002290 rc=0
+1796386523-p3-native-ipc_only,ipc_only,9646052237869,3526682,4,broker_audit,LOCK_RELEASE,1,,trial=1 protocol=0 prio_max=10 cpu_ns=15002290 rc=0
+1796386523-p3-native-ipc_only,ipc_only,9646234656972,3526682,1,broker,CLIENT_DISCONNECT,0,,type=0 role=0 rc=0
+1796386523-p3-native-ipc_only,ipc_only,9646270515099,3526682,1,broker,RUN_END,0,,type=0 role=0 rc=0

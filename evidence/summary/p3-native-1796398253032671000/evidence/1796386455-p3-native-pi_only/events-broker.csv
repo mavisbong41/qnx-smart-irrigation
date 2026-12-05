@@ -1,0 +1,17 @@
+run_id,mode,mono_ns,pid,tid,task,event,job_id,sample_seq,detail
+1796386455-p3-native-pi_only,pi_only,9575074638214,2986010,1,broker,MUTEX_PROTOCOL,0,,protocol=INHERIT readback=verified audit_prio=10 gate_prio=42
+1796386455-p3-native-pi_only,pi_only,9575074692539,2986010,1,broker,RUN_START,0,,type=0 role=0 rc=0
+1796386455-p3-native-pi_only,pi_only,9575074710398,2986010,1,broker,READY,0,,type=0 role=0 rc=0
+1796386455-p3-native-pi_only,pi_only,9576078511013,2986010,1,broker,CLIENT_DISCONNECT,0,,type=0 role=0 rc=0
+1796386455-p3-native-pi_only,pi_only,9576079446393,2986010,1,broker,CLIENT_DISCONNECT,0,,type=0 role=0 rc=0
+1796386455-p3-native-pi_only,pi_only,9576084783711,2986010,1,broker,IPC_RECEIVE,9576080208247,,type=518 role=3 rc=0
+1796386455-p3-native-pi_only,pi_only,9576084826088,2986010,1,broker,IPC_REPLY,9576080208247,,type=518 role=3 rc=0
+1796386455-p3-native-pi_only,pi_only,9576140684531,2986010,1,broker,IPC_RECEIVE,9576140619306,,type=516 role=3 rc=0
+1796386455-p3-native-pi_only,pi_only,9576140690620,2986010,1,broker,LOCK_WAIT,9576140619306,,wait_ns=17354946 generation=1
+1796386455-p3-native-pi_only,pi_only,9576158045566,2986010,1,broker,LOCK_ACQUIRE,9576140619306,,wait_ns=17354946 generation=1
+1796386455-p3-native-pi_only,pi_only,9576158102616,2986010,1,broker,IPC_REPLY,9576140619306,,type=516 role=3 rc=0
+1796386455-p3-native-pi_only,pi_only,9576339639551,2986010,1,broker,CLIENT_DISCONNECT,0,,type=0 role=0 rc=0
+1796386455-p3-native-pi_only,pi_only,9576140582663,2986010,4,broker_audit,LOCK_ACQUIRE,1,,trial=1 protocol=1 prio_max=40 cpu_ns=15000866 rc=0
+1796386455-p3-native-pi_only,pi_only,9576157989014,2986010,4,broker_audit,LOCK_RELEASE,1,,trial=1 protocol=1 prio_max=40 cpu_ns=15000866 rc=0
+1796386455-p3-native-pi_only,pi_only,9576340121278,2986010,1,broker,CLIENT_DISCONNECT,0,,type=0 role=0 rc=0
+1796386455-p3-native-pi_only,pi_only,9576363227583,2986010,1,broker,RUN_END,0,,type=0 role=0 rc=0

@@ -402,14 +402,17 @@ static void *actuator_main(void *arg)
 static int ordinary_reports_paused(control_ctx_t *c, uint64_t now)
 {
     sensor_snapshot_t s;
-    int pending, latched;
+    int pending, latched, stopped;
     uint64_t margin = (uint64_t)CTL_REPORT_PAUSE_MARGIN_MS * IRR_NS_PER_MS;
     if (!c->pol.safety_ipc_unbounded)
         return 0;
     pthread_mutex_lock(&c->lock);
     pending = c->core.stop_pending;
     latched = (c->core.state == PUMP_FAULT_LATCHED);
+    stopped = c->stop;
     pthread_mutex_unlock(&c->lock);
+    if (stopped)
+        return 0; /* final OFF report is drained before notify joins */
     if (pending)
         return 1;
     if (latched)
@@ -452,10 +455,30 @@ static int bounded_request(control_ctx_t *c, uint16_t type, const uint8_t *pl, s
     return rc;
 }
 
-static void send_notif(control_ctx_t *c, const notif_t *n)
+static void send_pump_report(control_ctx_t *c, const pump_snapshot_t *p, uint64_t *last_seq)
 {
     uint8_t pl[32];
+    if (*last_seq != UINT64_MAX && p->seq <= *last_seq)
+        return;
+    put_u64(pl, p->seq);
+    put_u64(pl + 8, p->changed_ns);
+    put_u64(pl + 16, p->last_valid_moisture_ns);
+    put_u16(pl + 24, p->moisture_bp);
+    put_u16(pl + 26, p->state);
+    put_u16(pl + 28, p->reason);
+    put_u16(pl + 30, p->flags);
+    if (bounded_request(c, IRR_MSG_PUMP_REPORT, pl, IRR_PAYLOAD_PUMP_REPORT_LEN,
+                        "PUMP_REPORT", 0, EVLOG_NO_SEQ) == 0)
+        *last_seq = p->seq;
+}
+
+static void send_notif(control_ctx_t *c, const notif_t *n, uint64_t *last_pump_seq)
+{
+    uint8_t pl[IRR_PAYLOAD_SAFETY_STOP_LEN];
     if (n->kind == NOTIF_SAFETY_STOP) {
+        /* The watchdog has already switched OFF locally. Publish its captured
+         * state before the advisory event, entirely on this bounded worker. */
+        send_pump_report(c, &n->pump, last_pump_seq);
         put_u64(pl, n->stale_onset_ns);
         put_u64(pl + 8, n->last_valid_ns);
         (void)bounded_request(c, IRR_MSG_SAFETY_STOP_REQUEST, pl, IRR_PAYLOAD_SAFETY_STOP_LEN,
@@ -466,15 +489,7 @@ static void send_notif(control_ctx_t *c, const notif_t *n)
         c->st.reports_paused++;
         return;
     }
-    put_u64(pl, n->pump.seq);
-    put_u64(pl + 8, n->pump.changed_ns);
-    put_u64(pl + 16, n->pump.last_valid_moisture_ns);
-    put_u16(pl + 24, n->pump.moisture_bp);
-    put_u16(pl + 26, n->pump.state);
-    put_u16(pl + 28, n->pump.reason);
-    put_u16(pl + 30, n->pump.flags);
-    (void)bounded_request(c, IRR_MSG_PUMP_REPORT, pl, IRR_PAYLOAD_PUMP_REPORT_LEN,
-                          "PUMP_REPORT", 0, EVLOG_NO_SEQ);
+    send_pump_report(c, &n->pump, last_pump_seq);
 }
 
 static void maybe_sensor_report(control_ctx_t *c, uint64_t *last_ns, uint64_t *last_seq)
@@ -507,6 +522,7 @@ static void *notify_main(void *arg)
 {
     control_ctx_t *c = arg;
     uint64_t last_report_ns = 0, last_report_seq = 0;
+    uint64_t last_pump_seq = UINT64_MAX;
     if (verify_prio(c, "notify", IRR_PRIO_SAFETY_NOTIFY) != 0)
         return NULL;
     for (;;) {
@@ -527,11 +543,18 @@ static void *notify_main(void *arg)
         stop = c->stop;
         pthread_mutex_unlock(&c->lock);
         if (have)
-            send_notif(c, &n);
+            send_notif(c, &n, &last_pump_seq);
         else if (stop)
             break;
-        else
+        else {
+            pump_snapshot_t current;
+            /* Retry the latest authoritative state after a bounded failure.
+             * Copy under the local lock; never keep that lock across IPC. */
+            if (!ordinary_reports_paused(c, mono_now_ns()) &&
+                control_snapshot(c, &current) == 0)
+                send_pump_report(c, &current, &last_pump_seq);
             maybe_sensor_report(c, &last_report_ns, &last_report_seq);
+        }
     }
     return NULL;
 }
@@ -681,6 +704,13 @@ void control_stop(control_ctx_t *c)
     c->stop = 1;
     ev = pump_core_shutdown(&c->core, now);
     pump_core_snapshot(&c->core, &ps);
+    if (c->have_notify) {
+        notif_t final = {0};
+        final.kind = NOTIF_PUMP_REPORT;
+        final.enqueued_ns = now;
+        final.pump = ps;
+        (void)enqueue_locked(c, &final);
+    }
     pthread_cond_broadcast(&c->ncond);
     pthread_mutex_unlock(&c->lock);
     if (ev)

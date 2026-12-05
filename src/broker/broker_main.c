@@ -1,5 +1,4 @@
-/* P3 named native IPC server. One receiver owns all snapshot/session state.
- * The injected audit-mutex/PI experiment is a separate P3-07 integration task. */
+/* P3 named native IPC server. One receiver owns all snapshot/session state. */
 #include <errno.h>
 #include <signal.h>
 #include <stdio.h>
@@ -13,6 +12,7 @@
 #include "irrigation/rt.h"
 #include "../common/ipc_protocol.h"
 #include "../common/ipc_native.h"
+#include "contention.h"
 
 #define BROKER_MAX_PEERS 16
 typedef struct {
@@ -28,6 +28,7 @@ typedef struct {
     ipc_store_t store;
     peer_t peers[BROKER_MAX_PEERS];
     evlog_t *log;
+    broker_contention_t *contention;
 } broker_t;
 
 static volatile sig_atomic_t stopping;
@@ -84,7 +85,7 @@ static void dispatch(broker_t *b, rcvid_t rcvid, const struct _msg_info *info,
     uint64_t received=mono_now_ns();
     size_t payload_len=0, frame_len=0;
     uint16_t role;
-    int rc, reply_rc;
+    int rc, reply_rc, arm_ready=0, pump_changed=0;
     /* Check copied AND original message lengths before reading any fields. */
     if (info->srcmsglen<IRR_WIRE_HEADER_LEN+IRR_WIRE_TAG_LEN ||
         info->srcmsglen>IRR_WIRE_MAX_FRAME || info->msglen!=info->srcmsglen) {
@@ -108,7 +109,25 @@ static void dispatch(broker_t *b, rcvid_t rcvid, const struct _msg_info *info,
         else if (MsgVerifyEvent(rcvid,&event)==-1) rc=errno;
     }
     if (!rc) peer=peer_bind(b,info,role,&rc);
-    if (!rc) rc=ipc_store_request(&b->store,&f,received,b->cfg.stale_ms,payload,&payload_len);
+    if (!rc) {
+        rc=broker_contention_access(b->contention,rcvid,&f);
+        if (rc==-1) {
+            broker_log(b,"IPC_CANCEL_PENDING",&f,0);
+            return; /* receiver services the actual pending UNBLOCK pulse */
+        }
+    }
+    if (!rc && f.type==IRR_MSG_TEST_ARM_CONTENTION) {
+        rc=broker_contention_arm(b->contention,f.payload);
+        if (!rc) { arm_ready=1; b->store.last_seq[role]=f.seq; }
+    } else if (!rc && f.type==IRR_MSG_TEST_STATUS) {
+        broker_contention_status(b->contention,payload);
+        payload_len=IRR_PAYLOAD_TEST_STATUS_LEN;
+        b->store.last_seq[role]=f.seq;
+    } else if (!rc) {
+        if (f.type==IRR_MSG_PUMP_REPORT)
+            pump_changed=!b->store.have_pump || memcmp(b->store.pump,f.payload,32)!=0;
+        rc=ipc_store_request(&b->store,&f,received,b->cfg.stale_ms,payload,&payload_len);
+    }
     if (!rc && f.type==IRR_MSG_REGISTER_EVENT) {
         peer->event=event; peer->event_rcvid=rcvid; peer->subscribed=1;
     }
@@ -117,15 +136,20 @@ static void dispatch(broker_t *b, rcvid_t rcvid, const struct _msg_info *info,
     response.timestamp_ns=mono_now_ns(); response.payload=payload;
     response.payload_len=rc ? 0 : payload_len;
     reply_rc=ipc_pack(frame,sizeof frame,&response,b->keys[role],&frame_len);
-    if (reply_rc) { (void)MsgError(rcvid,reply_rc); return; }
+    if (reply_rc) {
+        if (arm_ready) broker_contention_abort_arm(b->contention);
+        (void)MsgError(rcvid,reply_rc); return;
+    }
     /* One completion attempt: no deferred worker can reply late. Native status
      * carries frame byte count; signed application status remains in the frame. */
     if (MsgReply(rcvid,(long)frame_len,frame,frame_len)==-1) {
+        if (arm_ready) broker_contention_abort_arm(b->contention);
         broker_log(b,"IPC_REPLY_FAIL",&f,errno);
         if (peer && f.type==IRR_MSG_REGISTER_EVENT) peer->subscribed=0;
     } else {
+        if (arm_ready) broker_contention_commit_arm(b->contention);
         broker_log(b,"IPC_REPLY",&f,rc);
-        if (!rc && (f.type==IRR_MSG_SAFETY_STOP_REQUEST || f.type==IRR_MSG_TEST_TRIGGER_EVENT))
+        if (!rc && (pump_changed || f.type==IRR_MSG_SAFETY_STOP_REQUEST || f.type==IRR_MSG_TEST_TRIGGER_EVENT))
             deliver_events(b);
     }
 }
@@ -156,6 +180,7 @@ int main(int argc, char **argv)
     if (!rc) rc=rt_verify_self(IRR_PRIO_BROKER,NULL);
     if (!rc) rc=evlog_open(&b.log,&b.cfg,"broker",4096,128);
     if (!rc) rc=evlog_start_writer(b.log,IRR_PRIO_LOG_WRITER);
+    if (!rc) rc=broker_contention_create(&b.contention,&b.cfg,b.log);
     if (rc) { fprintf(stderr,"ipc_security_broker: setup rc=%d\n",rc); exit_code=4; goto out; }
     memset(&sa,0,sizeof sa); sa.sa_handler=stop_signal; sigemptyset(&sa.sa_mask);
     if (sigaction(SIGINT,&sa,NULL)==-1 || sigaction(SIGTERM,&sa,NULL)==-1) { exit_code=4; goto out; }
@@ -195,6 +220,7 @@ int main(int argc, char **argv)
     }
     broker_log(&b,"RUN_END",NULL,exit_code);
 out:
+    broker_contention_destroy(b.contention);
     if (att) (void)name_detach(att,0);
     if (b.log) evlog_close(b.log);
     OPENSSL_cleanse(b.keys,sizeof b.keys);

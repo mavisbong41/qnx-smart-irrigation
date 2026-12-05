@@ -1,0 +1,25 @@
+run_id,mode,mono_ns,pid,tid,task,event,job_id,sample_seq,detail
+1796464125-p3-diag-pi_only,pi_only,7167809341655,9080856,6,ipc_client,IPC_SEND,7167806276012,,type=518 rc=0 wait_ns=0
+1796464125-p3-diag-pi_only,pi_only,7167813492459,9080856,6,ipc_client,IPC_RETURN,7167806276012,,type=518 rc=0 wait_ns=7199207
+1796464125-p3-diag-pi_only,pi_only,7167813833136,9080856,4,ipc_client,IPC_SEND,7167813815410,,type=516 rc=0 wait_ns=0
+1796464125-p3-diag-pi_only,pi_only,7167831632208,9080856,4,ipc_client,IPC_RETURN,7167813815410,,type=516 rc=0 wait_ns=17805689
+1796464125-p3-diag-pi_only,pi_only,7168031968135,9080856,1,ipc_client,IPC_SEND,7168031921280,,type=512 rc=0 wait_ns=0
+1796464125-p3-diag-pi_only,pi_only,7168032092729,9080856,1,ipc_client,IPC_RETURN,7168031921280,,type=512 rc=0 wait_ns=160320
+1796464125-p3-diag-pi_only,pi_only,7168032108580,9080856,1,ipc_client,IPC_SEND,7168032099857,,type=519 rc=0 wait_ns=0
+1796464125-p3-diag-pi_only,pi_only,7168032183623,9080856,1,ipc_client,IPC_RETURN,7168032099857,,type=519 rc=0 wait_ns=73400
+1796464125-p3-diag-pi_only,pi_only,7168035588711,9080856,1,ipc_client,IPC_SEND,7168035553135,,type=519 rc=0 wait_ns=0
+1796464125-p3-diag-pi_only,pi_only,7168035660917,9080856,1,ipc_client,IPC_RETURN,7168035553135,,type=519 rc=0 wait_ns=100970
+1796464125-p3-diag-pi_only,pi_only,7168036437120,9080856,6,ipc_client,IPC_SEND,7168036422984,,type=518 rc=0 wait_ns=0
+1796464125-p3-diag-pi_only,pi_only,7168036488726,9080856,6,ipc_client,IPC_RETURN,7168036422984,,type=518 rc=0 wait_ns=59189
+1796464125-p3-diag-pi_only,pi_only,7168036595942,9080856,4,ipc_client,IPC_SEND,7168036586855,,type=516 rc=0 wait_ns=0
+1796464125-p3-diag-pi_only,pi_only,7168053979301,9080856,4,ipc_client,IPC_RETURN,7168036586855,,type=516 rc=0 wait_ns=17380160
+1796464125-p3-diag-pi_only,pi_only,7168235872882,9080856,1,ipc_client,IPC_SEND,7168235841243,,type=512 rc=0 wait_ns=0
+1796464125-p3-diag-pi_only,pi_only,7168235946433,9080856,1,ipc_client,IPC_RETURN,7168235841243,,type=512 rc=0 wait_ns=98564
+1796464125-p3-diag-pi_only,pi_only,7168235956022,9080856,1,ipc_client,IPC_SEND,7168235950120,,type=519 rc=0 wait_ns=0
+1796464125-p3-diag-pi_only,pi_only,7168235998440,9080856,1,ipc_client,IPC_RETURN,7168235950120,,type=519 rc=0 wait_ns=41717
+1796464125-p3-diag-pi_only,pi_only,7168251286113,9080856,1,ipc_client,IPC_SEND,7168251253442,,type=519 rc=0 wait_ns=0
+1796464125-p3-diag-pi_only,pi_only,7168251336622,9080856,1,ipc_client,IPC_RETURN,7168251253442,,type=519 rc=0 wait_ns=78733
+1796464125-p3-diag-pi_only,pi_only,7168251938638,9080856,6,ipc_client,IPC_SEND,7168251923934,,type=518 rc=0 wait_ns=0
+1796464125-p3-diag-pi_only,pi_only,7168251980854,9080856,6,ipc_client,IPC_RETURN,7168251923934,,type=518 rc=0 wait_ns=52509
+1796464125-p3-diag-pi_only,pi_only,7168252045955,9080856,4,ipc_client,IPC_SEND,7168252039758,,type=516 rc=0 wait_ns=0
+1796464125-p3-diag-pi_only,pi_only,7168321040469,9080856,4,ipc_client,IPC_RETURN,7168252039758,,type=516 rc=0 wait_ns=68983974

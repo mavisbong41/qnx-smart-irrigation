@@ -1,0 +1,8 @@
+MsgNak received - resending
+Remote target is little-endian
+Remote: /proc/boot/ksh
+[New pid 1314818 tid 1]
+[Detaching after fork from child pid 1314839]
+[Detaching after fork from child pid 1323031]
+[Inferior 1 (pid 1314818) exited normally]
+No inferior.

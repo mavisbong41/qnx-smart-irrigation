@@ -1,0 +1,4 @@
+P3-07 baseline trial=1 scenario=contention rpc=0 ipc_us=199714 result=PASS rc=0
+P3-07 baseline trial=2 scenario=contention rpc=0 ipc_us=199848 result=PASS rc=0
+P3-07 baseline trial=3 scenario=contention rpc=0 ipc_us=201136 result=PASS rc=0
+P3-07 baseline trial=4 scenario=cancel rpc=260 ipc_us=32837 result=PASS rc=0

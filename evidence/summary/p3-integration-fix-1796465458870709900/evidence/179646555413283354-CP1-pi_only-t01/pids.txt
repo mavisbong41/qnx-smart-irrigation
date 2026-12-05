@@ -1,0 +1,1 @@
+broker=13537307 edge=13561885 telemetry=13549596

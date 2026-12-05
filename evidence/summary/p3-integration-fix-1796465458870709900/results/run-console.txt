@@ -1,0 +1,10 @@
+I-normal t01 run_id=179646546211710490-I-normal-t01 edge_rc=0 m4load_rc=- broker_rc=0
+I-resolution t01 run_id=179646547011710490-I-resolution-t01 edge_rc=0 m4load_rc=0 broker_rc=0
+I-ipc_only t01 run_id=179646547911710490-I-ipc_only-t01 edge_rc=0 m4load_rc=0 broker_rc=0
+I-baseline t01 run_id=179646548911710490-I-baseline-t01 edge_rc=0 m4load_rc=0 broker_rc=0
+I-pi_only t01 run_id=179646549811710490-I-pi_only-t01 edge_rc=0 m4load_rc=0 broker_rc=0
+I-resolution-stall t01 run_id=179646550711710490-I-resolution-stall-t01 edge_rc=0 m4load_rc=0 broker_rc=0
+I-baseline-stall t01 run_id=179646551711710490-I-baseline-stall-t01 edge_rc=0 m4load_rc=0 broker_rc=0
+I-pi_only-stall t01 run_id=179646552611710490-I-pi_only-stall-t01 edge_rc=0 m4load_rc=0 broker_rc=0
+Killed 
+I-resolution-kill t01 run_id=179646553511710490-I-resolution-kill-t01 edge_rc=0 m4load_rc=0 broker_rc=137

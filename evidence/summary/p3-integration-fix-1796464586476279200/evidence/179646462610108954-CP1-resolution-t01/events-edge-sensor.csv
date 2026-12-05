@@ -1,0 +1,310 @@
+run_id,mode,mono_ns,pid,tid,task,event,job_id,sample_seq,detail
+179646462610108954-CP1-resolution-t01,resolution,7667332268842,10666013,9,filter,SENSOR_THREAD,0,,fifo_priority=29
+179646462610108954-CP1-resolution-t01,resolution,7667332575682,10666013,11,sensor,SENSOR_THREAD,0,,fifo_priority=30
+179646462610108954-CP1-resolution-t01,resolution,7667332606627,10666013,10,sensor_ack,SENSOR_THREAD,0,,fifo_priority=12
+179646462610108954-CP1-resolution-t01,resolution,7667332426242,10666013,1,sensor,SENSOR_RUN_START,0,,
+179646462610108954-CP1-resolution-t01,resolution,7667441654658,10666013,11,sensor,SENSOR_RELEASE,1,1,planned_ns=7667432426242 jitter_ns=9228416 skipped=0
+179646462610108954-CP1-resolution-t01,resolution,7667441654658,10666013,11,sensor,SENSOR_START,1,1,
+179646462610108954-CP1-resolution-t01,resolution,7667441679277,10666013,11,sensor,SENSOR_END,1,1,
+179646462610108954-CP1-resolution-t01,resolution,7667441700564,10666013,9,filter,SAMPLE_VALID,1,1,moisture_bp=1733 temp_centi=2414 humidity_bp=5944 flags=1 high_evaporation=0 last_valid=7667441654658
+179646462610108954-CP1-resolution-t01,resolution,7667441700564,10666013,9,filter,FILTER_PUBLISH,1,1,moisture_bp=1733 temp_centi=2414 humidity_bp=5944 flags=1 high_evaporation=0 last_valid=7667441654658
+179646462610108954-CP1-resolution-t01,resolution,7667554435618,10666013,11,sensor,SENSOR_RELEASE,2,2,planned_ns=7667532426242 jitter_ns=22009376 skipped=0
+179646462610108954-CP1-resolution-t01,resolution,7667554435618,10666013,11,sensor,SENSOR_START,2,2,
+179646462610108954-CP1-resolution-t01,resolution,7667554478699,10666013,11,sensor,SENSOR_END,2,2,
+179646462610108954-CP1-resolution-t01,resolution,7667554517332,10666013,9,filter,SAMPLE_VALID,2,2,moisture_bp=1638 temp_centi=2466 humidity_bp=5853 flags=1 high_evaporation=0 last_valid=7667554435618
+179646462610108954-CP1-resolution-t01,resolution,7667554517332,10666013,9,filter,FILTER_PUBLISH,2,2,moisture_bp=1638 temp_centi=2466 humidity_bp=5853 flags=1 high_evaporation=0 last_valid=7667554435618
+179646462610108954-CP1-resolution-t01,resolution,7667658873193,10666013,11,sensor,SENSOR_RELEASE,3,3,planned_ns=7667632426242 jitter_ns=26446951 skipped=0
+179646462610108954-CP1-resolution-t01,resolution,7667658873193,10666013,11,sensor,SENSOR_START,3,3,
+179646462610108954-CP1-resolution-t01,resolution,7667658897591,10666013,11,sensor,SENSOR_END,3,3,
+179646462610108954-CP1-resolution-t01,resolution,7667658918881,10666013,9,filter,SAMPLE_VALID,3,3,moisture_bp=1732 temp_centi=2478 humidity_bp=5972 flags=3 high_evaporation=0 last_valid=7667658873193
+179646462610108954-CP1-resolution-t01,resolution,7667658918881,10666013,9,filter,FILTER_PUBLISH,3,3,moisture_bp=1732 temp_centi=2478 humidity_bp=5972 flags=3 high_evaporation=0 last_valid=7667658873193
+179646462610108954-CP1-resolution-t01,resolution,7667733672332,10666013,11,sensor,SENSOR_RELEASE,4,4,planned_ns=7667732426242 jitter_ns=1246090 skipped=0
+179646462610108954-CP1-resolution-t01,resolution,7667733672332,10666013,11,sensor,SENSOR_START,4,4,
+179646462610108954-CP1-resolution-t01,resolution,7667733838549,10666013,11,sensor,SENSOR_END,4,4,
+179646462610108954-CP1-resolution-t01,resolution,7667733941570,10666013,9,filter,SAMPLE_VALID,4,4,moisture_bp=1684 temp_centi=2494 humidity_bp=5933 flags=3 high_evaporation=0 last_valid=7667733672332
+179646462610108954-CP1-resolution-t01,resolution,7667733941570,10666013,9,filter,FILTER_PUBLISH,4,4,moisture_bp=1684 temp_centi=2494 humidity_bp=5933 flags=3 high_evaporation=0 last_valid=7667733672332
+179646462610108954-CP1-resolution-t01,resolution,7667833650651,10666013,11,sensor,SENSOR_RELEASE,5,5,planned_ns=7667832426242 jitter_ns=1224409 skipped=0
+179646462610108954-CP1-resolution-t01,resolution,7667833650651,10666013,11,sensor,SENSOR_START,5,5,
+179646462610108954-CP1-resolution-t01,resolution,7667833746522,10666013,11,sensor,SENSOR_END,5,5,
+179646462610108954-CP1-resolution-t01,resolution,7667833804975,10666013,9,filter,SAMPLE_VALID,5,5,moisture_bp=1721 temp_centi=3242 humidity_bp=4481 flags=3 high_evaporation=1 last_valid=7667833650651
+179646462610108954-CP1-resolution-t01,resolution,7667833804975,10666013,9,filter,FILTER_PUBLISH,5,5,moisture_bp=1721 temp_centi=3242 humidity_bp=4481 flags=3 high_evaporation=1 last_valid=7667833650651
+179646462610108954-CP1-resolution-t01,resolution,7667937540714,10666013,11,sensor,SENSOR_RELEASE,6,6,planned_ns=7667932426242 jitter_ns=5114472 skipped=0
+179646462610108954-CP1-resolution-t01,resolution,7667937540714,10666013,11,sensor,SENSOR_START,6,6,
+179646462610108954-CP1-resolution-t01,resolution,7667937563851,10666013,11,sensor,SENSOR_END,6,6,
+179646462610108954-CP1-resolution-t01,resolution,7667937585086,10666013,9,filter,SAMPLE_VALID,6,6,moisture_bp=1684 temp_centi=3198 humidity_bp=4517 flags=3 high_evaporation=1 last_valid=7667937540714
+179646462610108954-CP1-resolution-t01,resolution,7667937585086,10666013,9,filter,FILTER_PUBLISH,6,6,moisture_bp=1684 temp_centi=3198 humidity_bp=4517 flags=3 high_evaporation=1 last_valid=7667937540714
+179646462610108954-CP1-resolution-t01,resolution,7668059561307,10666013,11,sensor,SENSOR_RELEASE,7,7,planned_ns=7668032426242 jitter_ns=27135065 skipped=0
+179646462610108954-CP1-resolution-t01,resolution,7668059561307,10666013,11,sensor,SENSOR_START,7,7,
+179646462610108954-CP1-resolution-t01,resolution,7668059604003,10666013,11,sensor,SENSOR_END,7,7,
+179646462610108954-CP1-resolution-t01,resolution,7668059643510,10666013,9,filter,SAMPLE_VALID,7,7,moisture_bp=1702 temp_centi=3172 humidity_bp=4360 flags=3 high_evaporation=1 last_valid=7668059561307
+179646462610108954-CP1-resolution-t01,resolution,7668059643510,10666013,9,filter,FILTER_PUBLISH,7,7,moisture_bp=1702 temp_centi=3172 humidity_bp=4360 flags=3 high_evaporation=1 last_valid=7668059561307
+179646462610108954-CP1-resolution-t01,resolution,7668164843438,10666013,11,sensor,SENSOR_RELEASE,8,8,planned_ns=7668132426242 jitter_ns=32417196 skipped=0
+179646462610108954-CP1-resolution-t01,resolution,7668164843438,10666013,11,sensor,SENSOR_START,8,8,
+179646462610108954-CP1-resolution-t01,resolution,7668164867837,10666013,11,sensor,SENSOR_END,8,8,
+179646462610108954-CP1-resolution-t01,resolution,7668164889418,10666013,9,filter,SAMPLE_VALID,8,8,moisture_bp=1681 temp_centi=3200 humidity_bp=4443 flags=3 high_evaporation=1 last_valid=7668164843438
+179646462610108954-CP1-resolution-t01,resolution,7668164889418,10666013,9,filter,FILTER_PUBLISH,8,8,moisture_bp=1681 temp_centi=3200 humidity_bp=4443 flags=3 high_evaporation=1 last_valid=7668164843438
+179646462610108954-CP1-resolution-t01,resolution,7668267058996,10666013,11,sensor,SENSOR_RELEASE,9,9,planned_ns=7668232426242 jitter_ns=34632754 skipped=0
+179646462610108954-CP1-resolution-t01,resolution,7668267058996,10666013,11,sensor,SENSOR_START,9,9,
+179646462610108954-CP1-resolution-t01,resolution,7668267078192,10666013,11,sensor,SENSOR_END,9,9,
+179646462610108954-CP1-resolution-t01,resolution,7668267093432,10666013,9,filter,SAMPLE_VALID,9,9,moisture_bp=1702 temp_centi=3214 humidity_bp=4555 flags=3 high_evaporation=1 last_valid=7668267058996
+179646462610108954-CP1-resolution-t01,resolution,7668267093432,10666013,9,filter,FILTER_PUBLISH,9,9,moisture_bp=1702 temp_centi=3214 humidity_bp=4555 flags=3 high_evaporation=1 last_valid=7668267058996
+179646462610108954-CP1-resolution-t01,resolution,7668377395448,10666013,11,sensor,SENSOR_RELEASE,10,10,planned_ns=7668332426242 jitter_ns=44969206 skipped=0
+179646462610108954-CP1-resolution-t01,resolution,7668377395448,10666013,11,sensor,SENSOR_START,10,10,
+179646462610108954-CP1-resolution-t01,resolution,7668377419602,10666013,11,sensor,SENSOR_END,10,10,
+179646462610108954-CP1-resolution-t01,resolution,7668377440801,10666013,9,filter,SAMPLE_VALID,10,10,moisture_bp=1710 temp_centi=2461 humidity_bp=6029 flags=3 high_evaporation=0 last_valid=7668377395448
+179646462610108954-CP1-resolution-t01,resolution,7668377440801,10666013,9,filter,FILTER_PUBLISH,10,10,moisture_bp=1710 temp_centi=2461 humidity_bp=6029 flags=3 high_evaporation=0 last_valid=7668377395448
+179646462610108954-CP1-resolution-t01,resolution,7668441591379,10666013,11,sensor,SENSOR_RELEASE,11,11,planned_ns=7668432426242 jitter_ns=9165137 skipped=0
+179646462610108954-CP1-resolution-t01,resolution,7668441591379,10666013,11,sensor,SENSOR_START,11,11,
+179646462610108954-CP1-resolution-t01,resolution,7668441618573,10666013,11,sensor,SENSOR_END,11,11,
+179646462610108954-CP1-resolution-t01,resolution,7668441639640,10666013,9,filter,SAMPLE_VALID,11,11,moisture_bp=1710 temp_centi=2428 humidity_bp=6040 flags=3 high_evaporation=0 last_valid=7668441591379
+179646462610108954-CP1-resolution-t01,resolution,7668441639640,10666013,9,filter,FILTER_PUBLISH,11,11,moisture_bp=1710 temp_centi=2428 humidity_bp=6040 flags=3 high_evaporation=0 last_valid=7668441591379
+179646462610108954-CP1-resolution-t01,resolution,7668542249356,10666013,11,sensor,SENSOR_RELEASE,12,12,planned_ns=7668532426242 jitter_ns=9823114 skipped=0
+179646462610108954-CP1-resolution-t01,resolution,7668542249356,10666013,11,sensor,SENSOR_START,12,12,
+179646462610108954-CP1-resolution-t01,resolution,7668542274577,10666013,11,sensor,SENSOR_END,12,12,
+179646462610108954-CP1-resolution-t01,resolution,7668542295751,10666013,9,filter,SAMPLE_VALID,12,12,moisture_bp=1648 temp_centi=2476 humidity_bp=5983 flags=3 high_evaporation=0 last_valid=7668542249356
+179646462610108954-CP1-resolution-t01,resolution,7668542295751,10666013,9,filter,FILTER_PUBLISH,12,12,moisture_bp=1648 temp_centi=2476 humidity_bp=5983 flags=3 high_evaporation=0 last_valid=7668542249356
+179646462610108954-CP1-resolution-t01,resolution,7668652407086,10666013,11,sensor,SENSOR_RELEASE,13,13,planned_ns=7668632426242 jitter_ns=19980844 skipped=0
+179646462610108954-CP1-resolution-t01,resolution,7668652407086,10666013,11,sensor,SENSOR_START,13,13,
+179646462610108954-CP1-resolution-t01,resolution,7668652430669,10666013,11,sensor,SENSOR_END,13,13,
+179646462610108954-CP1-resolution-t01,resolution,7668652451757,10666013,9,filter,SAMPLE_VALID,13,13,moisture_bp=1648 temp_centi=2442 humidity_bp=6074 flags=3 high_evaporation=0 last_valid=7668652407086
+179646462610108954-CP1-resolution-t01,resolution,7668652451757,10666013,9,filter,FILTER_PUBLISH,13,13,moisture_bp=1648 temp_centi=2442 humidity_bp=6074 flags=3 high_evaporation=0 last_valid=7668652407086
+179646462610108954-CP1-resolution-t01,resolution,7668733160641,10666013,11,sensor,SENSOR_RELEASE,14,14,planned_ns=7668732426242 jitter_ns=734399 skipped=0
+179646462610108954-CP1-resolution-t01,resolution,7668733160641,10666013,11,sensor,SENSOR_START,14,14,
+179646462610108954-CP1-resolution-t01,resolution,7668733207291,10666013,11,sensor,SENSOR_END,14,14,
+179646462610108954-CP1-resolution-t01,resolution,7668733246232,10666013,9,filter,SAMPLE_VALID,14,14,moisture_bp=1703 temp_centi=2431 humidity_bp=6019 flags=3 high_evaporation=0 last_valid=7668733160641
+179646462610108954-CP1-resolution-t01,resolution,7668733246232,10666013,9,filter,FILTER_PUBLISH,14,14,moisture_bp=1703 temp_centi=2431 humidity_bp=6019 flags=3 high_evaporation=0 last_valid=7668733160641
+179646462610108954-CP1-resolution-t01,resolution,7668871292217,10666013,11,sensor,SENSOR_RELEASE,15,15,planned_ns=7668832426242 jitter_ns=38865975 skipped=0
+179646462610108954-CP1-resolution-t01,resolution,7668871292217,10666013,11,sensor,SENSOR_START,15,15,
+179646462610108954-CP1-resolution-t01,resolution,7668871337000,10666013,11,sensor,SENSOR_END,15,15,
+179646462610108954-CP1-resolution-t01,resolution,7668871376148,10666013,9,filter,SAMPLE_VALID,15,15,moisture_bp=1703 temp_centi=3238 humidity_bp=4380 flags=3 high_evaporation=1 last_valid=7668871292217
+179646462610108954-CP1-resolution-t01,resolution,7668871376148,10666013,9,filter,FILTER_PUBLISH,15,15,moisture_bp=1703 temp_centi=3238 humidity_bp=4380 flags=3 high_evaporation=1 last_valid=7668871292217
+179646462610108954-CP1-resolution-t01,resolution,7668981868429,10666013,11,sensor,SENSOR_RELEASE,16,16,planned_ns=7668932426242 jitter_ns=49442187 skipped=0
+179646462610108954-CP1-resolution-t01,resolution,7668981868429,10666013,11,sensor,SENSOR_START,16,16,
+179646462610108954-CP1-resolution-t01,resolution,7668981911887,10666013,11,sensor,SENSOR_END,16,16,
+179646462610108954-CP1-resolution-t01,resolution,7668981950849,10666013,9,filter,SAMPLE_VALID,16,16,moisture_bp=1687 temp_centi=3170 humidity_bp=4453 flags=3 high_evaporation=1 last_valid=7668981868429
+179646462610108954-CP1-resolution-t01,resolution,7668981950849,10666013,9,filter,FILTER_PUBLISH,16,16,moisture_bp=1687 temp_centi=3170 humidity_bp=4453 flags=3 high_evaporation=1 last_valid=7668981868429
+179646462610108954-CP1-resolution-t01,resolution,7669035993571,10666013,11,sensor,SENSOR_RELEASE,17,17,planned_ns=7669032426242 jitter_ns=3567329 skipped=0
+179646462610108954-CP1-resolution-t01,resolution,7669035993571,10666013,11,sensor,SENSOR_START,17,17,
+179646462610108954-CP1-resolution-t01,resolution,7669036018613,10666013,11,sensor,SENSOR_END,17,17,
+179646462610108954-CP1-resolution-t01,resolution,7669036039725,10666013,9,filter,SAMPLE_VALID,17,17,moisture_bp=1687 temp_centi=3215 humidity_bp=4577 flags=3 high_evaporation=1 last_valid=7669035993571
+179646462610108954-CP1-resolution-t01,resolution,7669036039725,10666013,9,filter,FILTER_PUBLISH,17,17,moisture_bp=1687 temp_centi=3215 humidity_bp=4577 flags=3 high_evaporation=1 last_valid=7669035993571
+179646462610108954-CP1-resolution-t01,resolution,7669145352194,10666013,11,sensor,SENSOR_RELEASE,18,18,planned_ns=7669132426242 jitter_ns=12925952 skipped=0
+179646462610108954-CP1-resolution-t01,resolution,7669145352194,10666013,11,sensor,SENSOR_START,18,18,
+179646462610108954-CP1-resolution-t01,resolution,7669145393929,10666013,11,sensor,SENSOR_END,18,18,
+179646462610108954-CP1-resolution-t01,resolution,7669145432721,10666013,9,filter,SAMPLE_VALID,18,18,moisture_bp=1752 temp_centi=3172 humidity_bp=4379 flags=3 high_evaporation=1 last_valid=7669145352194
+179646462610108954-CP1-resolution-t01,resolution,7669145432721,10666013,9,filter,FILTER_PUBLISH,18,18,moisture_bp=1752 temp_centi=3172 humidity_bp=4379 flags=3 high_evaporation=1 last_valid=7669145352194
+179646462610108954-CP1-resolution-t01,resolution,7669255283369,10666013,11,sensor,SENSOR_RELEASE,19,19,planned_ns=7669232426242 jitter_ns=22857127 skipped=0
+179646462610108954-CP1-resolution-t01,resolution,7669255283369,10666013,11,sensor,SENSOR_START,19,19,
+179646462610108954-CP1-resolution-t01,resolution,7669255306877,10666013,11,sensor,SENSOR_END,19,19,
+179646462610108954-CP1-resolution-t01,resolution,7669255328579,10666013,9,filter,SAMPLE_VALID,19,19,moisture_bp=1774 temp_centi=3157 humidity_bp=4610 flags=3 high_evaporation=1 last_valid=7669255283369
+179646462610108954-CP1-resolution-t01,resolution,7669255328579,10666013,9,filter,FILTER_PUBLISH,19,19,moisture_bp=1774 temp_centi=3157 humidity_bp=4610 flags=3 high_evaporation=1 last_valid=7669255283369
+179646462610108954-CP1-resolution-t01,resolution,7669362706876,10666013,11,sensor,SENSOR_RELEASE,20,20,planned_ns=7669332426242 jitter_ns=30280634 skipped=0
+179646462610108954-CP1-resolution-t01,resolution,7669362706876,10666013,11,sensor,SENSOR_START,20,20,
+179646462610108954-CP1-resolution-t01,resolution,7669362731489,10666013,11,sensor,SENSOR_END,20,20,
+179646462610108954-CP1-resolution-t01,resolution,7669362706876,10666013,9,filter,SENSOR_FAULT,20,20,planned_ns=7669332426242 last_valid=7669255283369
+179646462610108954-CP1-resolution-t01,resolution,7669362811570,10666013,9,filter,ANOMALY_PULSE,20,20,flags=16 rc=0
+179646462610108954-CP1-resolution-t01,resolution,7669362752591,10666013,9,filter,SAMPLE_INVALID,20,20,moisture_bp=1774 temp_centi=2458 humidity_bp=5914 flags=16 high_evaporation=0 last_valid=7669255283369
+179646462610108954-CP1-resolution-t01,resolution,7669362752591,10666013,9,filter,FILTER_PUBLISH,20,20,moisture_bp=1774 temp_centi=2458 humidity_bp=5914 flags=16 high_evaporation=0 last_valid=7669255283369
+179646462610108954-CP1-resolution-t01,resolution,7669363217881,10666013,10,sensor_ack,FAULT_ACK,20,20,trial=1 rc=0 fault_ns=7669362706876 last_valid=7669255283369
+179646462610108954-CP1-resolution-t01,resolution,7669460990516,10666013,11,sensor,SENSOR_RELEASE,21,21,planned_ns=7669432426242 jitter_ns=28564274 skipped=0
+179646462610108954-CP1-resolution-t01,resolution,7669460990516,10666013,11,sensor,SENSOR_START,21,21,
+179646462610108954-CP1-resolution-t01,resolution,7669461011287,10666013,11,sensor,SENSOR_END,21,21,
+179646462610108954-CP1-resolution-t01,resolution,7669461026043,10666013,9,filter,SAMPLE_INVALID,21,21,moisture_bp=1774 temp_centi=2421 humidity_bp=6056 flags=16 high_evaporation=0 last_valid=7669255283369
+179646462610108954-CP1-resolution-t01,resolution,7669461026043,10666013,9,filter,FILTER_PUBLISH,21,21,moisture_bp=1774 temp_centi=2421 humidity_bp=6056 flags=16 high_evaporation=0 last_valid=7669255283369
+179646462610108954-CP1-resolution-t01,resolution,7669547332619,10666013,11,sensor,SENSOR_RELEASE,22,22,planned_ns=7669532426242 jitter_ns=14906377 skipped=0
+179646462610108954-CP1-resolution-t01,resolution,7669547332619,10666013,11,sensor,SENSOR_START,22,22,
+179646462610108954-CP1-resolution-t01,resolution,7669547382570,10666013,11,sensor,SENSOR_END,22,22,
+179646462610108954-CP1-resolution-t01,resolution,7669547422376,10666013,9,filter,SAMPLE_INVALID,22,22,moisture_bp=1774 temp_centi=2443 humidity_bp=5876 flags=16 high_evaporation=0 last_valid=7669255283369
+179646462610108954-CP1-resolution-t01,resolution,7669547422376,10666013,9,filter,FILTER_PUBLISH,22,22,moisture_bp=1774 temp_centi=2443 humidity_bp=5876 flags=16 high_evaporation=0 last_valid=7669255283369
+179646462610108954-CP1-resolution-t01,resolution,7669632939705,10666013,11,sensor,SENSOR_RELEASE,23,23,planned_ns=7669632426242 jitter_ns=513463 skipped=0
+179646462610108954-CP1-resolution-t01,resolution,7669632939705,10666013,11,sensor,SENSOR_START,23,23,
+179646462610108954-CP1-resolution-t01,resolution,7669632952928,10666013,11,sensor,SENSOR_END,23,23,
+179646462610108954-CP1-resolution-t01,resolution,7669632981346,10666013,9,filter,SAMPLE_INVALID,23,23,moisture_bp=1774 temp_centi=2412 humidity_bp=6010 flags=24 high_evaporation=0 last_valid=7669255283369
+179646462610108954-CP1-resolution-t01,resolution,7669632981346,10666013,9,filter,FILTER_PUBLISH,23,23,moisture_bp=1774 temp_centi=2412 humidity_bp=6010 flags=24 high_evaporation=0 last_valid=7669255283369
+179646462610108954-CP1-resolution-t01,resolution,7669732985478,10666013,11,sensor,SENSOR_RELEASE,24,24,planned_ns=7669732426242 jitter_ns=559236 skipped=0
+179646462610108954-CP1-resolution-t01,resolution,7669732985478,10666013,11,sensor,SENSOR_START,24,24,
+179646462610108954-CP1-resolution-t01,resolution,7669733032953,10666013,11,sensor,SENSOR_END,24,24,
+179646462610108954-CP1-resolution-t01,resolution,7669733076462,10666013,9,filter,SAMPLE_INVALID,24,24,moisture_bp=1774 temp_centi=2465 humidity_bp=6009 flags=24 high_evaporation=0 last_valid=7669255283369
+179646462610108954-CP1-resolution-t01,resolution,7669733076462,10666013,9,filter,FILTER_PUBLISH,24,24,moisture_bp=1774 temp_centi=2465 humidity_bp=6009 flags=24 high_evaporation=0 last_valid=7669255283369
+179646462610108954-CP1-resolution-t01,resolution,7669859287990,10666013,11,sensor,SENSOR_RELEASE,25,25,planned_ns=7669832426242 jitter_ns=26861748 skipped=0
+179646462610108954-CP1-resolution-t01,resolution,7669859287990,10666013,11,sensor,SENSOR_START,25,25,
+179646462610108954-CP1-resolution-t01,resolution,7669859312039,10666013,11,sensor,SENSOR_END,25,25,
+179646462610108954-CP1-resolution-t01,resolution,7669859333270,10666013,9,filter,SAMPLE_INVALID,25,25,moisture_bp=1774 temp_centi=3158 humidity_bp=4463 flags=24 high_evaporation=1 last_valid=7669255283369
+179646462610108954-CP1-resolution-t01,resolution,7669859333270,10666013,9,filter,FILTER_PUBLISH,25,25,moisture_bp=1774 temp_centi=3158 humidity_bp=4463 flags=24 high_evaporation=1 last_valid=7669255283369
+179646462610108954-CP1-resolution-t01,resolution,7669969796313,10666013,11,sensor,SENSOR_RELEASE,26,26,planned_ns=7669932426242 jitter_ns=37370071 skipped=0
+179646462610108954-CP1-resolution-t01,resolution,7669969796313,10666013,11,sensor,SENSOR_START,26,26,
+179646462610108954-CP1-resolution-t01,resolution,7669969839179,10666013,11,sensor,SENSOR_END,26,26,
+179646462610108954-CP1-resolution-t01,resolution,7669969878881,10666013,9,filter,SAMPLE_INVALID,26,26,moisture_bp=1774 temp_centi=3183 humidity_bp=4447 flags=24 high_evaporation=1 last_valid=7669255283369
+179646462610108954-CP1-resolution-t01,resolution,7669969878881,10666013,9,filter,FILTER_PUBLISH,26,26,moisture_bp=1774 temp_centi=3183 humidity_bp=4447 flags=24 high_evaporation=1 last_valid=7669255283369
+179646462610108954-CP1-resolution-t01,resolution,7670081473835,10666013,11,sensor,SENSOR_RELEASE,27,27,planned_ns=7670032426242 jitter_ns=49047593 skipped=0
+179646462610108954-CP1-resolution-t01,resolution,7670081473835,10666013,11,sensor,SENSOR_START,27,27,
+179646462610108954-CP1-resolution-t01,resolution,7670081516922,10666013,11,sensor,SENSOR_END,27,27,
+179646462610108954-CP1-resolution-t01,resolution,7670081556562,10666013,9,filter,SAMPLE_INVALID,27,27,moisture_bp=1774 temp_centi=3163 humidity_bp=4472 flags=24 high_evaporation=1 last_valid=7669255283369
+179646462610108954-CP1-resolution-t01,resolution,7670081556562,10666013,9,filter,FILTER_PUBLISH,27,27,moisture_bp=1774 temp_centi=3163 humidity_bp=4472 flags=24 high_evaporation=1 last_valid=7669255283369
+179646462610108954-CP1-resolution-t01,resolution,7670135778665,10666013,11,sensor,SENSOR_RELEASE,28,28,planned_ns=7670132426242 jitter_ns=3352423 skipped=0
+179646462610108954-CP1-resolution-t01,resolution,7670135778665,10666013,11,sensor,SENSOR_START,28,28,
+179646462610108954-CP1-resolution-t01,resolution,7670135804483,10666013,11,sensor,SENSOR_END,28,28,
+179646462610108954-CP1-resolution-t01,resolution,7670135778665,10666013,9,filter,SENSOR_RESTORED,28,28,
+179646462610108954-CP1-resolution-t01,resolution,7670135825414,10666013,9,filter,SAMPLE_VALID,28,28,moisture_bp=1681 temp_centi=3216 humidity_bp=4541 flags=1 high_evaporation=1 last_valid=7670135778665
+179646462610108954-CP1-resolution-t01,resolution,7670135825414,10666013,9,filter,FILTER_PUBLISH,28,28,moisture_bp=1681 temp_centi=3216 humidity_bp=4541 flags=1 high_evaporation=1 last_valid=7670135778665
+179646462610108954-CP1-resolution-t01,resolution,7670243162968,10666013,11,sensor,SENSOR_RELEASE,29,29,planned_ns=7670232426242 jitter_ns=10736726 skipped=0
+179646462610108954-CP1-resolution-t01,resolution,7670243162968,10666013,11,sensor,SENSOR_START,29,29,
+179646462610108954-CP1-resolution-t01,resolution,7670243181994,10666013,11,sensor,SENSOR_END,29,29,
+179646462610108954-CP1-resolution-t01,resolution,7670243284442,10666013,9,filter,SAMPLE_VALID,29,29,moisture_bp=1656 temp_centi=3211 humidity_bp=4574 flags=1 high_evaporation=1 last_valid=7670243162968
+179646462610108954-CP1-resolution-t01,resolution,7670243284442,10666013,9,filter,FILTER_PUBLISH,29,29,moisture_bp=1656 temp_centi=3211 humidity_bp=4574 flags=1 high_evaporation=1 last_valid=7670243162968
+179646462610108954-CP1-resolution-t01,resolution,7670364252116,10666013,11,sensor,SENSOR_RELEASE,30,30,planned_ns=7670332426242 jitter_ns=31825874 skipped=0
+179646462610108954-CP1-resolution-t01,resolution,7670364252116,10666013,11,sensor,SENSOR_START,30,30,
+179646462610108954-CP1-resolution-t01,resolution,7670364277067,10666013,11,sensor,SENSOR_END,30,30,
+179646462610108954-CP1-resolution-t01,resolution,7670364298340,10666013,9,filter,SAMPLE_VALID,30,30,moisture_bp=1681 temp_centi=2488 humidity_bp=6081 flags=3 high_evaporation=0 last_valid=7670364252116
+179646462610108954-CP1-resolution-t01,resolution,7670364298340,10666013,9,filter,FILTER_PUBLISH,30,30,moisture_bp=1681 temp_centi=2488 humidity_bp=6081 flags=3 high_evaporation=0 last_valid=7670364252116
+179646462610108954-CP1-resolution-t01,resolution,7670464525325,10666013,11,sensor,SENSOR_RELEASE,31,31,planned_ns=7670432426242 jitter_ns=32099083 skipped=0
+179646462610108954-CP1-resolution-t01,resolution,7670464525325,10666013,11,sensor,SENSOR_START,31,31,
+179646462610108954-CP1-resolution-t01,resolution,7670464551299,10666013,11,sensor,SENSOR_END,31,31,
+179646462610108954-CP1-resolution-t01,resolution,7670464610807,10666013,9,filter,ANOMALY_PULSE,31,31,flags=4 rc=0
+179646462610108954-CP1-resolution-t01,resolution,7670464572328,10666013,9,filter,SAMPLE_INVALID,31,31,moisture_bp=1681 temp_centi=2481 humidity_bp=5899 flags=4 high_evaporation=0 last_valid=7670364252116
+179646462610108954-CP1-resolution-t01,resolution,7670464572328,10666013,9,filter,FILTER_PUBLISH,31,31,moisture_bp=1681 temp_centi=2481 humidity_bp=5899 flags=4 high_evaporation=0 last_valid=7670364252116
+179646462610108954-CP1-resolution-t01,resolution,7670541593487,10666013,11,sensor,SENSOR_RELEASE,32,32,planned_ns=7670532426242 jitter_ns=9167245 skipped=0
+179646462610108954-CP1-resolution-t01,resolution,7670541593487,10666013,11,sensor,SENSOR_START,32,32,
+179646462610108954-CP1-resolution-t01,resolution,7670541621326,10666013,11,sensor,SENSOR_END,32,32,
+179646462610108954-CP1-resolution-t01,resolution,7670541642448,10666013,9,filter,SAMPLE_VALID,32,32,moisture_bp=1660 temp_centi=2456 humidity_bp=6014 flags=3 high_evaporation=0 last_valid=7670541593487
+179646462610108954-CP1-resolution-t01,resolution,7670541642448,10666013,9,filter,FILTER_PUBLISH,32,32,moisture_bp=1660 temp_centi=2456 humidity_bp=6014 flags=3 high_evaporation=0 last_valid=7670541593487
+179646462610108954-CP1-resolution-t01,resolution,7670660944391,10666013,11,sensor,SENSOR_RELEASE,33,33,planned_ns=7670632426242 jitter_ns=28518149 skipped=0
+179646462610108954-CP1-resolution-t01,resolution,7670660944391,10666013,11,sensor,SENSOR_START,33,33,
+179646462610108954-CP1-resolution-t01,resolution,7670660968511,10666013,11,sensor,SENSOR_END,33,33,
+179646462610108954-CP1-resolution-t01,resolution,7670660989742,10666013,9,filter,SAMPLE_VALID,33,33,moisture_bp=1686 temp_centi=2429 humidity_bp=5917 flags=3 high_evaporation=0 last_valid=7670660944391
+179646462610108954-CP1-resolution-t01,resolution,7670660989742,10666013,9,filter,FILTER_PUBLISH,33,33,moisture_bp=1686 temp_centi=2429 humidity_bp=5917 flags=3 high_evaporation=0 last_valid=7670660944391
+179646462610108954-CP1-resolution-t01,resolution,7670738647302,10666013,11,sensor,SENSOR_RELEASE,34,34,planned_ns=7670732426242 jitter_ns=6221060 skipped=0
+179646462610108954-CP1-resolution-t01,resolution,7670738647302,10666013,11,sensor,SENSOR_START,34,34,
+179646462610108954-CP1-resolution-t01,resolution,7670738673543,10666013,11,sensor,SENSOR_END,34,34,
+179646462610108954-CP1-resolution-t01,resolution,7670738695958,10666013,9,filter,SAMPLE_VALID,34,34,moisture_bp=1660 temp_centi=2430 humidity_bp=6097 flags=3 high_evaporation=0 last_valid=7670738647302
+179646462610108954-CP1-resolution-t01,resolution,7670738695958,10666013,9,filter,FILTER_PUBLISH,34,34,moisture_bp=1660 temp_centi=2430 humidity_bp=6097 flags=3 high_evaporation=0 last_valid=7670738647302
+179646462610108954-CP1-resolution-t01,resolution,7670849374525,10666013,11,sensor,SENSOR_RELEASE,35,35,planned_ns=7670832426242 jitter_ns=16948283 skipped=0
+179646462610108954-CP1-resolution-t01,resolution,7670849374525,10666013,11,sensor,SENSOR_START,35,35,
+179646462610108954-CP1-resolution-t01,resolution,7670849398271,10666013,11,sensor,SENSOR_END,35,35,
+179646462610108954-CP1-resolution-t01,resolution,7670849419619,10666013,9,filter,SAMPLE_VALID,35,35,moisture_bp=1686 temp_centi=3180 humidity_bp=4386 flags=3 high_evaporation=1 last_valid=7670849374525
+179646462610108954-CP1-resolution-t01,resolution,7670849419619,10666013,9,filter,FILTER_PUBLISH,35,35,moisture_bp=1686 temp_centi=3180 humidity_bp=4386 flags=3 high_evaporation=1 last_valid=7670849374525
+179646462610108954-CP1-resolution-t01,resolution,7670958065542,10666013,11,sensor,SENSOR_RELEASE,36,36,planned_ns=7670932426242 jitter_ns=25639300 skipped=0
+179646462610108954-CP1-resolution-t01,resolution,7670958065542,10666013,11,sensor,SENSOR_START,36,36,
+179646462610108954-CP1-resolution-t01,resolution,7670958089269,10666013,11,sensor,SENSOR_END,36,36,
+179646462610108954-CP1-resolution-t01,resolution,7670958111202,10666013,9,filter,SAMPLE_VALID,36,36,moisture_bp=1712 temp_centi=3247 humidity_bp=4630 flags=3 high_evaporation=1 last_valid=7670958065542
+179646462610108954-CP1-resolution-t01,resolution,7670958111202,10666013,9,filter,FILTER_PUBLISH,36,36,moisture_bp=1712 temp_centi=3247 humidity_bp=4630 flags=3 high_evaporation=1 last_valid=7670958065542
+179646462610108954-CP1-resolution-t01,resolution,7671069218369,10666013,11,sensor,SENSOR_RELEASE,37,37,planned_ns=7671032426242 jitter_ns=36792127 skipped=0
+179646462610108954-CP1-resolution-t01,resolution,7671069218369,10666013,11,sensor,SENSOR_START,37,37,
+179646462610108954-CP1-resolution-t01,resolution,7671069237415,10666013,11,sensor,SENSOR_END,37,37,
+179646462610108954-CP1-resolution-t01,resolution,7671069254620,10666013,9,filter,SAMPLE_VALID,37,37,moisture_bp=1712 temp_centi=3161 humidity_bp=4530 flags=3 high_evaporation=1 last_valid=7671069218369
+179646462610108954-CP1-resolution-t01,resolution,7671069254620,10666013,9,filter,FILTER_PUBLISH,37,37,moisture_bp=1712 temp_centi=3161 humidity_bp=4530 flags=3 high_evaporation=1 last_valid=7671069218369
+179646462610108954-CP1-resolution-t01,resolution,7671174825160,10666013,11,sensor,SENSOR_RELEASE,38,38,planned_ns=7671132426242 jitter_ns=42398918 skipped=0
+179646462610108954-CP1-resolution-t01,resolution,7671174825160,10666013,11,sensor,SENSOR_START,38,38,
+179646462610108954-CP1-resolution-t01,resolution,7671174848915,10666013,11,sensor,SENSOR_END,38,38,
+179646462610108954-CP1-resolution-t01,resolution,7671174870195,10666013,9,filter,SAMPLE_VALID,38,38,moisture_bp=1712 temp_centi=3236 humidity_bp=4458 flags=3 high_evaporation=1 last_valid=7671174825160
+179646462610108954-CP1-resolution-t01,resolution,7671174870195,10666013,9,filter,FILTER_PUBLISH,38,38,moisture_bp=1712 temp_centi=3236 humidity_bp=4458 flags=3 high_evaporation=1 last_valid=7671174825160
+179646462610108954-CP1-resolution-t01,resolution,7671248132965,10666013,11,sensor,SENSOR_RELEASE,39,39,planned_ns=7671232426242 jitter_ns=15706723 skipped=0
+179646462610108954-CP1-resolution-t01,resolution,7671248132965,10666013,11,sensor,SENSOR_START,39,39,
+179646462610108954-CP1-resolution-t01,resolution,7671248178376,10666013,11,sensor,SENSOR_END,39,39,
+179646462610108954-CP1-resolution-t01,resolution,7671248217340,10666013,9,filter,SAMPLE_VALID,39,39,moisture_bp=1650 temp_centi=3166 humidity_bp=4592 flags=3 high_evaporation=1 last_valid=7671248132965
+179646462610108954-CP1-resolution-t01,resolution,7671248217340,10666013,9,filter,FILTER_PUBLISH,39,39,moisture_bp=1650 temp_centi=3166 humidity_bp=4592 flags=3 high_evaporation=1 last_valid=7671248132965
+179646462610108954-CP1-resolution-t01,resolution,7671343429117,10666013,11,sensor,SENSOR_RELEASE,40,40,planned_ns=7671332426242 jitter_ns=11002875 skipped=0
+179646462610108954-CP1-resolution-t01,resolution,7671343429117,10666013,11,sensor,SENSOR_START,40,40,
+179646462610108954-CP1-resolution-t01,resolution,7671343475106,10666013,11,sensor,SENSOR_END,40,40,
+179646462610108954-CP1-resolution-t01,resolution,7671343514949,10666013,9,filter,SAMPLE_VALID,40,40,moisture_bp=1674 temp_centi=2495 humidity_bp=5989 flags=3 high_evaporation=0 last_valid=7671343429117
+179646462610108954-CP1-resolution-t01,resolution,7671343514949,10666013,9,filter,FILTER_PUBLISH,40,40,moisture_bp=1674 temp_centi=2495 humidity_bp=5989 flags=3 high_evaporation=0 last_valid=7671343429117
+179646462610108954-CP1-resolution-t01,resolution,7671452607099,10666013,11,sensor,SENSOR_RELEASE,41,41,planned_ns=7671432426242 jitter_ns=20180857 skipped=0
+179646462610108954-CP1-resolution-t01,resolution,7671452607099,10666013,11,sensor,SENSOR_START,41,41,
+179646462610108954-CP1-resolution-t01,resolution,7671452630683,10666013,11,sensor,SENSOR_END,41,41,
+179646462610108954-CP1-resolution-t01,resolution,7671452651794,10666013,9,filter,SAMPLE_VALID,41,41,moisture_bp=1674 temp_centi=2441 humidity_bp=6107 flags=3 high_evaporation=0 last_valid=7671452607099
+179646462610108954-CP1-resolution-t01,resolution,7671452651794,10666013,9,filter,FILTER_PUBLISH,41,41,moisture_bp=1674 temp_centi=2441 humidity_bp=6107 flags=3 high_evaporation=0 last_valid=7671452607099
+179646462610108954-CP1-resolution-t01,resolution,7671563228809,10666013,11,sensor,SENSOR_RELEASE,42,42,planned_ns=7671532426242 jitter_ns=30802567 skipped=0
+179646462610108954-CP1-resolution-t01,resolution,7671563228809,10666013,11,sensor,SENSOR_START,42,42,
+179646462610108954-CP1-resolution-t01,resolution,7671563252024,10666013,11,sensor,SENSOR_END,42,42,
+179646462610108954-CP1-resolution-t01,resolution,7671563273070,10666013,9,filter,SAMPLE_VALID,42,42,moisture_bp=1727 temp_centi=2423 humidity_bp=6073 flags=3 high_evaporation=0 last_valid=7671563228809
+179646462610108954-CP1-resolution-t01,resolution,7671563273070,10666013,9,filter,FILTER_PUBLISH,42,42,moisture_bp=1727 temp_centi=2423 humidity_bp=6073 flags=3 high_evaporation=0 last_valid=7671563228809
+179646462610108954-CP1-resolution-t01,resolution,7671633838922,10666013,11,sensor,SENSOR_RELEASE,43,43,planned_ns=7671632426242 jitter_ns=1412680 skipped=0
+179646462610108954-CP1-resolution-t01,resolution,7671633838922,10666013,11,sensor,SENSOR_START,43,43,
+179646462610108954-CP1-resolution-t01,resolution,7671633966154,10666013,11,sensor,SENSOR_END,43,43,
+179646462610108954-CP1-resolution-t01,resolution,7671633987631,10666013,9,filter,SAMPLE_VALID,43,43,moisture_bp=1727 temp_centi=2456 humidity_bp=6089 flags=3 high_evaporation=0 last_valid=7671633838922
+179646462610108954-CP1-resolution-t01,resolution,7671633987631,10666013,9,filter,FILTER_PUBLISH,43,43,moisture_bp=1727 temp_centi=2456 humidity_bp=6089 flags=3 high_evaporation=0 last_valid=7671633838922
+179646462610108954-CP1-resolution-t01,resolution,7671732940069,10666013,11,sensor,SENSOR_RELEASE,44,44,planned_ns=7671732426242 jitter_ns=513827 skipped=0
+179646462610108954-CP1-resolution-t01,resolution,7671732940069,10666013,11,sensor,SENSOR_START,44,44,
+179646462610108954-CP1-resolution-t01,resolution,7671732970017,10666013,11,sensor,SENSOR_END,44,44,
+179646462610108954-CP1-resolution-t01,resolution,7671732991967,10666013,9,filter,SAMPLE_VALID,44,44,moisture_bp=1635 temp_centi=2448 humidity_bp=6023 flags=3 high_evaporation=0 last_valid=7671732940069
+179646462610108954-CP1-resolution-t01,resolution,7671732991967,10666013,9,filter,FILTER_PUBLISH,44,44,moisture_bp=1635 temp_centi=2448 humidity_bp=6023 flags=3 high_evaporation=0 last_valid=7671732940069
+179646462610108954-CP1-resolution-t01,resolution,7671836070702,10666013,11,sensor,SENSOR_RELEASE,45,45,planned_ns=7671832426242 jitter_ns=3644460 skipped=0
+179646462610108954-CP1-resolution-t01,resolution,7671836070702,10666013,11,sensor,SENSOR_START,45,45,
+179646462610108954-CP1-resolution-t01,resolution,7671836095664,10666013,11,sensor,SENSOR_END,45,45,
+179646462610108954-CP1-resolution-t01,resolution,7671836116684,10666013,9,filter,SAMPLE_VALID,45,45,moisture_bp=1635 temp_centi=3218 humidity_bp=4463 flags=3 high_evaporation=1 last_valid=7671836070702
+179646462610108954-CP1-resolution-t01,resolution,7671836116684,10666013,9,filter,FILTER_PUBLISH,45,45,moisture_bp=1635 temp_centi=3218 humidity_bp=4463 flags=3 high_evaporation=1 last_valid=7671836070702
+179646462610108954-CP1-resolution-t01,resolution,7671947855781,10666013,11,sensor,SENSOR_RELEASE,46,46,planned_ns=7671932426242 jitter_ns=15429539 skipped=0
+179646462610108954-CP1-resolution-t01,resolution,7671947855781,10666013,11,sensor,SENSOR_START,46,46,
+179646462610108954-CP1-resolution-t01,resolution,7671947879991,10666013,11,sensor,SENSOR_END,46,46,
+179646462610108954-CP1-resolution-t01,resolution,7671947901190,10666013,9,filter,SAMPLE_VALID,46,46,moisture_bp=1636 temp_centi=3212 humidity_bp=4505 flags=3 high_evaporation=1 last_valid=7671947855781
+179646462610108954-CP1-resolution-t01,resolution,7671947901190,10666013,9,filter,FILTER_PUBLISH,46,46,moisture_bp=1636 temp_centi=3212 humidity_bp=4505 flags=3 high_evaporation=1 last_valid=7671947855781
+179646462610108954-CP1-resolution-t01,resolution,7672040518464,10666013,11,sensor,SENSOR_RELEASE,47,47,planned_ns=7672032426242 jitter_ns=8092222 skipped=0
+179646462610108954-CP1-resolution-t01,resolution,7672040518464,10666013,11,sensor,SENSOR_START,47,47,
+179646462610108954-CP1-resolution-t01,resolution,7672040564391,10666013,11,sensor,SENSOR_END,47,47,
+179646462610108954-CP1-resolution-t01,resolution,7672040603341,10666013,9,filter,SAMPLE_VALID,47,47,moisture_bp=1647 temp_centi=3170 humidity_bp=4595 flags=3 high_evaporation=1 last_valid=7672040518464
+179646462610108954-CP1-resolution-t01,resolution,7672040603341,10666013,9,filter,FILTER_PUBLISH,47,47,moisture_bp=1647 temp_centi=3170 humidity_bp=4595 flags=3 high_evaporation=1 last_valid=7672040518464
+179646462610108954-CP1-resolution-t01,resolution,7672165361475,10666013,11,sensor,SENSOR_RELEASE,48,48,planned_ns=7672132426242 jitter_ns=32935233 skipped=0
+179646462610108954-CP1-resolution-t01,resolution,7672165361475,10666013,11,sensor,SENSOR_START,48,48,
+179646462610108954-CP1-resolution-t01,resolution,7672165385915,10666013,11,sensor,SENSOR_END,48,48,
+179646462610108954-CP1-resolution-t01,resolution,7672165407274,10666013,9,filter,SAMPLE_VALID,48,48,moisture_bp=1698 temp_centi=3180 humidity_bp=4407 flags=3 high_evaporation=1 last_valid=7672165361475
+179646462610108954-CP1-resolution-t01,resolution,7672165407274,10666013,9,filter,FILTER_PUBLISH,48,48,moisture_bp=1698 temp_centi=3180 humidity_bp=4407 flags=3 high_evaporation=1 last_valid=7672165361475
+179646462610108954-CP1-resolution-t01,resolution,7672275393001,10666013,11,sensor,SENSOR_RELEASE,49,49,planned_ns=7672232426242 jitter_ns=42966759 skipped=0
+179646462610108954-CP1-resolution-t01,resolution,7672275393001,10666013,11,sensor,SENSOR_START,49,49,
+179646462610108954-CP1-resolution-t01,resolution,7672275434647,10666013,11,sensor,SENSOR_END,49,49,
+179646462610108954-CP1-resolution-t01,resolution,7672275473735,10666013,9,filter,SAMPLE_VALID,49,49,moisture_bp=1698 temp_centi=3250 humidity_bp=4499 flags=3 high_evaporation=1 last_valid=7672275393001
+179646462610108954-CP1-resolution-t01,resolution,7672275473735,10666013,9,filter,FILTER_PUBLISH,49,49,moisture_bp=1698 temp_centi=3250 humidity_bp=4499 flags=3 high_evaporation=1 last_valid=7672275393001
+179646462610108954-CP1-resolution-t01,resolution,7672345048794,10666013,11,sensor,SENSOR_RELEASE,50,50,planned_ns=7672332426242 jitter_ns=12622552 skipped=0
+179646462610108954-CP1-resolution-t01,resolution,7672345048794,10666013,11,sensor,SENSOR_START,50,50,
+179646462610108954-CP1-resolution-t01,resolution,7672345075486,10666013,11,sensor,SENSOR_END,50,50,
+179646462610108954-CP1-resolution-t01,resolution,7672345097168,10666013,9,filter,SAMPLE_VALID,50,50,moisture_bp=1739 temp_centi=2440 humidity_bp=6133 flags=3 high_evaporation=0 last_valid=7672345048794
+179646462610108954-CP1-resolution-t01,resolution,7672345097168,10666013,9,filter,FILTER_PUBLISH,50,50,moisture_bp=1739 temp_centi=2440 humidity_bp=6133 flags=3 high_evaporation=0 last_valid=7672345048794
+179646462610108954-CP1-resolution-t01,resolution,7672441781897,10666013,11,sensor,SENSOR_RELEASE,51,51,planned_ns=7672432426242 jitter_ns=9355655 skipped=0
+179646462610108954-CP1-resolution-t01,resolution,7672441781897,10666013,11,sensor,SENSOR_START,51,51,
+179646462610108954-CP1-resolution-t01,resolution,7672441802805,10666013,11,sensor,SENSOR_END,51,51,
+179646462610108954-CP1-resolution-t01,resolution,7672441815456,10666013,9,filter,SAMPLE_VALID,51,51,moisture_bp=1739 temp_centi=2422 humidity_bp=6036 flags=3 high_evaporation=0 last_valid=7672441781897
+179646462610108954-CP1-resolution-t01,resolution,7672441815456,10666013,9,filter,FILTER_PUBLISH,51,51,moisture_bp=1739 temp_centi=2422 humidity_bp=6036 flags=3 high_evaporation=0 last_valid=7672441781897
+179646462610108954-CP1-resolution-t01,resolution,7672551978605,10666013,11,sensor,SENSOR_RELEASE,52,52,planned_ns=7672532426242 jitter_ns=19552363 skipped=0
+179646462610108954-CP1-resolution-t01,resolution,7672551978605,10666013,11,sensor,SENSOR_START,52,52,
+179646462610108954-CP1-resolution-t01,resolution,7672552001846,10666013,11,sensor,SENSOR_END,52,52,
+179646462610108954-CP1-resolution-t01,resolution,7672552022953,10666013,9,filter,SAMPLE_VALID,52,52,moisture_bp=1709 temp_centi=2485 humidity_bp=6110 flags=3 high_evaporation=0 last_valid=7672551978605
+179646462610108954-CP1-resolution-t01,resolution,7672552022953,10666013,9,filter,FILTER_PUBLISH,52,52,moisture_bp=1709 temp_centi=2485 humidity_bp=6110 flags=3 high_evaporation=0 last_valid=7672551978605
+179646462610108954-CP1-resolution-t01,resolution,7672644279047,10666013,11,sensor,SENSOR_RELEASE,53,53,planned_ns=7672632426242 jitter_ns=11852805 skipped=0
+179646462610108954-CP1-resolution-t01,resolution,7672644279047,10666013,11,sensor,SENSOR_START,53,53,
+179646462610108954-CP1-resolution-t01,resolution,7672644302167,10666013,11,sensor,SENSOR_END,53,53,
+179646462610108954-CP1-resolution-t01,resolution,7672644323456,10666013,9,filter,SAMPLE_VALID,53,53,moisture_bp=1709 temp_centi=2474 humidity_bp=5893 flags=3 high_evaporation=0 last_valid=7672644279047
+179646462610108954-CP1-resolution-t01,resolution,7672644323456,10666013,9,filter,FILTER_PUBLISH,53,53,moisture_bp=1709 temp_centi=2474 humidity_bp=5893 flags=3 high_evaporation=0 last_valid=7672644279047
+179646462610108954-CP1-resolution-t01,resolution,7672769742406,10666013,11,sensor,SENSOR_RELEASE,54,54,planned_ns=7672732426242 jitter_ns=37316164 skipped=0
+179646462610108954-CP1-resolution-t01,resolution,7672769742406,10666013,11,sensor,SENSOR_START,54,54,
+179646462610108954-CP1-resolution-t01,resolution,7672769766888,10666013,11,sensor,SENSOR_END,54,54,
+179646462610108954-CP1-resolution-t01,resolution,7672769788272,10666013,9,filter,SAMPLE_VALID,54,54,moisture_bp=1724 temp_centi=2420 humidity_bp=6024 flags=3 high_evaporation=0 last_valid=7672769742406
+179646462610108954-CP1-resolution-t01,resolution,7672769788272,10666013,9,filter,FILTER_PUBLISH,54,54,moisture_bp=1724 temp_centi=2420 humidity_bp=6024 flags=3 high_evaporation=0 last_valid=7672769742406
+179646462610108954-CP1-resolution-t01,resolution,7672879395369,10666013,11,sensor,SENSOR_RELEASE,55,55,planned_ns=7672832426242 jitter_ns=46969127 skipped=0
+179646462610108954-CP1-resolution-t01,resolution,7672879395369,10666013,11,sensor,SENSOR_START,55,55,
+179646462610108954-CP1-resolution-t01,resolution,7672879420135,10666013,11,sensor,SENSOR_END,55,55,
+179646462610108954-CP1-resolution-t01,resolution,7672879441549,10666013,9,filter,SAMPLE_VALID,55,55,moisture_bp=1749 temp_centi=3192 humidity_bp=4485 flags=3 high_evaporation=1 last_valid=7672879395369
+179646462610108954-CP1-resolution-t01,resolution,7672879441549,10666013,9,filter,FILTER_PUBLISH,55,55,moisture_bp=1749 temp_centi=3192 humidity_bp=4485 flags=3 high_evaporation=1 last_valid=7672879395369
+179646462610108954-CP1-resolution-t01,resolution,7672948436819,10666013,11,sensor,SENSOR_RELEASE,56,56,planned_ns=7672932426242 jitter_ns=16010577 skipped=0
+179646462610108954-CP1-resolution-t01,resolution,7672948436819,10666013,11,sensor,SENSOR_START,56,56,
+179646462610108954-CP1-resolution-t01,resolution,7672948462485,10666013,11,sensor,SENSOR_END,56,56,
+179646462610108954-CP1-resolution-t01,resolution,7672949167799,10666013,9,filter,SAMPLE_VALID,56,56,moisture_bp=1724 temp_centi=3160 humidity_bp=4469 flags=3 high_evaporation=1 last_valid=7672948436819
+179646462610108954-CP1-resolution-t01,resolution,7672949167799,10666013,9,filter,FILTER_PUBLISH,56,56,moisture_bp=1724 temp_centi=3160 humidity_bp=4469 flags=3 high_evaporation=1 last_valid=7672948436819
+179646462610108954-CP1-resolution-t01,resolution,7673048681397,10666013,11,sensor,SENSOR_RELEASE,57,57,planned_ns=7673032426242 jitter_ns=16255155 skipped=0
+179646462610108954-CP1-resolution-t01,resolution,7673048681397,10666013,11,sensor,SENSOR_START,57,57,
+179646462610108954-CP1-resolution-t01,resolution,7673048727496,10666013,11,sensor,SENSOR_END,57,57,
+179646462610108954-CP1-resolution-t01,resolution,7673048767985,10666013,9,filter,SAMPLE_VALID,57,57,moisture_bp=1691 temp_centi=3229 humidity_bp=4544 flags=3 high_evaporation=1 last_valid=7673048681397
+179646462610108954-CP1-resolution-t01,resolution,7673048767985,10666013,9,filter,FILTER_PUBLISH,57,57,moisture_bp=1691 temp_centi=3229 humidity_bp=4544 flags=3 high_evaporation=1 last_valid=7673048681397
+179646462610108954-CP1-resolution-t01,resolution,7673156322550,10666013,11,sensor,SENSOR_RELEASE,58,58,planned_ns=7673132426242 jitter_ns=23896308 skipped=0
+179646462610108954-CP1-resolution-t01,resolution,7673156322550,10666013,11,sensor,SENSOR_START,58,58,
+179646462610108954-CP1-resolution-t01,resolution,7673156365197,10666013,11,sensor,SENSOR_END,58,58,
+179646462610108954-CP1-resolution-t01,resolution,7673156404213,10666013,9,filter,SAMPLE_VALID,58,58,moisture_bp=1682 temp_centi=3229 humidity_bp=4566 flags=3 high_evaporation=1 last_valid=7673156322550
+179646462610108954-CP1-resolution-t01,resolution,7673156404213,10666013,9,filter,FILTER_PUBLISH,58,58,moisture_bp=1682 temp_centi=3229 humidity_bp=4566 flags=3 high_evaporation=1 last_valid=7673156322550
+179646462610108954-CP1-resolution-t01,resolution,7673264386329,10666013,11,sensor,SENSOR_RELEASE,59,59,planned_ns=7673232426242 jitter_ns=31960087 skipped=0
+179646462610108954-CP1-resolution-t01,resolution,7673264386329,10666013,11,sensor,SENSOR_START,59,59,
+179646462610108954-CP1-resolution-t01,resolution,7673264428405,10666013,11,sensor,SENSOR_END,59,59,
+179646462610108954-CP1-resolution-t01,resolution,7673264468382,10666013,9,filter,SAMPLE_VALID,59,59,moisture_bp=1663 temp_centi=3161 humidity_bp=4385 flags=3 high_evaporation=1 last_valid=7673264386329
+179646462610108954-CP1-resolution-t01,resolution,7673264468382,10666013,9,filter,FILTER_PUBLISH,59,59,moisture_bp=1663 temp_centi=3161 humidity_bp=4385 flags=3 high_evaporation=1 last_valid=7673264386329
+179646462610108954-CP1-resolution-t01,resolution,7673374913348,10666013,11,sensor,SENSOR_RELEASE,60,60,planned_ns=7673332426242 jitter_ns=42487106 skipped=0
+179646462610108954-CP1-resolution-t01,resolution,7673374913348,10666013,11,sensor,SENSOR_START,60,60,
+179646462610108954-CP1-resolution-t01,resolution,7673374937246,10666013,11,sensor,SENSOR_END,60,60,
+179646462610108954-CP1-resolution-t01,resolution,7673374958273,10666013,9,filter,SAMPLE_VALID,60,60,moisture_bp=1663 temp_centi=2463 humidity_bp=5977 flags=3 high_evaporation=0 last_valid=7673374913348
+179646462610108954-CP1-resolution-t01,resolution,7673374958273,10666013,9,filter,FILTER_PUBLISH,60,60,moisture_bp=1663 temp_centi=2463 humidity_bp=5977 flags=3 high_evaporation=0 last_valid=7673374913348

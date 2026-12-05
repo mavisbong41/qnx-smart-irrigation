@@ -1,0 +1,152 @@
+{
+  "scope": "Real trace parsing and state/priority presence; not System Profiler visual review or safety acceptance",
+  "checks": [
+    {
+      "mode": "baseline",
+      "trace_sha256": "466bf743af6db3feac7c1ed84b4e18132113ed5b3c9944f94236d7d861fe72ed",
+      "traceprinter_exit": 0,
+      "stderr": "",
+      "actor_running_cpus": [
+        0
+      ],
+      "event_counts": {
+        "server:THRECEIVE:priority=42": 5,
+        "audit:THSEM:priority=10": 10,
+        "client:THREADY:priority=40": 12,
+        "stress:THREADY:priority=20": 23,
+        "client:THRUNNING:priority=40": 12,
+        "client:THSEM:priority=40": 4,
+        "stress:THRUNNING:priority=20": 23,
+        "stress:THSEM:priority=20": 4,
+        "audit:THRUNNING:priority=10": 26,
+        "audit:THNANOSLEEP:priority=10": 4,
+        "audit:THREADY:priority=10": 23,
+        "client:THREPLY:priority=40": 6,
+        "server:THRUNNING:priority=40": 17,
+        "server:THREADY:priority=40": 13,
+        "server:THMUTEX:priority=40": 12,
+        "server:THRUNNING:priority=42": 7,
+        "server:THRUNNING:priority=15": 6,
+        "server:THRECEIVE:priority=15": 6,
+        "server:THREADY:priority=15": 3,
+        "server:THMUTEX:priority=42": 3,
+        "server:THREADY:priority=42": 3,
+        "client:THDEAD:priority=40": 1,
+        "server:THRECEIVE:priority=40": 1
+      },
+      "verdict": "PASS"
+    },
+    {
+      "mode": "pi_only",
+      "trace_sha256": "43f34ad84938b8acad6ef439ac94fe7e9f7c7e6d9dfb328c9c762f066386836c",
+      "traceprinter_exit": 0,
+      "stderr": "",
+      "actor_running_cpus": [
+        0
+      ],
+      "event_counts": {
+        "audit:THREADY:priority=10": 14,
+        "server:THRECEIVE:priority=42": 5,
+        "client:THREADY:priority=40": 12,
+        "stress:THREADY:priority=20": 11,
+        "client:THRUNNING:priority=40": 12,
+        "client:THSEM:priority=40": 4,
+        "stress:THRUNNING:priority=20": 8,
+        "stress:THSEM:priority=20": 4,
+        "audit:THRUNNING:priority=10": 12,
+        "audit:THNANOSLEEP:priority=10": 4,
+        "client:THREPLY:priority=40": 6,
+        "server:THRUNNING:priority=40": 12,
+        "server:THREADY:priority=40": 10,
+        "audit:THREADY:priority=40": 19,
+        "server:THMUTEX:priority=40": 7,
+        "audit:THRUNNING:priority=40": 19,
+        "audit:THSEM:priority=40": 5,
+        "audit:THSEM:priority=10": 4,
+        "server:THRUNNING:priority=42": 7,
+        "server:THMUTEX:priority=42": 3,
+        "server:THREADY:priority=42": 3,
+        "server:THRUNNING:priority=15": 6,
+        "server:THRECEIVE:priority=15": 6,
+        "server:THREADY:priority=15": 3,
+        "client:THDEAD:priority=40": 1,
+        "server:THRECEIVE:priority=40": 1
+      },
+      "verdict": "PASS"
+    },
+    {
+      "mode": "ipc_only",
+      "trace_sha256": "65c17bc4009b8e044cead6d695136c60f817d8055b777fda7db524aaaaf8e8dd",
+      "traceprinter_exit": 0,
+      "stderr": "",
+      "actor_running_cpus": [
+        0
+      ],
+      "event_counts": {
+        "audit:THREADY:priority=10": 20,
+        "server:THRECEIVE:priority=42": 9,
+        "client:THREADY:priority=40": 13,
+        "stress:THREADY:priority=20": 24,
+        "client:THRUNNING:priority=40": 13,
+        "client:THSEM:priority=40": 4,
+        "stress:THRUNNING:priority=20": 24,
+        "stress:THSEM:priority=20": 4,
+        "audit:THRUNNING:priority=10": 20,
+        "audit:THNANOSLEEP:priority=10": 4,
+        "server:THRUNNING:priority=42": 16,
+        "server:THMUTEX:priority=42": 7,
+        "server:THREADY:priority=42": 8,
+        "client:THREPLY:priority=40": 6,
+        "server:THRUNNING:priority=40": 16,
+        "server:THREADY:priority=40": 12,
+        "server:THMUTEX:priority=40": 11,
+        "audit:THSEM:priority=10": 9,
+        "server:THRUNNING:priority=15": 6,
+        "server:THRECEIVE:priority=15": 6,
+        "server:THREADY:priority=15": 3,
+        "client:THDEAD:priority=40": 1,
+        "server:THRECEIVE:priority=40": 1
+      },
+      "verdict": "PASS"
+    },
+    {
+      "mode": "resolution",
+      "trace_sha256": "f4bc1abfc6f6af5ee2ada7e23df3dcbfb89ceb5d3c4303835d96d4ed4fa9f410",
+      "traceprinter_exit": 0,
+      "stderr": "",
+      "actor_running_cpus": [
+        0
+      ],
+      "event_counts": {
+        "server:THRECEIVE:priority=42": 9,
+        "audit:THSEM:priority=10": 5,
+        "client:THREADY:priority=40": 12,
+        "stress:THREADY:priority=20": 12,
+        "client:THRUNNING:priority=40": 12,
+        "client:THSEM:priority=40": 4,
+        "stress:THRUNNING:priority=20": 9,
+        "stress:THSEM:priority=20": 4,
+        "audit:THREADY:priority=10": 13,
+        "server:THREADY:priority=15": 4,
+        "audit:THRUNNING:priority=10": 12,
+        "audit:THNANOSLEEP:priority=10": 4,
+        "server:THRUNNING:priority=42": 16,
+        "server:THMUTEX:priority=42": 8,
+        "server:THREADY:priority=42": 8,
+        "client:THREPLY:priority=40": 6,
+        "server:THRUNNING:priority=40": 12,
+        "server:THREADY:priority=40": 8,
+        "audit:THREADY:priority=40": 18,
+        "server:THMUTEX:priority=40": 7,
+        "audit:THRUNNING:priority=40": 18,
+        "audit:THSEM:priority=40": 5,
+        "server:THRUNNING:priority=15": 6,
+        "server:THRECEIVE:priority=15": 6,
+        "client:THDEAD:priority=40": 1,
+        "server:THRECEIVE:priority=40": 1
+      },
+      "verdict": "PASS"
+    }
+  ],
+  "verdict": "PASS"
+}

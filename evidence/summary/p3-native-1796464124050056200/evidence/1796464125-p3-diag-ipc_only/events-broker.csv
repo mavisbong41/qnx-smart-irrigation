@@ -1,0 +1,35 @@
+run_id,mode,mono_ns,pid,tid,task,event,job_id,sample_seq,detail
+1796464125-p3-diag-ipc_only,ipc_only,7168592348307,9121815,1,broker,MUTEX_PROTOCOL,0,,protocol=NONE readback=verified audit_prio=10 gate_prio=42
+1796464125-p3-diag-ipc_only,ipc_only,7168592428020,9121815,1,broker,RUN_START,0,,type=0 role=0 rc=0
+1796464125-p3-diag-ipc_only,ipc_only,7168592458808,9121815,1,broker,READY,0,,type=0 role=0 rc=0
+1796464125-p3-diag-ipc_only,ipc_only,7169601484316,9121815,1,broker,CLIENT_DISCONNECT,0,,type=0 role=0 rc=0
+1796464125-p3-diag-ipc_only,ipc_only,7169602399149,9121815,1,broker,CLIENT_DISCONNECT,0,,type=0 role=0 rc=0
+1796464125-p3-diag-ipc_only,ipc_only,7169609016196,9121815,1,broker,IPC_RECEIVE,7169602968711,,type=518 role=3 rc=0
+1796464125-p3-diag-ipc_only,ipc_only,7169609070002,9121815,1,broker,IPC_REPLY,7169602968711,,type=518 role=3 rc=0
+1796464125-p3-diag-ipc_only,ipc_only,7169609221685,9121815,1,broker,IPC_RECEIVE,7169609196012,,type=515 role=1 rc=0
+1796464125-p3-diag-ipc_only,ipc_only,7169609233084,9121815,1,broker,IPC_REPLY,7169609196012,,type=515 role=1 rc=0
+1796464125-p3-diag-ipc_only,ipc_only,7169609291676,9121815,1,broker,IPC_RECEIVE,7169609269686,,type=516 role=3 rc=0
+1796464125-p3-diag-ipc_only,ipc_only,7169609293829,9121815,1,broker,LOCK_WAIT,7169609269686,,wait_ns=199831004 generation=1
+1796464125-p3-diag-ipc_only,ipc_only,7169809124833,9121815,1,broker,LOCK_ACQUIRE,7169609269686,,wait_ns=199831004 generation=1
+1796464125-p3-diag-ipc_only,ipc_only,7169809179692,9121815,1,broker,IPC_REPLY,7169609269686,,type=516 role=3 rc=0
+1796464125-p3-diag-ipc_only,ipc_only,7169809567240,9121815,1,broker,IPC_RECEIVE,7169809528454,,type=512 role=3 rc=0
+1796464125-p3-diag-ipc_only,ipc_only,7169809579178,9121815,1,broker,IPC_REPLY,7169809528454,,type=512 role=3 rc=0
+1796464125-p3-diag-ipc_only,ipc_only,7169809618917,9121815,1,broker,IPC_RECEIVE,7169809599189,,type=519 role=3 rc=0
+1796464125-p3-diag-ipc_only,ipc_only,7169809630518,9121815,1,broker,IPC_REPLY,7169809599189,,type=519 role=3 rc=0
+1796464125-p3-diag-ipc_only,ipc_only,7169609185594,9121815,4,broker_audit,LOCK_ACQUIRE,1,,trial=1 protocol=0 prio_max=10 cpu_ns=15000748 rc=0
+1796464125-p3-diag-ipc_only,ipc_only,7169809114292,9121815,4,broker_audit,LOCK_RELEASE,1,,trial=1 protocol=0 prio_max=10 cpu_ns=15000748 rc=0
+1796464125-p3-diag-ipc_only,ipc_only,7169810984907,9121815,1,broker,IPC_RECEIVE,7169810960652,,type=519 role=3 rc=0
+1796464125-p3-diag-ipc_only,ipc_only,7169810993018,9121815,1,broker,IPC_REPLY,7169810960652,,type=519 role=3 rc=0
+1796464125-p3-diag-ipc_only,ipc_only,7169811452733,9121815,1,broker,IPC_RECEIVE,7169811433916,,type=518 role=3 rc=0
+1796464125-p3-diag-ipc_only,ipc_only,7169811461332,9121815,1,broker,IPC_REPLY,7169811433916,,type=518 role=3 rc=0
+1796464125-p3-diag-ipc_only,ipc_only,7169811521695,9121815,1,broker,IPC_RECEIVE,7169811508211,,type=515 role=1 rc=0
+1796464125-p3-diag-ipc_only,ipc_only,7169811527786,9121815,1,broker,IPC_REPLY,7169811508211,,type=515 role=1 rc=0
+1796464125-p3-diag-ipc_only,ipc_only,7169811563751,9121815,1,broker,IPC_RECEIVE,7169811551650,,type=516 role=3 rc=0
+1796464125-p3-diag-ipc_only,ipc_only,7169811564879,9121815,1,broker,LOCK_WAIT,7169811551650,,wait_ns=35336208 generation=2
+1796464125-p3-diag-ipc_only,ipc_only,7169846901087,9121815,1,broker,LOCK_ACQUIRE,7169811551650,,wait_ns=35336208 generation=2
+1796464125-p3-diag-ipc_only,ipc_only,7169846951777,9121815,1,broker,IPC_REPLY,7169811551650,,type=516 role=3 rc=0
+1796464125-p3-diag-ipc_only,ipc_only,7170028807114,9121815,1,broker,CLIENT_DISCONNECT,0,,type=0 role=0 rc=0
+1796464125-p3-diag-ipc_only,ipc_only,7169811502694,9121815,4,broker_audit,LOCK_ACQUIRE,2,,trial=2 protocol=0 prio_max=10 cpu_ns=15002093 rc=0
+1796464125-p3-diag-ipc_only,ipc_only,7169846888899,9121815,4,broker_audit,LOCK_RELEASE,2,,trial=2 protocol=0 prio_max=10 cpu_ns=15002093 rc=0
+1796464125-p3-diag-ipc_only,ipc_only,7170029178586,9121815,1,broker,CLIENT_DISCONNECT,0,,type=0 role=0 rc=0
+1796464125-p3-diag-ipc_only,ipc_only,7170057242577,9121815,1,broker,RUN_END,0,,type=0 role=0 rc=0

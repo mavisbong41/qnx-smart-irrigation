@@ -1,0 +1,40 @@
+run_id,mode,mono_ns,pid,tid,task,event,job_id,sample_seq,detail
+17964640027995418-CP1-pi_only-t01,pi_only,7042821937650,8261660,1,telemetry,RUN_START,0,,main=15 worker=12 logger=8; no pump command path
+17964640027995418-CP1-pi_only-t01,pi_only,7042823990694,8261660,4,stress,PRIO_OK,0,,policy=FIFO want=20 got=20 rc=0
+17964640027995418-CP1-pi_only-t01,pi_only,7042824932067,8261660,1,harness,HARNESS_READY,0,,scse3143.irrigation.test.v1
+17964640027995418-CP1-pi_only-t01,pi_only,7042825363051,8261660,7,telemetry,READY,0,,fifo_priority=12 UDP nonblocking; read-only broker queries
+17964640027995418-CP1-pi_only-t01,pi_only,7042833289188,8261660,7,telemetry,UDP_SEND,1,,packet_seq=1 bytes=375 snapshot_rc=0 source=APPLICATION
+17964640027995418-CP1-pi_only-t01,pi_only,7043355887443,8261660,7,telemetry,UDP_SEND,2,,packet_seq=2 bytes=375 snapshot_rc=0 source=APPLICATION
+17964640027995418-CP1-pi_only-t01,pi_only,7043846804860,8261660,7,telemetry,UDP_SEND,3,,packet_seq=3 bytes=375 snapshot_rc=0 source=APPLICATION
+17964640027995418-CP1-pi_only-t01,pi_only,7043965311268,8261660,7,telemetry,EVENT_RECEIVE,3,,registered safety pulse; query authenticated state
+17964640027995418-CP1-pi_only-t01,pi_only,7043965726071,8261660,7,telemetry,UDP_SEND,4,,packet_seq=4 bytes=421 snapshot_rc=0 source=APPLICATION
+17964640027995418-CP1-pi_only-t01,pi_only,7043965773135,8261660,7,telemetry,EVENT_RECEIVE,4,,registered safety pulse; query authenticated state
+17964640027995418-CP1-pi_only-t01,pi_only,7044017376681,8261660,7,telemetry,UDP_SEND,5,,packet_seq=5 bytes=540 snapshot_rc=0 source=APPLICATION
+17964640027995418-CP1-pi_only-t01,pi_only,7044345027049,8261660,7,telemetry,UDP_SEND,6,,packet_seq=6 bytes=539 snapshot_rc=0 source=APPLICATION
+17964640027995418-CP1-pi_only-t01,pi_only,7044837603256,8261660,7,telemetry,UDP_SEND,7,,packet_seq=7 bytes=539 snapshot_rc=0 source=APPLICATION
+17964640027995418-CP1-pi_only-t01,pi_only,7045333185931,8261660,7,telemetry,UDP_SEND,8,,packet_seq=8 bytes=540 snapshot_rc=0 source=APPLICATION
+17964640027995418-CP1-pi_only-t01,pi_only,7045826710254,8261660,7,telemetry,UDP_SEND,9,,packet_seq=9 bytes=540 snapshot_rc=0 source=APPLICATION
+17964640027995418-CP1-pi_only-t01,pi_only,7045881600457,8261660,5,harness_gate,FAULT_ACK_RX,0,,trial=1
+17964640027995418-CP1-pi_only-t01,pi_only,7046046346523,8261660,6,harness_ctl,ARM_CONTENTION,1,,trial=1 rc=0 last_valid=7045775907731 stale_onset=7046125907731 lock_cpu_us=15000 stress_cpu_us=180000
+17964640027995418-CP1-pi_only-t01,pi_only,7046046370432,8261660,5,harness_gate,LOCK_HELD_RX,0,,
+17964640027995418-CP1-pi_only-t01,pi_only,7046157267563,8261660,5,harness_gate,BROKER_LOCK_ATTEMPT_RX,1,,
+17964640027995418-CP1-pi_only-t01,pi_only,7046157287184,8261660,5,harness_gate,GATE_RELEASE,1,,trial=1 release_pulse_rc=0 stress_rc=0
+17964640027995418-CP1-pi_only-t01,pi_only,7046172762629,8261660,4,stress,STRESS_START,1,,trial=1 budget_cpu_ns=180000000 cpu_clock=1
+17964640027995418-CP1-pi_only-t01,pi_only,7046355968245,8261660,4,stress,STRESS_END,1,,trial=1 cpu_ns=180023879 wall_ns=183193787 completed=1
+17964640027995418-CP1-pi_only-t01,pi_only,7046356020807,8261660,7,telemetry,EVENT_RECEIVE,9,,registered safety pulse; query authenticated state
+17964640027995418-CP1-pi_only-t01,pi_only,7046356184816,8261660,6,harness_ctl,TRIAL_RESULT,1,,trial=1 valid=1 reason=ok
+17964640027995418-CP1-pi_only-t01,pi_only,7046356512994,8261660,7,telemetry,UDP_SEND,10,,packet_seq=10 bytes=542 snapshot_rc=0 source=APPLICATION
+17964640027995418-CP1-pi_only-t01,pi_only,7046356534896,8261660,7,telemetry,EVENT_RECEIVE,10,,registered safety pulse; query authenticated state
+17964640027995418-CP1-pi_only-t01,pi_only,7046378477056,8261660,7,telemetry,UDP_SEND,11,,packet_seq=11 bytes=542 snapshot_rc=0 source=APPLICATION
+17964640027995418-CP1-pi_only-t01,pi_only,7046827717407,8261660,7,telemetry,UDP_SEND,12,,packet_seq=12 bytes=541 snapshot_rc=0 source=APPLICATION
+17964640027995418-CP1-pi_only-t01,pi_only,7046871638127,8261660,7,telemetry,EVENT_RECEIVE,12,,registered safety pulse; query authenticated state
+17964640027995418-CP1-pi_only-t01,pi_only,7046873269222,8261660,7,telemetry,UDP_SEND,13,,packet_seq=13 bytes=542 snapshot_rc=0 source=APPLICATION
+17964640027995418-CP1-pi_only-t01,pi_only,7047349934452,8261660,7,telemetry,UDP_SEND,14,,packet_seq=14 bytes=541 snapshot_rc=0 source=APPLICATION
+17964640027995418-CP1-pi_only-t01,pi_only,7047862085956,8261660,7,telemetry,UDP_SEND,15,,packet_seq=15 bytes=541 snapshot_rc=0 source=APPLICATION
+17964640027995418-CP1-pi_only-t01,pi_only,7048350485402,8261660,7,telemetry,UDP_SEND,16,,packet_seq=16 bytes=541 snapshot_rc=0 source=APPLICATION
+17964640027995418-CP1-pi_only-t01,pi_only,7048846477447,8261660,7,telemetry,UDP_SEND,17,,packet_seq=17 bytes=541 snapshot_rc=0 source=APPLICATION
+17964640027995418-CP1-pi_only-t01,pi_only,7049343790366,8261660,7,telemetry,UDP_SEND,18,,packet_seq=18 bytes=541 snapshot_rc=0 source=APPLICATION
+17964640027995418-CP1-pi_only-t01,pi_only,7049827606608,8261660,7,telemetry,UDP_SEND,19,,packet_seq=19 bytes=541 snapshot_rc=0 source=APPLICATION
+17964640027995418-CP1-pi_only-t01,pi_only,7050330242875,8261660,7,telemetry,UDP_SEND,20,,packet_seq=20 bytes=540 snapshot_rc=0 source=APPLICATION
+17964640027995418-CP1-pi_only-t01,pi_only,7050827599285,8261660,1,telemetry,CP1_RESULT,0,,rc=0 valid=1
+17964640027995418-CP1-pi_only-t01,pi_only,7050828508674,8261660,1,telemetry,RUN_END,0,,packets=20 authenticated_snapshots=20 rc=0

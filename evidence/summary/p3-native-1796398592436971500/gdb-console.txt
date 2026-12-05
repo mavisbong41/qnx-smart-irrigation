@@ -1,0 +1,117 @@
+MsgNak received - resending
+Remote target is little-endian
+Remote: /proc/boot/ksh
+[New pid 4206594 tid 1]
+[Detaching after fork from child pid 4206615]
+[Inferior 1 (pid 4206594) exited normally]
+Remote: /proc/boot/ksh
+[New pid 4259842 tid 1]
+[Detaching after fork from child pid 4259863]
+[Detaching after fork from child pid 4268055]
+[Detaching after fork from child pid 4276247]
+[Detaching after fork from child pid 4284439]
+[Detaching after fork from child pid 4435991]
+[Detaching after fork from child pid 4444183]
+[Detaching after fork from child pid 4452375]
+[Detaching after fork from child pid 4460567]
+[Detaching after fork from child pid 4468759]
+[Detaching after fork from child pid 4476951]
+[Detaching after fork from child pid 4485143]
+[Detaching after fork from child pid 4493335]
+[Detaching after fork from child pid 4505623]
+[Detaching after fork from child pid 4505625]
+[Detaching after fork from child pid 4522008]
+[Detaching after fork from child pid 4530200]
+[Detaching after fork from child pid 4530202]
+[Detaching after fork from child pid 4542489]
+[Detaching after fork from child pid 4554777]
+[Detaching after fork from child pid 4562969]
+[Detaching after fork from child pid 4571161]
+[Detaching after fork from child pid 4587543]
+[Detaching after fork from child pid 4595735]
+[Detaching after fork from child pid 4595737]
+[Detaching after fork from child pid 4612120]
+[Detaching after fork from child pid 4620312]
+[Detaching after fork from child pid 4620314]
+[Detaching after fork from child pid 4632601]
+[Detaching after fork from child pid 4644889]
+[Detaching after fork from child pid 4653081]
+[Detaching after fork from child pid 4661273]
+[Detaching after fork from child pid 4677655]
+[Detaching after fork from child pid 4685847]
+[Detaching after fork from child pid 4685849]
+[Detaching after fork from child pid 4702232]
+[Detaching after fork from child pid 4710424]
+[Detaching after fork from child pid 4710426]
+[Detaching after fork from child pid 4722713]
+[Detaching after fork from child pid 4735001]
+[Detaching after fork from child pid 4743193]
+[Detaching after fork from child pid 4751385]
+[Detaching after fork from child pid 4767767]
+[Detaching after fork from child pid 4775959]
+[Detaching after fork from child pid 4775961]
+[Detaching after fork from child pid 4792344]
+[Detaching after fork from child pid 4800536]
+[Detaching after fork from child pid 4800538]
+[Detaching after fork from child pid 4812825]
+[Detaching after fork from child pid 4825113]
+[Detaching after fork from child pid 4833305]
+[Detaching after fork from child pid 4841497]
+[Detaching after fork from child pid 4857879]
+[Detaching after fork from child pid 4866071]
+[Detaching after fork from child pid 4874263]
+[Inferior 1 (pid 4259842) exited normally]
+No inferior.
+RESULT,p3,T10,PASS,authenticated native PING/report/snapshot rc=0 reply_len=72
+
+RESULT,p3,T11-HMAC,PASS,QNX libcrypto RFC4231 case1 rc=0
+
+RESULT,p3,T11-T12,PASS,native replay/tamper/truncation/expiry/nonce/permission/range failures=0
+
+RESULT,p3,T13,PASS,MsgRegisterEvent/MsgDeliverEvent after ACK and subsequent query rc=0
+
+RESULT,p3,T14,PASS,three native disconnect/reconnect cycles rc=0
+
+RESULT,p3,T15-SEND,PASS,SEND rc=260 elapsed_us=30430 timeout_us=30000 followup=0 cancel=0 stale=0 late=0/0 child=0 forced=0 stage=peer cleanup result=0
+
+RESULT,p3,T15-REPLY,PASS,REPLY rc=260 elapsed_us=31250 timeout_us=30000 followup=0 cancel=1 stale=3 late=-1/3 child=0 forced=0 stage=peer cleanup result=0
+
+RESULT,p3,T15-EINTR,PASS,EINTR rc=4 elapsed_us=4505 timeout_us=30000 followup=0 cancel=1 stale=3 late=-1/3 child=0 forced=0 stage=peer cleanup result=0
+
+qnx_tests: 8 run, 0 not PASS
+
+P3-07 baseline trial=1 scenario=contention rpc=0 ipc_us=202530 result=PASS rc=0
+
+P3-07 baseline trial=2 scenario=contention rpc=0 ipc_us=201749 result=PASS rc=0
+
+P3-07 baseline trial=3 scenario=contention rpc=0 ipc_us=203803 result=PASS rc=0
+
+P3-07 baseline trial=4 scenario=cancel rpc=260 ipc_us=33141 result=PASS rc=0
+
+P3-07 pi_only trial=1 scenario=contention rpc=0 ipc_us=18685 result=PASS rc=0
+
+P3-07 pi_only trial=2 scenario=contention rpc=0 ipc_us=18621 result=PASS rc=0
+
+P3-07 pi_only trial=3 scenario=contention rpc=0 ipc_us=18444 result=PASS rc=0
+
+P3-07 pi_only trial=4 scenario=cancel rpc=260 ipc_us=33138 result=PASS rc=0
+
+P3-07 ipc_only trial=1 scenario=contention rpc=0 ipc_us=203552 result=PASS rc=0
+
+P3-07 ipc_only trial=2 scenario=contention rpc=0 ipc_us=202890 result=PASS rc=0
+
+P3-07 ipc_only trial=3 scenario=contention rpc=0 ipc_us=206991 result=PASS rc=0
+
+P3-07 ipc_only trial=4 scenario=cancel rpc=260 ipc_us=33615 result=PASS rc=0
+
+P3-07 resolution trial=1 scenario=contention rpc=0 ipc_us=18509 result=PASS rc=0
+
+P3-07 resolution trial=2 scenario=contention rpc=0 ipc_us=18676 result=PASS rc=0
+
+P3-07 resolution trial=3 scenario=contention rpc=0 ipc_us=19008 result=PASS rc=0
+
+P3-07 resolution trial=4 scenario=cancel rpc=260 ipc_us=32708 result=PASS rc=0
+
+tar: write error: No space left on device
+
+No inferior.

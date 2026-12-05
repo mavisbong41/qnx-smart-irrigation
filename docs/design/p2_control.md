@@ -137,5 +137,16 @@ Integrated run (2026-12-05, `evidence/summary/integrated-20261205/`): real broke
 (`tests/integration/`), 9 cases x 10 trials, `scripts/integrated_check.py` PASS 90/90.
 Local-OFF modes switch OFF <= 10.6 ms after the P1 stale onset under the M4 burn,
 also with the broker stalled or killed; baseline/pi_only with a stalled broker
-reproduce the CP2 miss (500.4..502.4 ms). Still open: CP1 needs P3-07
-(`TEST_ARM_CONTENTION`), telemetry `main` (P3-09) is a placeholder, and the G0 gate.
+reproduce the CP2 miss (500.4..502.4 ms). That historical run excluded telemetry.
+The Member C integration branch now includes the real telemetry entry point and
+an opt-in CP1 adapter, documented in `p3_contention.md`/`p3_telemetry.md`.
+
+During actual integration, local-OFF modes captured the latched pump snapshot
+but `send_notif()` sent only SAFETY_STOP_REQUEST, leaving the broker cache ON.
+At Member C's request the notification worker now sends the captured PUMP_REPORT
+before that advisory request, and retries the latest unacknowledged pump state
+on later bounded worker releases. This does not add IPC to the watchdog or keep
+the control lock across IPC. Cache/event ordering and actual edge-to-host state
+are covered by the new telemetry crosscheck. The targeted P2 changes and private
+CP1 metadata/gate adapter still need Member B's coursework review; no
+personal authorship/review is asserted by these notes.

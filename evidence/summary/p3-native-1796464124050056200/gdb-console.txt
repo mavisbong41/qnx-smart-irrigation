@@ -1,0 +1,93 @@
+MsgNak received - resending
+Remote target is little-endian
+Remote: /proc/boot/ksh
+[New pid 8749058 tid 1]
+[Detaching after fork from child pid 8749079]
+[Inferior 1 (pid 8749058) exited normally]
+Remote: /proc/boot/ksh
+[New pid 8761346 tid 1]
+[Detaching after fork from child pid 8761367]
+[Detaching after fork from child pid 8769559]
+[Detaching after fork from child pid 8777751]
+[Detaching after fork from child pid 8785943]
+[Detaching after fork from child pid 8937495]
+[Detaching after fork from child pid 8945687]
+[Detaching after fork from child pid 8953879]
+[Detaching after fork from child pid 8962071]
+[Detaching after fork from child pid 8970263]
+[Detaching after fork from child pid 8978455]
+[Detaching after fork from child pid 8986647]
+[Detaching after fork from child pid 8994839]
+[Detaching after fork from child pid 9007127]
+[Detaching after fork from child pid 9007129]
+[Detaching after fork from child pid 9023512]
+[Detaching after fork from child pid 9035800]
+[Detaching after fork from child pid 9043992]
+[Detaching after fork from child pid 9052184]
+[Detaching after fork from child pid 9064471]
+[Detaching after fork from child pid 9064473]
+[Detaching after fork from child pid 9080856]
+[Detaching after fork from child pid 9093144]
+[Detaching after fork from child pid 9101336]
+[Detaching after fork from child pid 9109528]
+[Detaching after fork from child pid 9121815]
+[Detaching after fork from child pid 9121817]
+[Detaching after fork from child pid 9138200]
+[Detaching after fork from child pid 9150488]
+[Detaching after fork from child pid 9158680]
+[Detaching after fork from child pid 9166872]
+[Detaching after fork from child pid 9179159]
+[Detaching after fork from child pid 9179161]
+[Detaching after fork from child pid 9195544]
+[Detaching after fork from child pid 9207832]
+[Detaching after fork from child pid 9216024]
+[Detaching after fork from child pid 9224216]
+[Detaching after fork from child pid 9236503]
+[Detaching after fork from child pid 9244695]
+[Inferior 1 (pid 8761346) exited with code 01]
+No inferior.
+RESULT,p3,T10,PASS,authenticated native PING/report/snapshot rc=0 reply_len=72
+
+RESULT,p3,T11-HMAC,PASS,QNX libcrypto RFC4231 case1 rc=0
+
+RESULT,p3,T11-T12,PASS,native replay/tamper/truncation/expiry/nonce/permission/range failures=0
+
+RESULT,p3,T11-T12-EXTRA,PASS,native extended matrix cases=15 failures=0 setup_rc=0; wrong-key/version/flags/size/future/role/range; snapshot unchanged
+
+RESULT,p3,T13,PASS,MsgRegisterEvent/MsgDeliverEvent after ACK and subsequent query rc=0
+
+RESULT,p3,T14,PASS,three native disconnect/reconnect cycles rc=0
+
+RESULT,p3,T14-EVENT,PASS,native cycles=3 rc=0; old channels receive no stale events; replacement delivers exactly once; post-close no delivery
+
+RESULT,p3,T15-SEND,PASS,SEND rc=260 elapsed_us=31801 timeout_us=30000 followup=0 cancel=0 stale=0 late=0/0 child=0 forced=0 stage=peer cleanup result=0
+
+RESULT,p3,T15-REPLY,PASS,REPLY rc=260 elapsed_us=31884 timeout_us=30000 followup=0 cancel=1 stale=3 late=-1/3 child=0 forced=0 stage=peer cleanup result=0
+
+RESULT,p3,T15-EINTR,PASS,EINTR rc=4 elapsed_us=3228 timeout_us=30000 followup=0 cancel=1 stale=3 late=-1/3 child=0 forced=0 stage=peer cleanup result=0
+
+qnx_tests: 10 run, 0 not PASS
+
+P3-07 baseline trial=1 scenario=contention rpc=0 ipc_us=200805 result=PASS rc=0
+
+P3-07 baseline trial=2 scenario=contention rpc=0 ipc_us=200821 result=PASS rc=0
+
+P3-07 baseline trial=3 scenario=contention rpc=0 ipc_us=66228 result=FAIL rc=71
+
+P3-07 pi_only trial=1 scenario=contention rpc=0 ipc_us=17825 result=PASS rc=0
+
+P3-07 pi_only trial=2 scenario=contention rpc=0 ipc_us=17401 result=PASS rc=0
+
+P3-07 pi_only trial=3 scenario=contention rpc=0 ipc_us=69007 result=FAIL rc=71
+
+P3-07 ipc_only trial=1 scenario=contention rpc=0 ipc_us=199949 result=PASS rc=0
+
+P3-07 ipc_only trial=2 scenario=contention rpc=0 ipc_us=35434 result=FAIL rc=71
+
+P3-07 resolution trial=1 scenario=contention rpc=0 ipc_us=18074 result=PASS rc=0
+
+P3-07 resolution trial=2 scenario=contention rpc=0 ipc_us=18678 result=PASS rc=0
+
+P3-07 resolution trial=3 scenario=contention rpc=0 ipc_us=46943 result=FAIL rc=71
+
+No inferior.

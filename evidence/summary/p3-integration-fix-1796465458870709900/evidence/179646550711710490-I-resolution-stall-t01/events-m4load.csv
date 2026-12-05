@@ -1,0 +1,12 @@
+run_id,mode,mono_ns,pid,tid,task,event,job_id,sample_seq,detail
+179646550711710490-I-resolution-stall-t01,resolution,8547866784271,12587036,1,m4load,RUN_START,0,,mode=resolution inject=SIGSTOP broker_pid=12574747 hold_ms=500
+179646550711710490-I-resolution-stall-t01,resolution,8547867067968,12587036,3,stress,PRIO_OK,0,,policy=FIFO want=20 got=20 rc=0
+179646550711710490-I-resolution-stall-t01,resolution,8547868166625,12587036,1,m4load,READY,0,,scse3143.irrigation.test.v1
+179646550711710490-I-resolution-stall-t01,resolution,8550929927337,12587036,5,m4load_gate,FAULT_ACK_RX,0,,trial=1
+179646550711710490-I-resolution-stall-t01,resolution,8550934223991,12587036,1,m4load,ONSET_KNOWN,0,,last_valid=8550821342930 dropout_sample=8550821342930 stale_onset=8551171342930 ack=8550929927337
+179646550711710490-I-resolution-stall-t01,resolution,8551040600160,12587036,1,m4load,BROKER_FAULT,0,,signal=SIGSTOP rc=0 state=1 seen_after_us=61068
+179646550711710490-I-resolution-stall-t01,resolution,8551151180733,12587036,3,stress,STRESS_START,1,,trial=1 budget_cpu_ns=180000000 cpu_clock=1
+179646550711710490-I-resolution-stall-t01,resolution,8551333722927,12587036,3,stress,STRESS_END,1,,trial=1 cpu_ns=180022710 wall_ns=182530726 completed=1
+179646550711710490-I-resolution-stall-t01,resolution,8551151168509,12587036,1,m4load,BURN_RELEASE,0,,stress_rc=0 onset_minus_us=20174
+179646550711710490-I-resolution-stall-t01,resolution,8551698717819,12587036,1,m4load,BROKER_RESUMED,0,,rc=0 onset_plus_us=527374
+179646550711710490-I-resolution-stall-t01,resolution,8551698831946,12587036,1,m4load,TRIAL_RESULT,0,,valid=1 reason=ok burn_cpu_ns=180022710 burn_wall_ns=182530726

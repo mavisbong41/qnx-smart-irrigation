@@ -1,0 +1,5480 @@
+{
+  "feed_mode": "LIVE",
+  "runs": [
+    {
+      "run_id": "179646550711710490-I-resolution-stall-t01",
+      "packet": {
+        "schema_version": 1,
+        "run_id": "179646550711710490-I-resolution-stall-t01",
+        "mode": "resolution",
+        "packet_seq": 14,
+        "qnx_mono_ns": 8554404474741,
+        "sensor": {
+          "seq": 53,
+          "moisture_bp": 1709,
+          "temp_centi": 2474,
+          "humidity_bp": 5893,
+          "last_valid_moisture_ns": 8554226268467,
+          "quality_flags": 3
+        },
+        "pump": {
+          "state": 1,
+          "reason": 1,
+          "changed_ns": 8551918145009
+        },
+        "metrics": {
+          "deadline_misses": null,
+          "ipc_timeouts": 1
+        },
+        "event": {
+          "kind": "POLL",
+          "source": "APPLICATION",
+          "snapshot_rc": 0,
+          "broker_connected": true,
+          "sensor_stale": false,
+          "stale_ms": 350,
+          "telemetry_deadline_misses": 0,
+          "udp_send_errors": 0
+        }
+      },
+      "connection": "DISCONNECTED",
+      "host_receipt_age_s": 71.961,
+      "sensor_age_ms": 178.206274,
+      "sensor_stale": false,
+      "source_label": "APPLICATION",
+      "received": 14,
+      "sequence_gaps": 0,
+      "initial_missing": 0,
+      "duplicates": 0,
+      "out_of_order": 0,
+      "last_received_host_ns": "1796465517470549600",
+      "packet_seq_text": "14",
+      "qnx_mono_ns_text": "8554404474741",
+      "recent": [
+        {
+          "received_host_ns": 1796465511973203300,
+          "received_host_mono_ns": 1964225280134700,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646550711710490-I-resolution-stall-t01",
+            "mode": "resolution",
+            "packet_seq": 1,
+            "qnx_mono_ns": 8548907218119,
+            "sensor": null,
+            "pump": null,
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "POLL",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": true,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465512022164300,
+          "received_host_mono_ns": 1964225329095300,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646550711710490-I-resolution-stall-t01",
+            "mode": "resolution",
+            "packet_seq": 2,
+            "qnx_mono_ns": 8548956069720,
+            "sensor": null,
+            "pump": {
+              "state": 0,
+              "reason": 0,
+              "changed_ns": 8548895955624
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "EVENT",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": true,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465512074899400,
+          "received_host_mono_ns": 1964225381830100,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646550711710490-I-resolution-stall-t01",
+            "mode": "resolution",
+            "packet_seq": 3,
+            "qnx_mono_ns": 8549009381688,
+            "sensor": null,
+            "pump": {
+              "state": 1,
+              "reason": 1,
+              "changed_ns": 8549009026335
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "EVENT",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": true,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465512463888800,
+          "received_host_mono_ns": 1964225770816400,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646550711710490-I-resolution-stall-t01",
+            "mode": "resolution",
+            "packet_seq": 4,
+            "qnx_mono_ns": 8549398192892,
+            "sensor": {
+              "seq": 4,
+              "moisture_bp": 1684,
+              "temp_centi": 2494,
+              "humidity_bp": 5933,
+              "last_valid_moisture_ns": 8549305769981,
+              "quality_flags": 3
+            },
+            "pump": {
+              "state": 1,
+              "reason": 1,
+              "changed_ns": 8549009026335
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "POLL",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": false,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465513004975900,
+          "received_host_mono_ns": 1964226311899500,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646550711710490-I-resolution-stall-t01",
+            "mode": "resolution",
+            "packet_seq": 5,
+            "qnx_mono_ns": 8549939261305,
+            "sensor": {
+              "seq": 9,
+              "moisture_bp": 1702,
+              "temp_centi": 3214,
+              "humidity_bp": 4555,
+              "last_valid_moisture_ns": 8549810798856,
+              "quality_flags": 3
+            },
+            "pump": {
+              "state": 1,
+              "reason": 1,
+              "changed_ns": 8549009026335
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "POLL",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": false,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465513503954000,
+          "received_host_mono_ns": 1964226810874100,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646550711710490-I-resolution-stall-t01",
+            "mode": "resolution",
+            "packet_seq": 6,
+            "qnx_mono_ns": 8550438123075,
+            "sensor": {
+              "seq": 14,
+              "moisture_bp": 1703,
+              "temp_centi": 2431,
+              "humidity_bp": 6019,
+              "last_valid_moisture_ns": 8550325943526,
+              "quality_flags": 3
+            },
+            "pump": {
+              "state": 1,
+              "reason": 1,
+              "changed_ns": 8549009026335
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "POLL",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": false,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465514000134400,
+          "received_host_mono_ns": 1964227307049900,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646550711710490-I-resolution-stall-t01",
+            "mode": "resolution",
+            "packet_seq": 7,
+            "qnx_mono_ns": 8550934387583,
+            "sensor": {
+              "seq": 19,
+              "moisture_bp": 1774,
+              "temp_centi": 3157,
+              "humidity_bp": 4610,
+              "last_valid_moisture_ns": 8550821342930,
+              "quality_flags": 3
+            },
+            "pump": {
+              "state": 1,
+              "reason": 1,
+              "changed_ns": 8549009026335
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "POLL",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": false,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465514542668200,
+          "received_host_mono_ns": 1964227849579400,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646550711710490-I-resolution-stall-t01",
+            "mode": "resolution",
+            "packet_seq": 8,
+            "qnx_mono_ns": 8551477014412,
+            "sensor": null,
+            "pump": null,
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 1
+            },
+            "event": {
+              "kind": "POLL",
+              "source": "APPLICATION",
+              "snapshot_rc": 260,
+              "broker_connected": false,
+              "sensor_stale": true,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465514985593700,
+          "received_host_mono_ns": 1964228292501400,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646550711710490-I-resolution-stall-t01",
+            "mode": "resolution",
+            "packet_seq": 9,
+            "qnx_mono_ns": 8551919746633,
+            "sensor": {
+              "seq": 29,
+              "moisture_bp": 1656,
+              "temp_centi": 3211,
+              "humidity_bp": 4574,
+              "last_valid_moisture_ns": 8551807824561,
+              "quality_flags": 1
+            },
+            "pump": {
+              "state": 1,
+              "reason": 1,
+              "changed_ns": 8551918145009
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 1
+            },
+            "event": {
+              "kind": "POLL",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": false,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465515479978500,
+          "received_host_mono_ns": 1964228786882400,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646550711710490-I-resolution-stall-t01",
+            "mode": "resolution",
+            "packet_seq": 10,
+            "qnx_mono_ns": 8552414211988,
+            "sensor": {
+              "seq": 34,
+              "moisture_bp": 1660,
+              "temp_centi": 2430,
+              "humidity_bp": 6097,
+              "last_valid_moisture_ns": 8552307119584,
+              "quality_flags": 3
+            },
+            "pump": {
+              "state": 1,
+              "reason": 1,
+              "changed_ns": 8551918145009
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 1
+            },
+            "event": {
+              "kind": "POLL",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": false,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465515974486700,
+          "received_host_mono_ns": 1964229281386700,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646550711710490-I-resolution-stall-t01",
+            "mode": "resolution",
+            "packet_seq": 11,
+            "qnx_mono_ns": 8552908617450,
+            "sensor": {
+              "seq": 39,
+              "moisture_bp": 1650,
+              "temp_centi": 3166,
+              "humidity_bp": 4592,
+              "last_valid_moisture_ns": 8552797107579,
+              "quality_flags": 3
+            },
+            "pump": {
+              "state": 1,
+              "reason": 1,
+              "changed_ns": 8551918145009
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 1
+            },
+            "event": {
+              "kind": "POLL",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": false,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465516469953200,
+          "received_host_mono_ns": 1964229776849600,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646550711710490-I-resolution-stall-t01",
+            "mode": "resolution",
+            "packet_seq": 12,
+            "qnx_mono_ns": 8553403595626,
+            "sensor": {
+              "seq": 44,
+              "moisture_bp": 1635,
+              "temp_centi": 2448,
+              "humidity_bp": 6023,
+              "last_valid_moisture_ns": 8553329522456,
+              "quality_flags": 3
+            },
+            "pump": {
+              "state": 1,
+              "reason": 1,
+              "changed_ns": 8551918145009
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 1
+            },
+            "event": {
+              "kind": "POLL",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": false,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465516963673400,
+          "received_host_mono_ns": 1964230270565500,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646550711710490-I-resolution-stall-t01",
+            "mode": "resolution",
+            "packet_seq": 13,
+            "qnx_mono_ns": 8553897825993,
+            "sensor": {
+              "seq": 49,
+              "moisture_bp": 1698,
+              "temp_centi": 3250,
+              "humidity_bp": 4499,
+              "last_valid_moisture_ns": 8553840005784,
+              "quality_flags": 3
+            },
+            "pump": {
+              "state": 1,
+              "reason": 1,
+              "changed_ns": 8551918145009
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 1
+            },
+            "event": {
+              "kind": "POLL",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": false,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465517470549600,
+          "received_host_mono_ns": 1964230777437800,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646550711710490-I-resolution-stall-t01",
+            "mode": "resolution",
+            "packet_seq": 14,
+            "qnx_mono_ns": 8554404474741,
+            "sensor": {
+              "seq": 53,
+              "moisture_bp": 1709,
+              "temp_centi": 2474,
+              "humidity_bp": 5893,
+              "last_valid_moisture_ns": 8554226268467,
+              "quality_flags": 3
+            },
+            "pump": {
+              "state": 1,
+              "reason": 1,
+              "changed_ns": 8551918145009
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 1
+            },
+            "event": {
+              "kind": "POLL",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": false,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "run_id": "179646551711710490-I-baseline-stall-t01",
+      "packet": {
+        "schema_version": 1,
+        "run_id": "179646551711710490-I-baseline-stall-t01",
+        "mode": "baseline",
+        "packet_seq": 14,
+        "qnx_mono_ns": 8563671770361,
+        "sensor": {
+          "seq": 54,
+          "moisture_bp": 1724,
+          "temp_centi": 2420,
+          "humidity_bp": 6024,
+          "last_valid_moisture_ns": 8563575924898,
+          "quality_flags": 3
+        },
+        "pump": {
+          "state": 1,
+          "reason": 1,
+          "changed_ns": 8561201111784
+        },
+        "metrics": {
+          "deadline_misses": null,
+          "ipc_timeouts": 1
+        },
+        "event": {
+          "kind": "POLL",
+          "source": "APPLICATION",
+          "snapshot_rc": 0,
+          "broker_connected": true,
+          "sensor_stale": false,
+          "stale_ms": 350,
+          "telemetry_deadline_misses": 0,
+          "udp_send_errors": 0
+        }
+      },
+      "connection": "DISCONNECTED",
+      "host_receipt_age_s": 62.694,
+      "sensor_age_ms": 95.845463,
+      "sensor_stale": false,
+      "source_label": "APPLICATION",
+      "received": 14,
+      "sequence_gaps": 0,
+      "initial_missing": 0,
+      "duplicates": 0,
+      "out_of_order": 0,
+      "last_received_host_ns": "1796465526738170700",
+      "packet_seq_text": "14",
+      "qnx_mono_ns_text": "8563671770361",
+      "recent": [
+        {
+          "received_host_ns": 1796465521231571600,
+          "received_host_mono_ns": 1964234538430200,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646551711710490-I-baseline-stall-t01",
+            "mode": "baseline",
+            "packet_seq": 1,
+            "qnx_mono_ns": 8558164782675,
+            "sensor": null,
+            "pump": null,
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "POLL",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": true,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465521306218100,
+          "received_host_mono_ns": 1964234613076400,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646551711710490-I-baseline-stall-t01",
+            "mode": "baseline",
+            "packet_seq": 2,
+            "qnx_mono_ns": 8558240066570,
+            "sensor": null,
+            "pump": {
+              "state": 0,
+              "reason": 0,
+              "changed_ns": 8558151550777
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "EVENT",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": true,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465521359757000,
+          "received_host_mono_ns": 1964234666614500,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646551711710490-I-baseline-stall-t01",
+            "mode": "baseline",
+            "packet_seq": 3,
+            "qnx_mono_ns": 8558293606902,
+            "sensor": null,
+            "pump": {
+              "state": 1,
+              "reason": 1,
+              "changed_ns": 8558291362488
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "EVENT",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": true,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465521739308200,
+          "received_host_mono_ns": 1964235046162700,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646551711710490-I-baseline-stall-t01",
+            "mode": "baseline",
+            "packet_seq": 4,
+            "qnx_mono_ns": 8558672975244,
+            "sensor": {
+              "seq": 4,
+              "moisture_bp": 1684,
+              "temp_centi": 2494,
+              "humidity_bp": 5933,
+              "last_valid_moisture_ns": 8558566032085,
+              "quality_flags": 3
+            },
+            "pump": {
+              "state": 1,
+              "reason": 1,
+              "changed_ns": 8558291362488
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "POLL",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": false,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465522235146700,
+          "received_host_mono_ns": 1964235541997400,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646551711710490-I-baseline-stall-t01",
+            "mode": "baseline",
+            "packet_seq": 5,
+            "qnx_mono_ns": 8559169011465,
+            "sensor": {
+              "seq": 9,
+              "moisture_bp": 1702,
+              "temp_centi": 3214,
+              "humidity_bp": 4555,
+              "last_valid_moisture_ns": 8559063069071,
+              "quality_flags": 3
+            },
+            "pump": {
+              "state": 1,
+              "reason": 1,
+              "changed_ns": 8558291362488
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "POLL",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": false,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465522730290900,
+          "received_host_mono_ns": 1964236037137800,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646551711710490-I-baseline-stall-t01",
+            "mode": "baseline",
+            "packet_seq": 6,
+            "qnx_mono_ns": 8559663824172,
+            "sensor": {
+              "seq": 14,
+              "moisture_bp": 1703,
+              "temp_centi": 2431,
+              "humidity_bp": 6019,
+              "last_valid_moisture_ns": 8559553586603,
+              "quality_flags": 3
+            },
+            "pump": {
+              "state": 1,
+              "reason": 1,
+              "changed_ns": 8558291362488
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "POLL",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": false,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465523229929300,
+          "received_host_mono_ns": 1964236536772200,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646551711710490-I-baseline-stall-t01",
+            "mode": "baseline",
+            "packet_seq": 7,
+            "qnx_mono_ns": 8560163291828,
+            "sensor": {
+              "seq": 19,
+              "moisture_bp": 1774,
+              "temp_centi": 3157,
+              "humidity_bp": 4610,
+              "last_valid_moisture_ns": 8560053070363,
+              "quality_flags": 3
+            },
+            "pump": {
+              "state": 1,
+              "reason": 1,
+              "changed_ns": 8558291362488
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "POLL",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": false,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465523767104100,
+          "received_host_mono_ns": 1964237073942500,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646551711710490-I-baseline-stall-t01",
+            "mode": "baseline",
+            "packet_seq": 8,
+            "qnx_mono_ns": 8560700188908,
+            "sensor": null,
+            "pump": null,
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 1
+            },
+            "event": {
+              "kind": "POLL",
+              "source": "APPLICATION",
+              "snapshot_rc": 260,
+              "broker_connected": false,
+              "sensor_stale": true,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465524270425500,
+          "received_host_mono_ns": 1964237577260100,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646551711710490-I-baseline-stall-t01",
+            "mode": "baseline",
+            "packet_seq": 9,
+            "qnx_mono_ns": 8561203819406,
+            "sensor": {
+              "seq": 29,
+              "moisture_bp": 1656,
+              "temp_centi": 3211,
+              "humidity_bp": 4574,
+              "last_valid_moisture_ns": 8561088087686,
+              "quality_flags": 1
+            },
+            "pump": {
+              "state": 1,
+              "reason": 1,
+              "changed_ns": 8561201111784
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 1
+            },
+            "event": {
+              "kind": "POLL",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": false,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465524760996900,
+          "received_host_mono_ns": 1964238067827400,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646551711710490-I-baseline-stall-t01",
+            "mode": "baseline",
+            "packet_seq": 10,
+            "qnx_mono_ns": 8561694526806,
+            "sensor": {
+              "seq": 34,
+              "moisture_bp": 1660,
+              "temp_centi": 2430,
+              "humidity_bp": 6097,
+              "last_valid_moisture_ns": 8561583657237,
+              "quality_flags": 3
+            },
+            "pump": {
+              "state": 1,
+              "reason": 1,
+              "changed_ns": 8561201111784
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 1
+            },
+            "event": {
+              "kind": "POLL",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": false,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465525256843000,
+          "received_host_mono_ns": 1964238563669500,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646551711710490-I-baseline-stall-t01",
+            "mode": "baseline",
+            "packet_seq": 11,
+            "qnx_mono_ns": 8562190384280,
+            "sensor": {
+              "seq": 39,
+              "moisture_bp": 1650,
+              "temp_centi": 3166,
+              "humidity_bp": 4592,
+              "last_valid_moisture_ns": 8562079310972,
+              "quality_flags": 3
+            },
+            "pump": {
+              "state": 1,
+              "reason": 1,
+              "changed_ns": 8561201111784
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 1
+            },
+            "event": {
+              "kind": "POLL",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": false,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465525751912300,
+          "received_host_mono_ns": 1964239058735100,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646551711710490-I-baseline-stall-t01",
+            "mode": "baseline",
+            "packet_seq": 12,
+            "qnx_mono_ns": 8562685558296,
+            "sensor": {
+              "seq": 44,
+              "moisture_bp": 1635,
+              "temp_centi": 2448,
+              "humidity_bp": 6023,
+              "last_valid_moisture_ns": 8562574619339,
+              "quality_flags": 3
+            },
+            "pump": {
+              "state": 1,
+              "reason": 1,
+              "changed_ns": 8561201111784
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 1
+            },
+            "event": {
+              "kind": "POLL",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": false,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465526246444200,
+          "received_host_mono_ns": 1964239553263200,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646551711710490-I-baseline-stall-t01",
+            "mode": "baseline",
+            "packet_seq": 13,
+            "qnx_mono_ns": 8563179851445,
+            "sensor": {
+              "seq": 49,
+              "moisture_bp": 1698,
+              "temp_centi": 3250,
+              "humidity_bp": 4499,
+              "last_valid_moisture_ns": 8563071245577,
+              "quality_flags": 3
+            },
+            "pump": {
+              "state": 1,
+              "reason": 1,
+              "changed_ns": 8561201111784
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 1
+            },
+            "event": {
+              "kind": "POLL",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": false,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465526738170700,
+          "received_host_mono_ns": 1964240044985600,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646551711710490-I-baseline-stall-t01",
+            "mode": "baseline",
+            "packet_seq": 14,
+            "qnx_mono_ns": 8563671770361,
+            "sensor": {
+              "seq": 54,
+              "moisture_bp": 1724,
+              "temp_centi": 2420,
+              "humidity_bp": 6024,
+              "last_valid_moisture_ns": 8563575924898,
+              "quality_flags": 3
+            },
+            "pump": {
+              "state": 1,
+              "reason": 1,
+              "changed_ns": 8561201111784
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 1
+            },
+            "event": {
+              "kind": "POLL",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": false,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "run_id": "179646552611710490-I-pi_only-stall-t01",
+      "packet": {
+        "schema_version": 1,
+        "run_id": "179646552611710490-I-pi_only-stall-t01",
+        "mode": "pi_only",
+        "packet_seq": 14,
+        "qnx_mono_ns": 8573064262409,
+        "sensor": {
+          "seq": 53,
+          "moisture_bp": 1709,
+          "temp_centi": 2474,
+          "humidity_bp": 5893,
+          "last_valid_moisture_ns": 8572845605072,
+          "quality_flags": 3
+        },
+        "pump": {
+          "state": 1,
+          "reason": 1,
+          "changed_ns": 8570541050307
+        },
+        "metrics": {
+          "deadline_misses": null,
+          "ipc_timeouts": 1
+        },
+        "event": {
+          "kind": "POLL",
+          "source": "APPLICATION",
+          "snapshot_rc": 0,
+          "broker_connected": true,
+          "sensor_stale": false,
+          "stale_ms": 350,
+          "telemetry_deadline_misses": 0,
+          "udp_send_errors": 0
+        }
+      },
+      "connection": "DISCONNECTED",
+      "host_receipt_age_s": 53.3,
+      "sensor_age_ms": 218.657337,
+      "sensor_stale": false,
+      "source_label": "APPLICATION",
+      "received": 14,
+      "sequence_gaps": 0,
+      "initial_missing": 0,
+      "duplicates": 0,
+      "out_of_order": 0,
+      "last_received_host_ns": "1796465536131443300",
+      "packet_seq_text": "14",
+      "qnx_mono_ns_text": "8573064262409",
+      "recent": [
+        {
+          "received_host_ns": 1796465530617000400,
+          "received_host_mono_ns": 1964243923784900,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646552611710490-I-pi_only-stall-t01",
+            "mode": "pi_only",
+            "packet_seq": 1,
+            "qnx_mono_ns": 8567549559314,
+            "sensor": null,
+            "pump": null,
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "POLL",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": true,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465530683730400,
+          "received_host_mono_ns": 1964243990514400,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646552611710490-I-pi_only-stall-t01",
+            "mode": "pi_only",
+            "packet_seq": 2,
+            "qnx_mono_ns": 8567616151160,
+            "sensor": null,
+            "pump": {
+              "state": 0,
+              "reason": 0,
+              "changed_ns": 8567539444270
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "EVENT",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": true,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465530749353300,
+          "received_host_mono_ns": 1964244056136400,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646552611710490-I-pi_only-stall-t01",
+            "mode": "pi_only",
+            "packet_seq": 3,
+            "qnx_mono_ns": 8567682733479,
+            "sensor": null,
+            "pump": {
+              "state": 1,
+              "reason": 1,
+              "changed_ns": 8567682390797
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "EVENT",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": true,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465531132631700,
+          "received_host_mono_ns": 1964244439411900,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646552611710490-I-pi_only-stall-t01",
+            "mode": "pi_only",
+            "packet_seq": 4,
+            "qnx_mono_ns": 8568065839816,
+            "sensor": {
+              "seq": 4,
+              "moisture_bp": 1684,
+              "temp_centi": 2494,
+              "humidity_bp": 5933,
+              "last_valid_moisture_ns": 8567953649713,
+              "quality_flags": 3
+            },
+            "pump": {
+              "state": 1,
+              "reason": 1,
+              "changed_ns": 8567682390797
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "POLL",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": false,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465531628784700,
+          "received_host_mono_ns": 1964244935561000,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646552611710490-I-pi_only-stall-t01",
+            "mode": "pi_only",
+            "packet_seq": 5,
+            "qnx_mono_ns": 8568562043061,
+            "sensor": {
+              "seq": 9,
+              "moisture_bp": 1702,
+              "temp_centi": 3214,
+              "humidity_bp": 4555,
+              "last_valid_moisture_ns": 8568449625634,
+              "quality_flags": 3
+            },
+            "pump": {
+              "state": 1,
+              "reason": 1,
+              "changed_ns": 8567682390797
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "POLL",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": false,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465532124330100,
+          "received_host_mono_ns": 1964245431102200,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646552611710490-I-pi_only-stall-t01",
+            "mode": "pi_only",
+            "packet_seq": 6,
+            "qnx_mono_ns": 8569057527066,
+            "sensor": {
+              "seq": 14,
+              "moisture_bp": 1703,
+              "temp_centi": 2431,
+              "humidity_bp": 6019,
+              "last_valid_moisture_ns": 8568949441023,
+              "quality_flags": 3
+            },
+            "pump": {
+              "state": 1,
+              "reason": 1,
+              "changed_ns": 8567682390797
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "POLL",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": false,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465532619696000,
+          "received_host_mono_ns": 1964245926464400,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646552611710490-I-pi_only-stall-t01",
+            "mode": "pi_only",
+            "packet_seq": 7,
+            "qnx_mono_ns": 8569552910418,
+            "sensor": {
+              "seq": 19,
+              "moisture_bp": 1774,
+              "temp_centi": 3157,
+              "humidity_bp": 4610,
+              "last_valid_moisture_ns": 8569454975186,
+              "quality_flags": 3
+            },
+            "pump": {
+              "state": 1,
+              "reason": 1,
+              "changed_ns": 8567682390797
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "POLL",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": false,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465533166835800,
+          "received_host_mono_ns": 1964246473600000,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646552611710490-I-pi_only-stall-t01",
+            "mode": "pi_only",
+            "packet_seq": 8,
+            "qnx_mono_ns": 8570100087192,
+            "sensor": null,
+            "pump": null,
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 1
+            },
+            "event": {
+              "kind": "POLL",
+              "source": "APPLICATION",
+              "snapshot_rc": 260,
+              "broker_connected": false,
+              "sensor_stale": true,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465533611829900,
+          "received_host_mono_ns": 1964246918590700,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646552611710490-I-pi_only-stall-t01",
+            "mode": "pi_only",
+            "packet_seq": 9,
+            "qnx_mono_ns": 8570545083345,
+            "sensor": {
+              "seq": 29,
+              "moisture_bp": 1656,
+              "temp_centi": 3211,
+              "humidity_bp": 4574,
+              "last_valid_moisture_ns": 8570482174685,
+              "quality_flags": 1
+            },
+            "pump": {
+              "state": 1,
+              "reason": 1,
+              "changed_ns": 8570541050307
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 1
+            },
+            "event": {
+              "kind": "POLL",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": false,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465534153138900,
+          "received_host_mono_ns": 1964247459895200,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646552611710490-I-pi_only-stall-t01",
+            "mode": "pi_only",
+            "packet_seq": 10,
+            "qnx_mono_ns": 8571086214084,
+            "sensor": {
+              "seq": 34,
+              "moisture_bp": 1660,
+              "temp_centi": 2430,
+              "humidity_bp": 6097,
+              "last_valid_moisture_ns": 8570977676529,
+              "quality_flags": 3
+            },
+            "pump": {
+              "state": 1,
+              "reason": 1,
+              "changed_ns": 8570541050307
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 1
+            },
+            "event": {
+              "kind": "POLL",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": false,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465534615459500,
+          "received_host_mono_ns": 1964247922212300,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646552611710490-I-pi_only-stall-t01",
+            "mode": "pi_only",
+            "packet_seq": 11,
+            "qnx_mono_ns": 8571548464319,
+            "sensor": {
+              "seq": 39,
+              "moisture_bp": 1650,
+              "temp_centi": 3166,
+              "humidity_bp": 4592,
+              "last_valid_moisture_ns": 8571470854385,
+              "quality_flags": 3
+            },
+            "pump": {
+              "state": 1,
+              "reason": 1,
+              "changed_ns": 8570541050307
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 1
+            },
+            "event": {
+              "kind": "POLL",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": false,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465535121998000,
+          "received_host_mono_ns": 1964248428746600,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646552611710490-I-pi_only-stall-t01",
+            "mode": "pi_only",
+            "packet_seq": 12,
+            "qnx_mono_ns": 8572055102329,
+            "sensor": {
+              "seq": 44,
+              "moisture_bp": 1635,
+              "temp_centi": 2448,
+              "humidity_bp": 6023,
+              "last_valid_moisture_ns": 8571966662523,
+              "quality_flags": 3
+            },
+            "pump": {
+              "state": 1,
+              "reason": 1,
+              "changed_ns": 8570541050307
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 1
+            },
+            "event": {
+              "kind": "POLL",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": false,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465535628550400,
+          "received_host_mono_ns": 1964248935295800,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646552611710490-I-pi_only-stall-t01",
+            "mode": "pi_only",
+            "packet_seq": 13,
+            "qnx_mono_ns": 8572561516446,
+            "sensor": {
+              "seq": 48,
+              "moisture_bp": 1698,
+              "temp_centi": 3180,
+              "humidity_bp": 4407,
+              "last_valid_moisture_ns": 8572351182969,
+              "quality_flags": 3
+            },
+            "pump": {
+              "state": 1,
+              "reason": 1,
+              "changed_ns": 8570541050307
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 1
+            },
+            "event": {
+              "kind": "POLL",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": false,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465536131443300,
+          "received_host_mono_ns": 1964249438184000,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646552611710490-I-pi_only-stall-t01",
+            "mode": "pi_only",
+            "packet_seq": 14,
+            "qnx_mono_ns": 8573064262409,
+            "sensor": {
+              "seq": 53,
+              "moisture_bp": 1709,
+              "temp_centi": 2474,
+              "humidity_bp": 5893,
+              "last_valid_moisture_ns": 8572845605072,
+              "quality_flags": 3
+            },
+            "pump": {
+              "state": 1,
+              "reason": 1,
+              "changed_ns": 8570541050307
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 1
+            },
+            "event": {
+              "kind": "POLL",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": false,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "run_id": "179646553511710490-I-resolution-kill-t01",
+      "packet": {
+        "schema_version": 1,
+        "run_id": "179646553511710490-I-resolution-kill-t01",
+        "mode": "resolution",
+        "packet_seq": 14,
+        "qnx_mono_ns": 8582349961696,
+        "sensor": null,
+        "pump": null,
+        "metrics": {
+          "deadline_misses": null,
+          "ipc_timeouts": 0
+        },
+        "event": {
+          "kind": "POLL",
+          "source": "APPLICATION",
+          "snapshot_rc": 2,
+          "broker_connected": false,
+          "sensor_stale": true,
+          "stale_ms": 350,
+          "telemetry_deadline_misses": 0,
+          "udp_send_errors": 0
+        }
+      },
+      "connection": "DISCONNECTED",
+      "host_receipt_age_s": 44.014,
+      "sensor_age_ms": null,
+      "sensor_stale": true,
+      "source_label": "APPLICATION",
+      "received": 14,
+      "sequence_gaps": 0,
+      "initial_missing": 0,
+      "duplicates": 0,
+      "out_of_order": 0,
+      "last_received_host_ns": "1796465545417746900",
+      "packet_seq_text": "14",
+      "qnx_mono_ns_text": "8582349961696",
+      "recent": [
+        {
+          "received_host_ns": 1796465539906721000,
+          "received_host_mono_ns": 1964253213432700,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646553511710490-I-resolution-kill-t01",
+            "mode": "resolution",
+            "packet_seq": 1,
+            "qnx_mono_ns": 8576838377756,
+            "sensor": null,
+            "pump": null,
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "POLL",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": true,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465539980127200,
+          "received_host_mono_ns": 1964253286839400,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646553511710490-I-resolution-kill-t01",
+            "mode": "resolution",
+            "packet_seq": 2,
+            "qnx_mono_ns": 8576911885711,
+            "sensor": null,
+            "pump": {
+              "state": 0,
+              "reason": 0,
+              "changed_ns": 8576825722114
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "EVENT",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": true,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465540030704800,
+          "received_host_mono_ns": 1964253337415900,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646553511710490-I-resolution-kill-t01",
+            "mode": "resolution",
+            "packet_seq": 3,
+            "qnx_mono_ns": 8576963302959,
+            "sensor": null,
+            "pump": {
+              "state": 1,
+              "reason": 1,
+              "changed_ns": 8576927248063
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "EVENT",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": true,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465540416674400,
+          "received_host_mono_ns": 1964253723381800,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646553511710490-I-resolution-kill-t01",
+            "mode": "resolution",
+            "packet_seq": 4,
+            "qnx_mono_ns": 8577349439247,
+            "sensor": {
+              "seq": 4,
+              "moisture_bp": 1684,
+              "temp_centi": 2494,
+              "humidity_bp": 5933,
+              "last_valid_moisture_ns": 8577240020354,
+              "quality_flags": 3
+            },
+            "pump": {
+              "state": 1,
+              "reason": 1,
+              "changed_ns": 8576927248063
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "POLL",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": false,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465540908869700,
+          "received_host_mono_ns": 1964254215573200,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646553511710490-I-resolution-kill-t01",
+            "mode": "resolution",
+            "packet_seq": 5,
+            "qnx_mono_ns": 8577841524693,
+            "sensor": {
+              "seq": 9,
+              "moisture_bp": 1702,
+              "temp_centi": 3214,
+              "humidity_bp": 4555,
+              "last_valid_moisture_ns": 8577734829144,
+              "quality_flags": 3
+            },
+            "pump": {
+              "state": 1,
+              "reason": 1,
+              "changed_ns": 8576927248063
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "POLL",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": false,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465541401472900,
+          "received_host_mono_ns": 1964254708172300,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646553511710490-I-resolution-kill-t01",
+            "mode": "resolution",
+            "packet_seq": 6,
+            "qnx_mono_ns": 8578334169887,
+            "sensor": {
+              "seq": 14,
+              "moisture_bp": 1703,
+              "temp_centi": 2431,
+              "humidity_bp": 6019,
+              "last_valid_moisture_ns": 8578226988473,
+              "quality_flags": 3
+            },
+            "pump": {
+              "state": 1,
+              "reason": 1,
+              "changed_ns": 8576927248063
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "POLL",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": false,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465541899235300,
+          "received_host_mono_ns": 1964255205930600,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646553511710490-I-resolution-kill-t01",
+            "mode": "resolution",
+            "packet_seq": 7,
+            "qnx_mono_ns": 8578831518082,
+            "sensor": {
+              "seq": 19,
+              "moisture_bp": 1774,
+              "temp_centi": 3157,
+              "humidity_bp": 4610,
+              "last_valid_moisture_ns": 8578728270435,
+              "quality_flags": 3
+            },
+            "pump": {
+              "state": 1,
+              "reason": 1,
+              "changed_ns": 8576927248063
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "POLL",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": false,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465542428115200,
+          "received_host_mono_ns": 1964255734806900,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646553511710490-I-resolution-kill-t01",
+            "mode": "resolution",
+            "packet_seq": 8,
+            "qnx_mono_ns": 8579360587855,
+            "sensor": null,
+            "pump": null,
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "POLL",
+              "source": "APPLICATION",
+              "snapshot_rc": 9,
+              "broker_connected": false,
+              "sensor_stale": true,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465542903914400,
+          "received_host_mono_ns": 1964256210602000,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646553511710490-I-resolution-kill-t01",
+            "mode": "resolution",
+            "packet_seq": 9,
+            "qnx_mono_ns": 8579836363314,
+            "sensor": null,
+            "pump": null,
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "POLL",
+              "source": "APPLICATION",
+              "snapshot_rc": 2,
+              "broker_connected": false,
+              "sensor_stale": true,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465543430462500,
+          "received_host_mono_ns": 1964256737146100,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646553511710490-I-resolution-kill-t01",
+            "mode": "resolution",
+            "packet_seq": 10,
+            "qnx_mono_ns": 8580362935796,
+            "sensor": null,
+            "pump": null,
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "POLL",
+              "source": "APPLICATION",
+              "snapshot_rc": 2,
+              "broker_connected": false,
+              "sensor_stale": true,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465543929767200,
+          "received_host_mono_ns": 1964257236447000,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646553511710490-I-resolution-kill-t01",
+            "mode": "resolution",
+            "packet_seq": 11,
+            "qnx_mono_ns": 8580862261599,
+            "sensor": null,
+            "pump": null,
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "POLL",
+              "source": "APPLICATION",
+              "snapshot_rc": 2,
+              "broker_connected": false,
+              "sensor_stale": true,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465544427037000,
+          "received_host_mono_ns": 1964257733712200,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646553511710490-I-resolution-kill-t01",
+            "mode": "resolution",
+            "packet_seq": 12,
+            "qnx_mono_ns": 8581359428522,
+            "sensor": null,
+            "pump": null,
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "POLL",
+              "source": "APPLICATION",
+              "snapshot_rc": 2,
+              "broker_connected": false,
+              "sensor_stale": true,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465544924346800,
+          "received_host_mono_ns": 1964258231019900,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646553511710490-I-resolution-kill-t01",
+            "mode": "resolution",
+            "packet_seq": 13,
+            "qnx_mono_ns": 8581856473865,
+            "sensor": null,
+            "pump": null,
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "POLL",
+              "source": "APPLICATION",
+              "snapshot_rc": 2,
+              "broker_connected": false,
+              "sensor_stale": true,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465545417746900,
+          "received_host_mono_ns": 1964258724415500,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646553511710490-I-resolution-kill-t01",
+            "mode": "resolution",
+            "packet_seq": 14,
+            "qnx_mono_ns": 8582349961696,
+            "sensor": null,
+            "pump": null,
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "POLL",
+              "source": "APPLICATION",
+              "snapshot_rc": 2,
+              "broker_connected": false,
+              "sensor_stale": true,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "run_id": "179646554413283354-CP1-baseline-t01",
+      "packet": {
+        "schema_version": 1,
+        "run_id": "179646554413283354-CP1-baseline-t01",
+        "mode": "baseline",
+        "packet_seq": 21,
+        "qnx_mono_ns": 8591746212729,
+        "sensor": {
+          "seq": 60,
+          "moisture_bp": 1663,
+          "temp_centi": 2463,
+          "humidity_bp": 5977,
+          "last_valid_moisture_ns": 8591298294715,
+          "quality_flags": 3
+        },
+        "pump": {
+          "state": 0,
+          "reason": 6,
+          "changed_ns": 8591354562578
+        },
+        "metrics": {
+          "deadline_misses": null,
+          "ipc_timeouts": 0
+        },
+        "event": {
+          "kind": "POLL",
+          "source": "APPLICATION",
+          "snapshot_rc": 0,
+          "broker_connected": true,
+          "sensor_stale": true,
+          "stale_ms": 350,
+          "telemetry_deadline_misses": 0,
+          "udp_send_errors": 0
+        }
+      },
+      "connection": "DISCONNECTED",
+      "host_receipt_age_s": 34.618,
+      "sensor_age_ms": 447.918014,
+      "sensor_stale": true,
+      "source_label": "APPLICATION",
+      "received": 21,
+      "sequence_gaps": 0,
+      "initial_missing": 0,
+      "duplicates": 0,
+      "out_of_order": 0,
+      "last_received_host_ns": "1796465554814370600",
+      "packet_seq_text": "21",
+      "qnx_mono_ns_text": "8591746212729",
+      "recent": [
+        {
+          "received_host_ns": 1796465547305913000,
+          "received_host_mono_ns": 1964260612565400,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646554413283354-CP1-baseline-t01",
+            "mode": "baseline",
+            "packet_seq": 1,
+            "qnx_mono_ns": 8584237965847,
+            "sensor": null,
+            "pump": null,
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "POLL",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": true,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465547812835300,
+          "received_host_mono_ns": 1964261119483600,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646554413283354-CP1-baseline-t01",
+            "mode": "baseline",
+            "packet_seq": 2,
+            "qnx_mono_ns": 8584745173533,
+            "sensor": null,
+            "pump": null,
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "POLL",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": true,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465548326430400,
+          "received_host_mono_ns": 1964261633082200,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646554413283354-CP1-baseline-t01",
+            "mode": "baseline",
+            "packet_seq": 3,
+            "qnx_mono_ns": 8585258276819,
+            "sensor": null,
+            "pump": null,
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "POLL",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": true,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465548428813700,
+          "received_host_mono_ns": 1964261735458600,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646554413283354-CP1-baseline-t01",
+            "mode": "baseline",
+            "packet_seq": 4,
+            "qnx_mono_ns": 8585360277511,
+            "sensor": null,
+            "pump": {
+              "state": 0,
+              "reason": 0,
+              "changed_ns": 8585280515585
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "EVENT",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": true,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465548490365100,
+          "received_host_mono_ns": 1964261797008200,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646554413283354-CP1-baseline-t01",
+            "mode": "baseline",
+            "packet_seq": 5,
+            "qnx_mono_ns": 8585422336083,
+            "sensor": null,
+            "pump": {
+              "state": 1,
+              "reason": 1,
+              "changed_ns": 8585421790221
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "EVENT",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": true,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465548820856300,
+          "received_host_mono_ns": 1964262127496800,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646554413283354-CP1-baseline-t01",
+            "mode": "baseline",
+            "packet_seq": 6,
+            "qnx_mono_ns": 8585753042912,
+            "sensor": {
+              "seq": 3,
+              "moisture_bp": 1732,
+              "temp_centi": 2478,
+              "humidity_bp": 5972,
+              "last_valid_moisture_ns": 8585588187749,
+              "quality_flags": 3
+            },
+            "pump": {
+              "state": 1,
+              "reason": 1,
+              "changed_ns": 8585421790221
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "POLL",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": false,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465549312437000,
+          "received_host_mono_ns": 1964262619073800,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646554413283354-CP1-baseline-t01",
+            "mode": "baseline",
+            "packet_seq": 7,
+            "qnx_mono_ns": 8586244759030,
+            "sensor": {
+              "seq": 9,
+              "moisture_bp": 1702,
+              "temp_centi": 3214,
+              "humidity_bp": 4555,
+              "last_valid_moisture_ns": 8586191411965,
+              "quality_flags": 3
+            },
+            "pump": {
+              "state": 1,
+              "reason": 1,
+              "changed_ns": 8585421790221
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "POLL",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": false,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465549807490900,
+          "received_host_mono_ns": 1964263114124400,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646554413283354-CP1-baseline-t01",
+            "mode": "baseline",
+            "packet_seq": 8,
+            "qnx_mono_ns": 8586739508408,
+            "sensor": {
+              "seq": 13,
+              "moisture_bp": 1648,
+              "temp_centi": 2442,
+              "humidity_bp": 6074,
+              "last_valid_moisture_ns": 8586614811404,
+              "quality_flags": 3
+            },
+            "pump": {
+              "state": 1,
+              "reason": 1,
+              "changed_ns": 8585421790221
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "POLL",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": false,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465550300307400,
+          "received_host_mono_ns": 1964263606938200,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646554413283354-CP1-baseline-t01",
+            "mode": "baseline",
+            "packet_seq": 9,
+            "qnx_mono_ns": 8587232243525,
+            "sensor": {
+              "seq": 18,
+              "moisture_bp": 1752,
+              "temp_centi": 3172,
+              "humidity_bp": 4379,
+              "last_valid_moisture_ns": 8587122811875,
+              "quality_flags": 3
+            },
+            "pump": {
+              "state": 1,
+              "reason": 1,
+              "changed_ns": 8585421790221
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "POLL",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": false,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465550837326100,
+          "received_host_mono_ns": 1964264143951300,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646554413283354-CP1-baseline-t01",
+            "mode": "baseline",
+            "packet_seq": 10,
+            "qnx_mono_ns": 8587769367136,
+            "sensor": {
+              "seq": 19,
+              "moisture_bp": 1774,
+              "temp_centi": 3157,
+              "humidity_bp": 4610,
+              "last_valid_moisture_ns": 8587182234753,
+              "quality_flags": 3
+            },
+            "pump": {
+              "state": 1,
+              "reason": 1,
+              "changed_ns": 8585421790221
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "POLL",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": true,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465550852038500,
+          "received_host_mono_ns": 1964264158663000,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646554413283354-CP1-baseline-t01",
+            "mode": "baseline",
+            "packet_seq": 11,
+            "qnx_mono_ns": 8587783748568,
+            "sensor": {
+              "seq": 19,
+              "moisture_bp": 1774,
+              "temp_centi": 3157,
+              "humidity_bp": 4610,
+              "last_valid_moisture_ns": 8587182234753,
+              "quality_flags": 3
+            },
+            "pump": {
+              "state": 2,
+              "reason": 3,
+              "changed_ns": 8587769161756
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "EVENT",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": true,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465551301647000,
+          "received_host_mono_ns": 1964264608267900,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646554413283354-CP1-baseline-t01",
+            "mode": "baseline",
+            "packet_seq": 12,
+            "qnx_mono_ns": 8588232811011,
+            "sensor": {
+              "seq": 28,
+              "moisture_bp": 1681,
+              "temp_centi": 3216,
+              "humidity_bp": 4541,
+              "last_valid_moisture_ns": 8588111722746,
+              "quality_flags": 1
+            },
+            "pump": {
+              "state": 2,
+              "reason": 3,
+              "changed_ns": 8587769161756
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "POLL",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": false,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465551401581200,
+          "received_host_mono_ns": 1964264708202100,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646554413283354-CP1-baseline-t01",
+            "mode": "baseline",
+            "packet_seq": 13,
+            "qnx_mono_ns": 8588333142428,
+            "sensor": {
+              "seq": 29,
+              "moisture_bp": 1656,
+              "temp_centi": 3211,
+              "humidity_bp": 4574,
+              "last_valid_moisture_ns": 8588182070638,
+              "quality_flags": 1
+            },
+            "pump": {
+              "state": 1,
+              "reason": 1,
+              "changed_ns": 8588332652998
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "EVENT",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": false,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465551841290400,
+          "received_host_mono_ns": 1964265147907100,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646554413283354-CP1-baseline-t01",
+            "mode": "baseline",
+            "packet_seq": 14,
+            "qnx_mono_ns": 8588773449953,
+            "sensor": {
+              "seq": 34,
+              "moisture_bp": 1660,
+              "temp_centi": 2430,
+              "humidity_bp": 6097,
+              "last_valid_moisture_ns": 8588683003752,
+              "quality_flags": 3
+            },
+            "pump": {
+              "state": 1,
+              "reason": 1,
+              "changed_ns": 8588332652998
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "POLL",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": false,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465552337115300,
+          "received_host_mono_ns": 1964265643733600,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646554413283354-CP1-baseline-t01",
+            "mode": "baseline",
+            "packet_seq": 15,
+            "qnx_mono_ns": 8589268545422,
+            "sensor": {
+              "seq": 39,
+              "moisture_bp": 1650,
+              "temp_centi": 3166,
+              "humidity_bp": 4592,
+              "last_valid_moisture_ns": 8589212604302,
+              "quality_flags": 3
+            },
+            "pump": {
+              "state": 1,
+              "reason": 1,
+              "changed_ns": 8588332652998
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "POLL",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": false,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465552810808500,
+          "received_host_mono_ns": 1964266117417800,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646554413283354-CP1-baseline-t01",
+            "mode": "baseline",
+            "packet_seq": 16,
+            "qnx_mono_ns": 8589742309949,
+            "sensor": {
+              "seq": 43,
+              "moisture_bp": 1727,
+              "temp_centi": 2456,
+              "humidity_bp": 6089,
+              "last_valid_moisture_ns": 8589597453241,
+              "quality_flags": 3
+            },
+            "pump": {
+              "state": 1,
+              "reason": 1,
+              "changed_ns": 8588332652998
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "POLL",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": false,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465553320883800,
+          "received_host_mono_ns": 1964266627489200,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646554413283354-CP1-baseline-t01",
+            "mode": "baseline",
+            "packet_seq": 17,
+            "qnx_mono_ns": 8590252923550,
+            "sensor": {
+              "seq": 48,
+              "moisture_bp": 1698,
+              "temp_centi": 3180,
+              "humidity_bp": 4407,
+              "last_valid_moisture_ns": 8590089406822,
+              "quality_flags": 3
+            },
+            "pump": {
+              "state": 1,
+              "reason": 1,
+              "changed_ns": 8588332652998
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "POLL",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": false,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465553818917700,
+          "received_host_mono_ns": 1964267125518700,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646554413283354-CP1-baseline-t01",
+            "mode": "baseline",
+            "packet_seq": 18,
+            "qnx_mono_ns": 8590751012878,
+            "sensor": {
+              "seq": 53,
+              "moisture_bp": 1709,
+              "temp_centi": 2474,
+              "humidity_bp": 5893,
+              "last_valid_moisture_ns": 8590585055938,
+              "quality_flags": 3
+            },
+            "pump": {
+              "state": 1,
+              "reason": 1,
+              "changed_ns": 8588332652998
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "POLL",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": false,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465554313420900,
+          "received_host_mono_ns": 1964267620018100,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646554413283354-CP1-baseline-t01",
+            "mode": "baseline",
+            "packet_seq": 19,
+            "qnx_mono_ns": 8591245454107,
+            "sensor": {
+              "seq": 59,
+              "moisture_bp": 1663,
+              "temp_centi": 3161,
+              "humidity_bp": 4385,
+              "last_valid_moisture_ns": 8591189772157,
+              "quality_flags": 3
+            },
+            "pump": {
+              "state": 1,
+              "reason": 1,
+              "changed_ns": 8588332652998
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "POLL",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": false,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465554423247500,
+          "received_host_mono_ns": 1964267729843800,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646554413283354-CP1-baseline-t01",
+            "mode": "baseline",
+            "packet_seq": 20,
+            "qnx_mono_ns": 8591355196585,
+            "sensor": {
+              "seq": 60,
+              "moisture_bp": 1663,
+              "temp_centi": 2463,
+              "humidity_bp": 5977,
+              "last_valid_moisture_ns": 8591298294715,
+              "quality_flags": 3
+            },
+            "pump": {
+              "state": 0,
+              "reason": 6,
+              "changed_ns": 8591354562578
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "EVENT",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": false,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465554814370600,
+          "received_host_mono_ns": 1964268120963700,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646554413283354-CP1-baseline-t01",
+            "mode": "baseline",
+            "packet_seq": 21,
+            "qnx_mono_ns": 8591746212729,
+            "sensor": {
+              "seq": 60,
+              "moisture_bp": 1663,
+              "temp_centi": 2463,
+              "humidity_bp": 5977,
+              "last_valid_moisture_ns": 8591298294715,
+              "quality_flags": 3
+            },
+            "pump": {
+              "state": 0,
+              "reason": 6,
+              "changed_ns": 8591354562578
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "POLL",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": true,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "run_id": "179646555413283354-CP1-pi_only-t01",
+      "packet": {
+        "schema_version": 1,
+        "run_id": "179646555413283354-CP1-pi_only-t01",
+        "mode": "pi_only",
+        "packet_seq": 20,
+        "qnx_mono_ns": 8602064016616,
+        "sensor": {
+          "seq": 60,
+          "moisture_bp": 1663,
+          "temp_centi": 2463,
+          "humidity_bp": 5977,
+          "last_valid_moisture_ns": 8601601977838,
+          "quality_flags": 3
+        },
+        "pump": {
+          "state": 0,
+          "reason": 6,
+          "changed_ns": 8601680779995
+        },
+        "metrics": {
+          "deadline_misses": null,
+          "ipc_timeouts": 0
+        },
+        "event": {
+          "kind": "POLL",
+          "source": "APPLICATION",
+          "snapshot_rc": 0,
+          "broker_connected": true,
+          "sensor_stale": true,
+          "stale_ms": 350,
+          "telemetry_deadline_misses": 0,
+          "udp_send_errors": 0
+        }
+      },
+      "connection": "DISCONNECTED",
+      "host_receipt_age_s": 24.299,
+      "sensor_age_ms": 462.038778,
+      "sensor_stale": true,
+      "source_label": "APPLICATION",
+      "received": 20,
+      "sequence_gaps": 0,
+      "initial_missing": 0,
+      "duplicates": 0,
+      "out_of_order": 0,
+      "last_received_host_ns": "1796465565132872100",
+      "packet_seq_text": "20",
+      "qnx_mono_ns_text": "8602064016616",
+      "recent": [
+        {
+          "received_host_ns": 1796465557637680400,
+          "received_host_mono_ns": 1964270944251200,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646555413283354-CP1-pi_only-t01",
+            "mode": "pi_only",
+            "packet_seq": 1,
+            "qnx_mono_ns": 8594568723832,
+            "sensor": null,
+            "pump": null,
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "POLL",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": true,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465558157638100,
+          "received_host_mono_ns": 1964271464205400,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646555413283354-CP1-pi_only-t01",
+            "mode": "pi_only",
+            "packet_seq": 2,
+            "qnx_mono_ns": 8595089318909,
+            "sensor": null,
+            "pump": null,
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "POLL",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": true,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465558652247300,
+          "received_host_mono_ns": 1964271958810400,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646555413283354-CP1-pi_only-t01",
+            "mode": "pi_only",
+            "packet_seq": 3,
+            "qnx_mono_ns": 8595583910108,
+            "sensor": null,
+            "pump": null,
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "POLL",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": true,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465558761701900,
+          "received_host_mono_ns": 1964272068264100,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646555413283354-CP1-pi_only-t01",
+            "mode": "pi_only",
+            "packet_seq": 4,
+            "qnx_mono_ns": 8595693298472,
+            "sensor": null,
+            "pump": {
+              "state": 0,
+              "reason": 0,
+              "changed_ns": 8595600297465
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "EVENT",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": true,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465558814906800,
+          "received_host_mono_ns": 1964272121468600,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646555413283354-CP1-pi_only-t01",
+            "mode": "pi_only",
+            "packet_seq": 5,
+            "qnx_mono_ns": 8595746580268,
+            "sensor": null,
+            "pump": {
+              "state": 1,
+              "reason": 1,
+              "changed_ns": 8595745995807
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "EVENT",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": true,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465559144447400,
+          "received_host_mono_ns": 1964272451006200,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646555413283354-CP1-pi_only-t01",
+            "mode": "pi_only",
+            "packet_seq": 6,
+            "qnx_mono_ns": 8596076096243,
+            "sensor": {
+              "seq": 3,
+              "moisture_bp": 1732,
+              "temp_centi": 2478,
+              "humidity_bp": 5972,
+              "last_valid_moisture_ns": 8595909816445,
+              "quality_flags": 3
+            },
+            "pump": {
+              "state": 1,
+              "reason": 1,
+              "changed_ns": 8595745995807
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "POLL",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": false,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465559638774200,
+          "received_host_mono_ns": 1964272945329600,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646555413283354-CP1-pi_only-t01",
+            "mode": "pi_only",
+            "packet_seq": 7,
+            "qnx_mono_ns": 8596570232844,
+            "sensor": {
+              "seq": 9,
+              "moisture_bp": 1702,
+              "temp_centi": 3214,
+              "humidity_bp": 4555,
+              "last_valid_moisture_ns": 8596516918861,
+              "quality_flags": 3
+            },
+            "pump": {
+              "state": 1,
+              "reason": 1,
+              "changed_ns": 8595745995807
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "POLL",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": false,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465560133501000,
+          "received_host_mono_ns": 1964273440051800,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646555413283354-CP1-pi_only-t01",
+            "mode": "pi_only",
+            "packet_seq": 8,
+            "qnx_mono_ns": 8597065178270,
+            "sensor": {
+              "seq": 13,
+              "moisture_bp": 1648,
+              "temp_centi": 2442,
+              "humidity_bp": 6074,
+              "last_valid_moisture_ns": 8596901933805,
+              "quality_flags": 3
+            },
+            "pump": {
+              "state": 1,
+              "reason": 1,
+              "changed_ns": 8595745995807
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "POLL",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": false,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465560684288700,
+          "received_host_mono_ns": 1964273990835400,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646555413283354-CP1-pi_only-t01",
+            "mode": "pi_only",
+            "packet_seq": 9,
+            "qnx_mono_ns": 8597615549634,
+            "sensor": {
+              "seq": 19,
+              "moisture_bp": 1774,
+              "temp_centi": 3157,
+              "humidity_bp": 4610,
+              "last_valid_moisture_ns": 8597504352015,
+              "quality_flags": 3
+            },
+            "pump": {
+              "state": 1,
+              "reason": 1,
+              "changed_ns": 8595745995807
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "POLL",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": false,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465561128731300,
+          "received_host_mono_ns": 1964274435276100,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646555413283354-CP1-pi_only-t01",
+            "mode": "pi_only",
+            "packet_seq": 10,
+            "qnx_mono_ns": 8598059835058,
+            "sensor": {
+              "seq": 24,
+              "moisture_bp": 1774,
+              "temp_centi": 2465,
+              "humidity_bp": 6009,
+              "last_valid_moisture_ns": 8597504352015,
+              "quality_flags": 24
+            },
+            "pump": {
+              "state": 2,
+              "reason": 3,
+              "changed_ns": 8597874660493
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "EVENT",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": true,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465561132121300,
+          "received_host_mono_ns": 1964274438664100,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646555413283354-CP1-pi_only-t01",
+            "mode": "pi_only",
+            "packet_seq": 11,
+            "qnx_mono_ns": 8598063067426,
+            "sensor": {
+              "seq": 24,
+              "moisture_bp": 1774,
+              "temp_centi": 2465,
+              "humidity_bp": 6009,
+              "last_valid_moisture_ns": 8597504352015,
+              "quality_flags": 24
+            },
+            "pump": {
+              "state": 2,
+              "reason": 3,
+              "changed_ns": 8597874660493
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "EVENT",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": true,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465561673043000,
+          "received_host_mono_ns": 1964274979581600,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646555413283354-CP1-pi_only-t01",
+            "mode": "pi_only",
+            "packet_seq": 12,
+            "qnx_mono_ns": 8598604584031,
+            "sensor": {
+              "seq": 29,
+              "moisture_bp": 1656,
+              "temp_centi": 3211,
+              "humidity_bp": 4574,
+              "last_valid_moisture_ns": 8598520740660,
+              "quality_flags": 1
+            },
+            "pump": {
+              "state": 1,
+              "reason": 1,
+              "changed_ns": 8598604142983
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "EVENT",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": false,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465562164693400,
+          "received_host_mono_ns": 1964275471228400,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646555413283354-CP1-pi_only-t01",
+            "mode": "pi_only",
+            "packet_seq": 13,
+            "qnx_mono_ns": 8599095974910,
+            "sensor": {
+              "seq": 34,
+              "moisture_bp": 1660,
+              "temp_centi": 2430,
+              "humidity_bp": 6097,
+              "last_valid_moisture_ns": 8599010913267,
+              "quality_flags": 3
+            },
+            "pump": {
+              "state": 1,
+              "reason": 1,
+              "changed_ns": 8598604142983
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "POLL",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": false,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465562665823100,
+          "received_host_mono_ns": 1964275972355200,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646555413283354-CP1-pi_only-t01",
+            "mode": "pi_only",
+            "packet_seq": 14,
+            "qnx_mono_ns": 8599597071319,
+            "sensor": {
+              "seq": 38,
+              "moisture_bp": 1712,
+              "temp_centi": 3236,
+              "humidity_bp": 4458,
+              "last_valid_moisture_ns": 8599427429583,
+              "quality_flags": 3
+            },
+            "pump": {
+              "state": 1,
+              "reason": 1,
+              "changed_ns": 8598604142983
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "POLL",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": false,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465563152822300,
+          "received_host_mono_ns": 1964276459349200,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646555413283354-CP1-pi_only-t01",
+            "mode": "pi_only",
+            "packet_seq": 15,
+            "qnx_mono_ns": 8600084429833,
+            "sensor": {
+              "seq": 44,
+              "moisture_bp": 1635,
+              "temp_centi": 2448,
+              "humidity_bp": 6023,
+              "last_valid_moisture_ns": 8600029834050,
+              "quality_flags": 3
+            },
+            "pump": {
+              "state": 1,
+              "reason": 1,
+              "changed_ns": 8598604142983
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "POLL",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": false,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465563650817100,
+          "received_host_mono_ns": 1964276957340300,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646555413283354-CP1-pi_only-t01",
+            "mode": "pi_only",
+            "packet_seq": 16,
+            "qnx_mono_ns": 8600582132552,
+            "sensor": {
+              "seq": 49,
+              "moisture_bp": 1698,
+              "temp_centi": 3250,
+              "humidity_bp": 4499,
+              "last_valid_moisture_ns": 8600511157263,
+              "quality_flags": 3
+            },
+            "pump": {
+              "state": 1,
+              "reason": 1,
+              "changed_ns": 8598604142983
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "POLL",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": false,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465564147344400,
+          "received_host_mono_ns": 1964277453863600,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646555413283354-CP1-pi_only-t01",
+            "mode": "pi_only",
+            "packet_seq": 17,
+            "qnx_mono_ns": 8601078703580,
+            "sensor": {
+              "seq": 53,
+              "moisture_bp": 1709,
+              "temp_centi": 2474,
+              "humidity_bp": 5893,
+              "last_valid_moisture_ns": 8600911498307,
+              "quality_flags": 3
+            },
+            "pump": {
+              "state": 1,
+              "reason": 1,
+              "changed_ns": 8598604142983
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "POLL",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": false,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465564638825400,
+          "received_host_mono_ns": 1964277945340900,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646555413283354-CP1-pi_only-t01",
+            "mode": "pi_only",
+            "packet_seq": 18,
+            "qnx_mono_ns": 8601570065602,
+            "sensor": {
+              "seq": 59,
+              "moisture_bp": 1663,
+              "temp_centi": 3161,
+              "humidity_bp": 4385,
+              "last_valid_moisture_ns": 8601515689932,
+              "quality_flags": 3
+            },
+            "pump": {
+              "state": 1,
+              "reason": 1,
+              "changed_ns": 8598604142983
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "POLL",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": false,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465564750341200,
+          "received_host_mono_ns": 1964278056855600,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646555413283354-CP1-pi_only-t01",
+            "mode": "pi_only",
+            "packet_seq": 19,
+            "qnx_mono_ns": 8601681615187,
+            "sensor": {
+              "seq": 60,
+              "moisture_bp": 1663,
+              "temp_centi": 2463,
+              "humidity_bp": 5977,
+              "last_valid_moisture_ns": 8601601977838,
+              "quality_flags": 3
+            },
+            "pump": {
+              "state": 0,
+              "reason": 6,
+              "changed_ns": 8601680779995
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "EVENT",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": false,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465565132872100,
+          "received_host_mono_ns": 1964278439384300,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646555413283354-CP1-pi_only-t01",
+            "mode": "pi_only",
+            "packet_seq": 20,
+            "qnx_mono_ns": 8602064016616,
+            "sensor": {
+              "seq": 60,
+              "moisture_bp": 1663,
+              "temp_centi": 2463,
+              "humidity_bp": 5977,
+              "last_valid_moisture_ns": 8601601977838,
+              "quality_flags": 3
+            },
+            "pump": {
+              "state": 0,
+              "reason": 6,
+              "changed_ns": 8601680779995
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "POLL",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": true,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "run_id": "179646556413283354-CP1-ipc_only-t01",
+      "packet": {
+        "schema_version": 1,
+        "run_id": "179646556413283354-CP1-ipc_only-t01",
+        "mode": "ipc_only",
+        "packet_seq": 22,
+        "qnx_mono_ns": 8612333582491,
+        "sensor": {
+          "seq": 59,
+          "moisture_bp": 1663,
+          "temp_centi": 3161,
+          "humidity_bp": 4385,
+          "last_valid_moisture_ns": 8611784065206,
+          "quality_flags": 3
+        },
+        "pump": {
+          "state": 0,
+          "reason": 6,
+          "changed_ns": 8611952756524
+        },
+        "metrics": {
+          "deadline_misses": null,
+          "ipc_timeouts": 0
+        },
+        "event": {
+          "kind": "POLL",
+          "source": "APPLICATION",
+          "snapshot_rc": 0,
+          "broker_connected": true,
+          "sensor_stale": true,
+          "stale_ms": 350,
+          "telemetry_deadline_misses": 0,
+          "udp_send_errors": 0
+        }
+      },
+      "connection": "DISCONNECTED",
+      "host_receipt_age_s": 14.029,
+      "sensor_age_ms": 549.517285,
+      "sensor_stale": true,
+      "source_label": "APPLICATION",
+      "received": 22,
+      "sequence_gaps": 0,
+      "initial_missing": 0,
+      "duplicates": 0,
+      "out_of_order": 0,
+      "last_received_host_ns": "1796465575402806900",
+      "packet_seq_text": "22",
+      "qnx_mono_ns_text": "8612333582491",
+      "recent": [
+        {
+          "received_host_ns": 1796465567902856800,
+          "received_host_mono_ns": 1964281209346200,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646556413283354-CP1-ipc_only-t01",
+            "mode": "ipc_only",
+            "packet_seq": 1,
+            "qnx_mono_ns": 8604833362402,
+            "sensor": null,
+            "pump": null,
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "POLL",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": true,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465568427876500,
+          "received_host_mono_ns": 1964281734362200,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646556413283354-CP1-ipc_only-t01",
+            "mode": "ipc_only",
+            "packet_seq": 2,
+            "qnx_mono_ns": 8605359019192,
+            "sensor": null,
+            "pump": null,
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "POLL",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": true,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465568922541400,
+          "received_host_mono_ns": 1964282229022800,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646556413283354-CP1-ipc_only-t01",
+            "mode": "ipc_only",
+            "packet_seq": 3,
+            "qnx_mono_ns": 8605853747860,
+            "sensor": null,
+            "pump": null,
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "POLL",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": true,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465569033747700,
+          "received_host_mono_ns": 1964282340228400,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646556413283354-CP1-ipc_only-t01",
+            "mode": "ipc_only",
+            "packet_seq": 4,
+            "qnx_mono_ns": 8605964660366,
+            "sensor": null,
+            "pump": {
+              "state": 0,
+              "reason": 0,
+              "changed_ns": 8605871523435
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "EVENT",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": true,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465569088190600,
+          "received_host_mono_ns": 1964282394670900,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646556413283354-CP1-ipc_only-t01",
+            "mode": "ipc_only",
+            "packet_seq": 5,
+            "qnx_mono_ns": 8606019322921,
+            "sensor": null,
+            "pump": {
+              "state": 1,
+              "reason": 1,
+              "changed_ns": 8606018612678
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "EVENT",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": true,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465569413853100,
+          "received_host_mono_ns": 1964282720330900,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646556413283354-CP1-ipc_only-t01",
+            "mode": "ipc_only",
+            "packet_seq": 6,
+            "qnx_mono_ns": 8606345036647,
+            "sensor": {
+              "seq": 4,
+              "moisture_bp": 1684,
+              "temp_centi": 2494,
+              "humidity_bp": 5933,
+              "last_valid_moisture_ns": 8606281186130,
+              "quality_flags": 3
+            },
+            "pump": {
+              "state": 1,
+              "reason": 1,
+              "changed_ns": 8606018612678
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "POLL",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": false,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465569911307300,
+          "received_host_mono_ns": 1964283217781300,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646556413283354-CP1-ipc_only-t01",
+            "mode": "ipc_only",
+            "packet_seq": 7,
+            "qnx_mono_ns": 8606842271190,
+            "sensor": {
+              "seq": 8,
+              "moisture_bp": 1681,
+              "temp_centi": 3200,
+              "humidity_bp": 4443,
+              "last_valid_moisture_ns": 8606677026050,
+              "quality_flags": 3
+            },
+            "pump": {
+              "state": 1,
+              "reason": 1,
+              "changed_ns": 8606018612678
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "POLL",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": false,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465570406910500,
+          "received_host_mono_ns": 1964283713380200,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646556413283354-CP1-ipc_only-t01",
+            "mode": "ipc_only",
+            "packet_seq": 8,
+            "qnx_mono_ns": 8607337904043,
+            "sensor": {
+              "seq": 14,
+              "moisture_bp": 1703,
+              "temp_centi": 2431,
+              "humidity_bp": 6019,
+              "last_valid_moisture_ns": 8607280980187,
+              "quality_flags": 3
+            },
+            "pump": {
+              "state": 1,
+              "reason": 1,
+              "changed_ns": 8606018612678
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "POLL",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": false,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465570900700800,
+          "received_host_mono_ns": 1964284207166800,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646556413283354-CP1-ipc_only-t01",
+            "mode": "ipc_only",
+            "packet_seq": 9,
+            "qnx_mono_ns": 8607831750024,
+            "sensor": {
+              "seq": 18,
+              "moisture_bp": 1752,
+              "temp_centi": 3172,
+              "humidity_bp": 4379,
+              "last_valid_moisture_ns": 8607719170002,
+              "quality_flags": 3
+            },
+            "pump": {
+              "state": 1,
+              "reason": 1,
+              "changed_ns": 8606018612678
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "POLL",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": false,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465571302060200,
+          "received_host_mono_ns": 1964284608522700,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646556413283354-CP1-ipc_only-t01",
+            "mode": "ipc_only",
+            "packet_seq": 10,
+            "qnx_mono_ns": 8608232627100,
+            "sensor": {
+              "seq": 22,
+              "moisture_bp": 1774,
+              "temp_centi": 2443,
+              "humidity_bp": 5876,
+              "last_valid_moisture_ns": 8607804895924,
+              "quality_flags": 16
+            },
+            "pump": {
+              "state": 2,
+              "reason": 3,
+              "changed_ns": 8608167896738
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "EVENT",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": true,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465571322336100,
+          "received_host_mono_ns": 1964284628798500,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646556413283354-CP1-ipc_only-t01",
+            "mode": "ipc_only",
+            "packet_seq": 11,
+            "qnx_mono_ns": 8608253073373,
+            "sensor": {
+              "seq": 22,
+              "moisture_bp": 1774,
+              "temp_centi": 2443,
+              "humidity_bp": 5876,
+              "last_valid_moisture_ns": 8607804895924,
+              "quality_flags": 16
+            },
+            "pump": {
+              "state": 2,
+              "reason": 3,
+              "changed_ns": 8608167896738
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "EVENT",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": true,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465571418110500,
+          "received_host_mono_ns": 1964284724572600,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646556413283354-CP1-ipc_only-t01",
+            "mode": "ipc_only",
+            "packet_seq": 12,
+            "qnx_mono_ns": 8608349061012,
+            "sensor": {
+              "seq": 23,
+              "moisture_bp": 1774,
+              "temp_centi": 2412,
+              "humidity_bp": 6010,
+              "last_valid_moisture_ns": 8607804895924,
+              "quality_flags": 24
+            },
+            "pump": {
+              "state": 2,
+              "reason": 3,
+              "changed_ns": 8608167896738
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "POLL",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": true,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465571896470500,
+          "received_host_mono_ns": 1964285202928600,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646556413283354-CP1-ipc_only-t01",
+            "mode": "ipc_only",
+            "packet_seq": 13,
+            "qnx_mono_ns": 8608827237251,
+            "sensor": {
+              "seq": 29,
+              "moisture_bp": 1656,
+              "temp_centi": 3211,
+              "humidity_bp": 4574,
+              "last_valid_moisture_ns": 8608777794852,
+              "quality_flags": 1
+            },
+            "pump": {
+              "state": 2,
+              "reason": 3,
+              "changed_ns": 8608167896738
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "POLL",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": false,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465571943917100,
+          "received_host_mono_ns": 1964285250375100,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646556413283354-CP1-ipc_only-t01",
+            "mode": "ipc_only",
+            "packet_seq": 14,
+            "qnx_mono_ns": 8608874905989,
+            "sensor": {
+              "seq": 29,
+              "moisture_bp": 1656,
+              "temp_centi": 3211,
+              "humidity_bp": 4574,
+              "last_valid_moisture_ns": 8608777794852,
+              "quality_flags": 1
+            },
+            "pump": {
+              "state": 1,
+              "reason": 1,
+              "changed_ns": 8608874608349
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "EVENT",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": false,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465572429623000,
+          "received_host_mono_ns": 1964285736077100,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646556413283354-CP1-ipc_only-t01",
+            "mode": "ipc_only",
+            "packet_seq": 15,
+            "qnx_mono_ns": 8609360637997,
+            "sensor": {
+              "seq": 33,
+              "moisture_bp": 1686,
+              "temp_centi": 2429,
+              "humidity_bp": 5917,
+              "last_valid_moisture_ns": 8609200436023,
+              "quality_flags": 3
+            },
+            "pump": {
+              "state": 1,
+              "reason": 1,
+              "changed_ns": 8608874608349
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "POLL",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": false,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465572929861600,
+          "received_host_mono_ns": 1964286236311600,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646556413283354-CP1-ipc_only-t01",
+            "mode": "ipc_only",
+            "packet_seq": 16,
+            "qnx_mono_ns": 8609860818034,
+            "sensor": {
+              "seq": 39,
+              "moisture_bp": 1650,
+              "temp_centi": 3166,
+              "humidity_bp": 4592,
+              "last_valid_moisture_ns": 8609774140176,
+              "quality_flags": 3
+            },
+            "pump": {
+              "state": 1,
+              "reason": 1,
+              "changed_ns": 8608874608349
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "POLL",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": false,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465573424798200,
+          "received_host_mono_ns": 1964286731244300,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646556413283354-CP1-ipc_only-t01",
+            "mode": "ipc_only",
+            "packet_seq": 17,
+            "qnx_mono_ns": 8610355705122,
+            "sensor": {
+              "seq": 43,
+              "moisture_bp": 1727,
+              "temp_centi": 2456,
+              "humidity_bp": 6089,
+              "last_valid_moisture_ns": 8610192934044,
+              "quality_flags": 3
+            },
+            "pump": {
+              "state": 1,
+              "reason": 1,
+              "changed_ns": 8608874608349
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "POLL",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": false,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465573918565400,
+          "received_host_mono_ns": 1964287225007500,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646556413283354-CP1-ipc_only-t01",
+            "mode": "ipc_only",
+            "packet_seq": 18,
+            "qnx_mono_ns": 8610849359143,
+            "sensor": {
+              "seq": 49,
+              "moisture_bp": 1698,
+              "temp_centi": 3250,
+              "humidity_bp": 4499,
+              "last_valid_moisture_ns": 8610797973506,
+              "quality_flags": 3
+            },
+            "pump": {
+              "state": 1,
+              "reason": 1,
+              "changed_ns": 8608874608349
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "POLL",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": false,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465574413151300,
+          "received_host_mono_ns": 1964287719589400,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646556413283354-CP1-ipc_only-t01",
+            "mode": "ipc_only",
+            "packet_seq": 19,
+            "qnx_mono_ns": 8611344099917,
+            "sensor": {
+              "seq": 54,
+              "moisture_bp": 1724,
+              "temp_centi": 2420,
+              "humidity_bp": 6024,
+              "last_valid_moisture_ns": 8611289770923,
+              "quality_flags": 3
+            },
+            "pump": {
+              "state": 1,
+              "reason": 1,
+              "changed_ns": 8608874608349
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "POLL",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": false,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465574909613700,
+          "received_host_mono_ns": 1964288216048100,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646556413283354-CP1-ipc_only-t01",
+            "mode": "ipc_only",
+            "packet_seq": 20,
+            "qnx_mono_ns": 8611840364050,
+            "sensor": {
+              "seq": 58,
+              "moisture_bp": 1682,
+              "temp_centi": 3229,
+              "humidity_bp": 4566,
+              "last_valid_moisture_ns": 8611674781449,
+              "quality_flags": 3
+            },
+            "pump": {
+              "state": 1,
+              "reason": 1,
+              "changed_ns": 8608874608349
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "POLL",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": false,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465575022671300,
+          "received_host_mono_ns": 1964288329104500,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646556413283354-CP1-ipc_only-t01",
+            "mode": "ipc_only",
+            "packet_seq": 21,
+            "qnx_mono_ns": 8611953465868,
+            "sensor": {
+              "seq": 59,
+              "moisture_bp": 1663,
+              "temp_centi": 3161,
+              "humidity_bp": 4385,
+              "last_valid_moisture_ns": 8611784065206,
+              "quality_flags": 3
+            },
+            "pump": {
+              "state": 0,
+              "reason": 6,
+              "changed_ns": 8611952756524
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "EVENT",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": false,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465575402806900,
+          "received_host_mono_ns": 1964288709237900,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646556413283354-CP1-ipc_only-t01",
+            "mode": "ipc_only",
+            "packet_seq": 22,
+            "qnx_mono_ns": 8612333582491,
+            "sensor": {
+              "seq": 59,
+              "moisture_bp": 1663,
+              "temp_centi": 3161,
+              "humidity_bp": 4385,
+              "last_valid_moisture_ns": 8611784065206,
+              "quality_flags": 3
+            },
+            "pump": {
+              "state": 0,
+              "reason": 6,
+              "changed_ns": 8611952756524
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "POLL",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": true,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "run_id": "179646557513283354-CP1-resolution-t01",
+      "packet": {
+        "schema_version": 1,
+        "run_id": "179646557513283354-CP1-resolution-t01",
+        "mode": "resolution",
+        "packet_seq": 21,
+        "qnx_mono_ns": 8622659199818,
+        "sensor": {
+          "seq": 59,
+          "moisture_bp": 1663,
+          "temp_centi": 3161,
+          "humidity_bp": 4385,
+          "last_valid_moisture_ns": 8622108009353,
+          "quality_flags": 3
+        },
+        "pump": {
+          "state": 0,
+          "reason": 6,
+          "changed_ns": 8622220677277
+        },
+        "metrics": {
+          "deadline_misses": null,
+          "ipc_timeouts": 0
+        },
+        "event": {
+          "kind": "POLL",
+          "source": "APPLICATION",
+          "snapshot_rc": 0,
+          "broker_connected": true,
+          "sensor_stale": true,
+          "stale_ms": 350,
+          "telemetry_deadline_misses": 0,
+          "udp_send_errors": 0
+        }
+      },
+      "connection": "DISCONNECTED",
+      "host_receipt_age_s": 3.703,
+      "sensor_age_ms": 551.190465,
+      "sensor_stale": true,
+      "source_label": "APPLICATION",
+      "received": 21,
+      "sequence_gaps": 0,
+      "initial_missing": 0,
+      "duplicates": 0,
+      "out_of_order": 0,
+      "last_received_host_ns": "1796465585729118600",
+      "packet_seq_text": "21",
+      "qnx_mono_ns_text": "8622659199818",
+      "recent": [
+        {
+          "received_host_ns": 1796465578226582300,
+          "received_host_mono_ns": 1964291532990300,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646557513283354-CP1-resolution-t01",
+            "mode": "resolution",
+            "packet_seq": 1,
+            "qnx_mono_ns": 8615156888503,
+            "sensor": null,
+            "pump": null,
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "POLL",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": true,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465578750271100,
+          "received_host_mono_ns": 1964292056675100,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646557513283354-CP1-resolution-t01",
+            "mode": "resolution",
+            "packet_seq": 2,
+            "qnx_mono_ns": 8615680821158,
+            "sensor": null,
+            "pump": null,
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "POLL",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": true,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465579246184300,
+          "received_host_mono_ns": 1964292552584200,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646557513283354-CP1-resolution-t01",
+            "mode": "resolution",
+            "packet_seq": 3,
+            "qnx_mono_ns": 8616176769199,
+            "sensor": null,
+            "pump": null,
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "POLL",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": true,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465579360084800,
+          "received_host_mono_ns": 1964292666484000,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646557513283354-CP1-resolution-t01",
+            "mode": "resolution",
+            "packet_seq": 4,
+            "qnx_mono_ns": 8616290195839,
+            "sensor": null,
+            "pump": {
+              "state": 0,
+              "reason": 0,
+              "changed_ns": 8616196352972
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "EVENT",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": true,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465579412397300,
+          "received_host_mono_ns": 1964292718795900,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646557513283354-CP1-resolution-t01",
+            "mode": "resolution",
+            "packet_seq": 5,
+            "qnx_mono_ns": 8616343055548,
+            "sensor": null,
+            "pump": {
+              "state": 1,
+              "reason": 1,
+              "changed_ns": 8616342704948
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "EVENT",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": true,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465579736194600,
+          "received_host_mono_ns": 1964293042590800,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646557513283354-CP1-resolution-t01",
+            "mode": "resolution",
+            "packet_seq": 6,
+            "qnx_mono_ns": 8616666729986,
+            "sensor": {
+              "seq": 3,
+              "moisture_bp": 1732,
+              "temp_centi": 2478,
+              "humidity_bp": 5972,
+              "last_valid_moisture_ns": 8616510535801,
+              "quality_flags": 3
+            },
+            "pump": {
+              "state": 1,
+              "reason": 1,
+              "changed_ns": 8616342704948
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "POLL",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": false,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465580237132200,
+          "received_host_mono_ns": 1964293543524500,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646557513283354-CP1-resolution-t01",
+            "mode": "resolution",
+            "packet_seq": 7,
+            "qnx_mono_ns": 8617167690445,
+            "sensor": {
+              "seq": 8,
+              "moisture_bp": 1681,
+              "temp_centi": 3200,
+              "humidity_bp": 4443,
+              "last_valid_moisture_ns": 8617002752321,
+              "quality_flags": 3
+            },
+            "pump": {
+              "state": 1,
+              "reason": 1,
+              "changed_ns": 8616342704948
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "POLL",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": false,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465580731663700,
+          "received_host_mono_ns": 1964294038052000,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646557513283354-CP1-resolution-t01",
+            "mode": "resolution",
+            "packet_seq": 8,
+            "qnx_mono_ns": 8617662225635,
+            "sensor": {
+              "seq": 14,
+              "moisture_bp": 1703,
+              "temp_centi": 2431,
+              "humidity_bp": 6019,
+              "last_valid_moisture_ns": 8617606810534,
+              "quality_flags": 3
+            },
+            "pump": {
+              "state": 1,
+              "reason": 1,
+              "changed_ns": 8616342704948
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "POLL",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": false,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465581222712800,
+          "received_host_mono_ns": 1964294529097700,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646557513283354-CP1-resolution-t01",
+            "mode": "resolution",
+            "packet_seq": 9,
+            "qnx_mono_ns": 8618153001286,
+            "sensor": {
+              "seq": 18,
+              "moisture_bp": 1752,
+              "temp_centi": 3172,
+              "humidity_bp": 4379,
+              "last_valid_moisture_ns": 8618046461974,
+              "quality_flags": 3
+            },
+            "pump": {
+              "state": 1,
+              "reason": 1,
+              "changed_ns": 8616342704948
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "POLL",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": false,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465581632788200,
+          "received_host_mono_ns": 1964294939169300,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646557513283354-CP1-resolution-t01",
+            "mode": "resolution",
+            "packet_seq": 10,
+            "qnx_mono_ns": 8618562806165,
+            "sensor": {
+              "seq": 23,
+              "moisture_bp": 1774,
+              "temp_centi": 2412,
+              "humidity_bp": 6010,
+              "last_valid_moisture_ns": 8618099696341,
+              "quality_flags": 24
+            },
+            "pump": {
+              "state": 2,
+              "reason": 3,
+              "changed_ns": 8618458922557
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "EVENT",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": true,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465581664414800,
+          "received_host_mono_ns": 1964294970796400,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646557513283354-CP1-resolution-t01",
+            "mode": "resolution",
+            "packet_seq": 11,
+            "qnx_mono_ns": 8618594367267,
+            "sensor": {
+              "seq": 23,
+              "moisture_bp": 1774,
+              "temp_centi": 2412,
+              "humidity_bp": 6010,
+              "last_valid_moisture_ns": 8618099696341,
+              "quality_flags": 24
+            },
+            "pump": {
+              "state": 2,
+              "reason": 3,
+              "changed_ns": 8618458922557
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "EVENT",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": true,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465581720465200,
+          "received_host_mono_ns": 1964295026845500,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646557513283354-CP1-resolution-t01",
+            "mode": "resolution",
+            "packet_seq": 12,
+            "qnx_mono_ns": 8618650426350,
+            "sensor": {
+              "seq": 23,
+              "moisture_bp": 1774,
+              "temp_centi": 2412,
+              "humidity_bp": 6010,
+              "last_valid_moisture_ns": 8618099696341,
+              "quality_flags": 24
+            },
+            "pump": {
+              "state": 2,
+              "reason": 3,
+              "changed_ns": 8618458922557
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "POLL",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": true,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465582268437500,
+          "received_host_mono_ns": 1964295574813700,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646557513283354-CP1-resolution-t01",
+            "mode": "resolution",
+            "packet_seq": 13,
+            "qnx_mono_ns": 8619198832428,
+            "sensor": {
+              "seq": 28,
+              "moisture_bp": 1681,
+              "temp_centi": 3216,
+              "humidity_bp": 4541,
+              "last_valid_moisture_ns": 8619031646595,
+              "quality_flags": 1
+            },
+            "pump": {
+              "state": 1,
+              "reason": 1,
+              "changed_ns": 8619198152858
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "EVENT",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": false,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465582764817400,
+          "received_host_mono_ns": 1964296071190200,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646557513283354-CP1-resolution-t01",
+            "mode": "resolution",
+            "packet_seq": 14,
+            "qnx_mono_ns": 8619695027672,
+            "sensor": {
+              "seq": 33,
+              "moisture_bp": 1686,
+              "temp_centi": 2429,
+              "humidity_bp": 5917,
+              "last_valid_moisture_ns": 8619537722566,
+              "quality_flags": 3
+            },
+            "pump": {
+              "state": 1,
+              "reason": 1,
+              "changed_ns": 8619198152858
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "POLL",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": false,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465583260996600,
+          "received_host_mono_ns": 1964296567364700,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646557513283354-CP1-resolution-t01",
+            "mode": "resolution",
+            "packet_seq": 15,
+            "qnx_mono_ns": 8620191335666,
+            "sensor": {
+              "seq": 39,
+              "moisture_bp": 1650,
+              "temp_centi": 3166,
+              "humidity_bp": 4592,
+              "last_valid_moisture_ns": 8620130344815,
+              "quality_flags": 3
+            },
+            "pump": {
+              "state": 1,
+              "reason": 1,
+              "changed_ns": 8619198152858
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "POLL",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": false,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465583753301800,
+          "received_host_mono_ns": 1964297059666400,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646557513283354-CP1-resolution-t01",
+            "mode": "resolution",
+            "packet_seq": 16,
+            "qnx_mono_ns": 8620683611521,
+            "sensor": {
+              "seq": 44,
+              "moisture_bp": 1635,
+              "temp_centi": 2448,
+              "humidity_bp": 6023,
+              "last_valid_moisture_ns": 8620600920622,
+              "quality_flags": 3
+            },
+            "pump": {
+              "state": 1,
+              "reason": 1,
+              "changed_ns": 8619198152858
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "POLL",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": false,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465584250626200,
+          "received_host_mono_ns": 1964297556986700,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646557513283354-CP1-resolution-t01",
+            "mode": "resolution",
+            "packet_seq": 17,
+            "qnx_mono_ns": 8621180961075,
+            "sensor": {
+              "seq": 48,
+              "moisture_bp": 1698,
+              "temp_centi": 3180,
+              "humidity_bp": 4407,
+              "last_valid_moisture_ns": 8621010779949,
+              "quality_flags": 3
+            },
+            "pump": {
+              "state": 1,
+              "reason": 1,
+              "changed_ns": 8619198152858
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "POLL",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": false,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465584739504500,
+          "received_host_mono_ns": 1964298045861200,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646557513283354-CP1-resolution-t01",
+            "mode": "resolution",
+            "packet_seq": 18,
+            "qnx_mono_ns": 8621669697675,
+            "sensor": {
+              "seq": 53,
+              "moisture_bp": 1709,
+              "temp_centi": 2474,
+              "humidity_bp": 5893,
+              "last_valid_moisture_ns": 8621507445011,
+              "quality_flags": 3
+            },
+            "pump": {
+              "state": 1,
+              "reason": 1,
+              "changed_ns": 8619198152858
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "POLL",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": false,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465585232809500,
+          "received_host_mono_ns": 1964298539162500,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646557513283354-CP1-resolution-t01",
+            "mode": "resolution",
+            "packet_seq": 19,
+            "qnx_mono_ns": 8622163018206,
+            "sensor": {
+              "seq": 59,
+              "moisture_bp": 1663,
+              "temp_centi": 3161,
+              "humidity_bp": 4385,
+              "last_valid_moisture_ns": 8622108009353,
+              "quality_flags": 3
+            },
+            "pump": {
+              "state": 1,
+              "reason": 1,
+              "changed_ns": 8619198152858
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "POLL",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": false,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465585291039100,
+          "received_host_mono_ns": 1964298597391500,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646557513283354-CP1-resolution-t01",
+            "mode": "resolution",
+            "packet_seq": 20,
+            "qnx_mono_ns": 8622221261981,
+            "sensor": {
+              "seq": 59,
+              "moisture_bp": 1663,
+              "temp_centi": 3161,
+              "humidity_bp": 4385,
+              "last_valid_moisture_ns": 8622108009353,
+              "quality_flags": 3
+            },
+            "pump": {
+              "state": 0,
+              "reason": 6,
+              "changed_ns": 8622220677277
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "EVENT",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": false,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        },
+        {
+          "received_host_ns": 1796465585729118600,
+          "received_host_mono_ns": 1964299035467600,
+          "source_ip": "192.168.56.101",
+          "packet": {
+            "schema_version": 1,
+            "run_id": "179646557513283354-CP1-resolution-t01",
+            "mode": "resolution",
+            "packet_seq": 21,
+            "qnx_mono_ns": 8622659199818,
+            "sensor": {
+              "seq": 59,
+              "moisture_bp": 1663,
+              "temp_centi": 3161,
+              "humidity_bp": 4385,
+              "last_valid_moisture_ns": 8622108009353,
+              "quality_flags": 3
+            },
+            "pump": {
+              "state": 0,
+              "reason": 6,
+              "changed_ns": 8622220677277
+            },
+            "metrics": {
+              "deadline_misses": null,
+              "ipc_timeouts": 0
+            },
+            "event": {
+              "kind": "POLL",
+              "source": "APPLICATION",
+              "snapshot_rc": 0,
+              "broker_connected": true,
+              "sensor_stale": true,
+              "stale_ms": 350,
+              "telemetry_deadline_misses": 0,
+              "udp_send_errors": 0
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "receiver": {
+    "received": 218,
+    "invalid": 0,
+    "unexpected_source": 0,
+    "storage_drops": 0,
+    "storage_error": null
+  },
+  "transport": "Read-only UDP lab feed; authentication is at upstream QNX IPC, not UDP"
+}

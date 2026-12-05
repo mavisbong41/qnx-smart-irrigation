@@ -1,0 +1,15 @@
+run_id,mode,mono_ns,pid,tid,task,event,job_id,sample_seq,detail
+17964626562494490-I-resolution-stall-t01,resolution,5697589829431,3416093,3,ipc_client,IPC_SEND,5697586094564,,type=517 rc=0 wait_ns=0
+17964626562494490-I-resolution-stall-t01,resolution,5697593472263,3416093,3,ipc_client,IPC_RETURN,5697586094564,,type=517 rc=0 wait_ns=7355270
+17964626562494490-I-resolution-stall-t01,resolution,5697593486652,3416093,3,ipc_client,IPC_SEND,5697593478783,,type=516 rc=0 wait_ns=0
+17964626562494490-I-resolution-stall-t01,resolution,5697593608672,3416093,3,ipc_client,IPC_RETURN,5697593478783,,type=516 rc=0 wait_ns=115455
+17964626562494490-I-resolution-stall-t01,resolution,5698084904440,3416093,3,ipc_client,IPC_SEND,5698084857079,,type=516 rc=0 wait_ns=0
+17964626562494490-I-resolution-stall-t01,resolution,5698085137406,3416093,3,ipc_client,IPC_RETURN,5698084857079,,type=516 rc=0 wait_ns=269654
+17964626562494490-I-resolution-stall-t01,resolution,5698584532427,3416093,3,ipc_client,IPC_SEND,5698584420172,,type=516 rc=0 wait_ns=0
+17964626562494490-I-resolution-stall-t01,resolution,5698584855964,3416093,3,ipc_client,IPC_RETURN,5698584420172,,type=516 rc=0 wait_ns=410047
+17964626562494490-I-resolution-stall-t01,resolution,5699085112409,3416093,3,ipc_client,IPC_SEND,5699085074548,,type=516 rc=0 wait_ns=0
+17964626562494490-I-resolution-stall-t01,resolution,5699085237664,3416093,3,ipc_client,IPC_RETURN,5699085074548,,type=516 rc=0 wait_ns=154193
+17964626562494490-I-resolution-stall-t01,resolution,5699586137079,3416093,3,ipc_client,IPC_SEND,5699586063233,,type=516 rc=0 wait_ns=0
+17964626562494490-I-resolution-stall-t01,resolution,5699586312784,3416093,3,ipc_client,IPC_RETURN,5699586063233,,type=516 rc=0 wait_ns=235751
+17964626562494490-I-resolution-stall-t01,resolution,5700090019015,3416093,3,ipc_client,IPC_SEND,5700089967786,,type=516 rc=0 wait_ns=0
+17964626562494490-I-resolution-stall-t01,resolution,5700124381156,3416093,3,ipc_client,IPC_TIMEOUT,5700089967786,,type=516 rc=260 wait_ns=34171507

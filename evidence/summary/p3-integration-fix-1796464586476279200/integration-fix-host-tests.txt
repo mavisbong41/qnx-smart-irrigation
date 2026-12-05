@@ -1,0 +1,19 @@
+test_local_api_capture_security_and_no_control (test_telemetry_host.DashboardTests.test_local_api_capture_security_and_no_control) ... ok
+test_replay_does_not_append_to_source_capture (test_telemetry_host.DashboardTests.test_replay_does_not_append_to_source_capture) ... ok
+test_pump_wording_and_unknown_deadline_assertions_flagged (test_telemetry_host.ModelReviewTests.test_pump_wording_and_unknown_deadline_assertions_flagged) ... ok
+test_unavailable_model_never_substitutes_fake_analysis (test_telemetry_host.ModelReviewTests.test_unavailable_model_never_substitutes_fake_analysis) ... ok
+test_unknown_deadline_count_stays_unknown_in_prompt (test_telemetry_host.ModelReviewTests.test_unknown_deadline_count_stays_unknown_in_prompt) ... ok
+test_unsupported_claims_flagged (test_telemetry_host.ModelReviewTests.test_unsupported_claims_flagged) ... ok
+test_preserves_64_bit_sequences (test_telemetry_host.ProtocolTests.test_preserves_64_bit_sequences) ... ok
+test_rejects_duplicate_nonfinite_oversize_wrong_run (test_telemetry_host.ProtocolTests.test_rejects_duplicate_nonfinite_oversize_wrong_run) ... ok
+test_rejects_malformed_schema_values_and_clock (test_telemetry_host.ProtocolTests.test_rejects_malformed_schema_values_and_clock) ... ok
+test_roundtrip_null_and_negative_temperature (test_telemetry_host.ProtocolTests.test_roundtrip_null_and_negative_temperature) ... ok
+test_clock_regression_and_run_filter_rejected (test_telemetry_host.StoreTests.test_clock_regression_and_run_filter_rejected) ... ok
+test_gaps_order_duplicates_cannot_roll_back_latest (test_telemetry_host.StoreTests.test_gaps_order_duplicates_cannot_roll_back_latest) ... ok
+test_host_disconnect_and_qnx_staleness_are_separate (test_telemetry_host.StoreTests.test_host_disconnect_and_qnx_staleness_are_separate) ... ok
+test_state_is_bounded_and_explicit_replay (test_telemetry_host.StoreTests.test_state_is_bounded_and_explicit_replay) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.305s
+
+OK

@@ -1,0 +1,9 @@
+run_id,mode,mono_ns,pid,tid,task,event,job_id,sample_seq,detail
+1796386600-p3-diag-resolution,resolution,9725805611022,4132888,1,ipc_client,IPC_SEND,9725805568568,,type=515 rc=0 wait_ns=0
+1796386600-p3-diag-resolution,resolution,9725805676224,4132888,1,ipc_client,IPC_RETURN,9725805568568,,type=515 rc=0 wait_ns=100804
+1796386600-p3-diag-resolution,resolution,9726067829202,4132888,1,ipc_client,IPC_SEND,9726067790360,,type=515 rc=0 wait_ns=0
+1796386600-p3-diag-resolution,resolution,9726067846979,4132888,1,ipc_client,IPC_RETURN,9726067790360,,type=515 rc=0 wait_ns=56617
+1796386600-p3-diag-resolution,resolution,9726331601410,4132888,1,ipc_client,IPC_SEND,9726331556623,,type=515 rc=0 wait_ns=0
+1796386600-p3-diag-resolution,resolution,9726331685772,4132888,1,ipc_client,IPC_RETURN,9726331556623,,type=515 rc=0 wait_ns=123043
+1796386600-p3-diag-resolution,resolution,9726594596121,4132888,1,ipc_client,IPC_SEND,9726594558122,,type=515 rc=0 wait_ns=0
+1796386600-p3-diag-resolution,resolution,9726594669936,4132888,1,ipc_client,IPC_RETURN,9726594558122,,type=515 rc=0 wait_ns=104648

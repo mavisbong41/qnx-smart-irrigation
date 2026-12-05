@@ -188,13 +188,17 @@ static qt_verdict_t reconnect(char *out, size_t cap)
 extern qt_verdict_t p3_timeout_send(char *,size_t);
 extern qt_verdict_t p3_timeout_reply(char *,size_t);
 extern qt_verdict_t p3_timeout_signal(char *,size_t);
+extern qt_verdict_t p3_security_matrix(char *,size_t);
+extern qt_verdict_t p3_event_cleanup(char *,size_t);
 
 static const qt_case_t cases[]={
     {"T10","authenticated native IPC and cached snapshots",exchange},
     {"T11-HMAC","target HMAC known vector",hmac_vector},
     {"T11-T12","native rejection paths",rejection},
+    {"T11-T12-EXTRA","native wrong-key and extended matrix; no state mutation",p3_security_matrix},
     {"T13","registered event after acknowledgement",event_delivery},
     {"T14","disconnect/reconnect cleanup",reconnect},
+    {"T14-EVENT","no stale subscription or duplicate registration delivery",p3_event_cleanup},
     {"T15-SEND","SEND timeout and channel recovery",p3_timeout_send},
     {"T15-REPLY","REPLY timeout; unblock; duplicate and late reply",p3_timeout_reply},
     {"T15-EINTR","signal cancellation preserves EINTR and recovery",p3_timeout_signal},

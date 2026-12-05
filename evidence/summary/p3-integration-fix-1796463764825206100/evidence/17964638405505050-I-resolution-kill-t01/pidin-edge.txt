@@ -1,0 +1,12 @@
+     pid tid name                         prio STATE          Blocked                     
+ 6909981   1 ./bin/irrigation_edge         15f SIGWAITINFO                                
+ 6909981   2 ./bin/irrigation_edge          8f CONDVAR        (0x1005584e8)               
+ 6909981   3 ./bin/irrigation_edge         31f RECEIVE        1                           
+ 6909981   4 ./bin/irrigation_edge          8f CONDVAR        (0x100558f08)               
+ 6909981   5 ./bin/irrigation_edge          8f CONDVAR        (0x10055a618)               
+ 6909981   6 ./bin/irrigation_edge         32f CONDVAR        (0x10055b078)               
+ 6909981   7 ./bin/irrigation_edge         38f CONDVAR        (0x100559d68)               
+ 6909981   8 ./bin/irrigation_edge         40f RECEIVE        2                           
+ 6909981   9 ./bin/irrigation_edge         29f CONDVAR        (0x100559d60)               
+ 6909981  10 ./bin/irrigation_edge         12f DEAD                                       
+ 6909981  11 ./bin/irrigation_edge         30f RECEIVE        3                           
