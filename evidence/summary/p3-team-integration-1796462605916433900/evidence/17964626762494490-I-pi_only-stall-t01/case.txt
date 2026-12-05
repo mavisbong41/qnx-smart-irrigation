@@ -1,0 +1,1 @@
+case=I-pi_only-stall mode=pi_only inject=stop hold_ms=500 trial=01

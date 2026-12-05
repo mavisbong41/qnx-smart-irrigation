@@ -1,0 +1,41 @@
+run_id,mode,mono_ns,pid,tid,task,event,job_id,sample_seq,detail
+17964638807028762-CP1-resolution-t01,resolution,6920163526425,7614492,1,telemetry,RUN_START,0,,main=15 worker=12 logger=8; no pump command path
+17964638807028762-CP1-resolution-t01,resolution,6920164715162,7614492,4,stress,PRIO_OK,0,,policy=FIFO want=20 got=20 rc=0
+17964638807028762-CP1-resolution-t01,resolution,6920165473947,7614492,1,harness,HARNESS_READY,0,,scse3143.irrigation.test.v1
+17964638807028762-CP1-resolution-t01,resolution,6920165736783,7614492,8,telemetry,READY,0,,fifo_priority=12 UDP nonblocking; read-only broker queries
+17964638807028762-CP1-resolution-t01,resolution,6920172764521,7614492,8,telemetry,UDP_SEND,1,,packet_seq=1 bytes=381 snapshot_rc=0 source=APPLICATION
+17964638807028762-CP1-resolution-t01,resolution,6920684438453,7614492,8,telemetry,UDP_SEND,2,,packet_seq=2 bytes=381 snapshot_rc=0 source=APPLICATION
+17964638807028762-CP1-resolution-t01,resolution,6921167088214,7614492,8,telemetry,UDP_SEND,3,,packet_seq=3 bytes=381 snapshot_rc=0 source=APPLICATION
+17964638807028762-CP1-resolution-t01,resolution,6921278702044,7614492,8,telemetry,EVENT_RECEIVE,3,,registered safety pulse; query authenticated state
+17964638807028762-CP1-resolution-t01,resolution,6921279116243,7614492,8,telemetry,UDP_SEND,4,,packet_seq=4 bytes=427 snapshot_rc=0 source=APPLICATION
+17964638807028762-CP1-resolution-t01,resolution,6921374152932,7614492,8,telemetry,EVENT_RECEIVE,4,,registered safety pulse; query authenticated state
+17964638807028762-CP1-resolution-t01,resolution,6921374348480,7614492,8,telemetry,UDP_SEND,5,,packet_seq=5 bytes=427 snapshot_rc=0 source=APPLICATION
+17964638807028762-CP1-resolution-t01,resolution,6921698202827,7614492,8,telemetry,UDP_SEND,6,,packet_seq=6 bytes=545 snapshot_rc=0 source=APPLICATION
+17964638807028762-CP1-resolution-t01,resolution,6922195303778,7614492,8,telemetry,UDP_SEND,7,,packet_seq=7 bytes=545 snapshot_rc=0 source=APPLICATION
+17964638807028762-CP1-resolution-t01,resolution,6922689935360,7614492,8,telemetry,UDP_SEND,8,,packet_seq=8 bytes=546 snapshot_rc=0 source=APPLICATION
+17964638807028762-CP1-resolution-t01,resolution,6923166179080,7614492,8,telemetry,UDP_SEND,9,,packet_seq=9 bytes=546 snapshot_rc=0 source=APPLICATION
+17964638807028762-CP1-resolution-t01,resolution,6923242997759,7614492,5,harness_gate,FAULT_ACK_RX,0,,trial=1
+17964638807028762-CP1-resolution-t01,resolution,6923406790788,7614492,7,harness_ctl,ARM_CONTENTION,1,,trial=1 rc=0 last_valid=6923133290843 stale_onset=6923483290843 lock_cpu_us=15000 stress_cpu_us=180000
+17964638807028762-CP1-resolution-t01,resolution,6923485223673,7614492,8,telemetry,EVENT_RECEIVE,9,,registered safety pulse; query authenticated state
+17964638807028762-CP1-resolution-t01,resolution,6923485419684,7614492,8,telemetry,UDP_SEND,10,,packet_seq=10 bytes=548 snapshot_rc=0 source=APPLICATION
+17964638807028762-CP1-resolution-t01,resolution,6923485445168,7614492,8,telemetry,EVENT_RECEIVE,10,,registered safety pulse; query authenticated state
+17964638807028762-CP1-resolution-t01,resolution,6923485468052,7614492,5,harness_gate,LOCK_HELD_RX,0,,
+17964638807028762-CP1-resolution-t01,resolution,6923485521010,7614492,5,harness_gate,BROKER_LOCK_ATTEMPT_RX,1,,
+17964638807028762-CP1-resolution-t01,resolution,6923485554347,7614492,5,harness_gate,GATE_RELEASE,1,,trial=1 release_pulse_rc=0 stress_rc=0
+17964638807028762-CP1-resolution-t01,resolution,6923500793032,7614492,6,harness_probe,DIAGNOSTIC_RETURN,1,,rc=0 wait_ns=15310379 bytes=72 priority=40
+17964638807028762-CP1-resolution-t01,resolution,6923500926264,7614492,4,stress,STRESS_START,1,,trial=1 budget_cpu_ns=180000000 cpu_clock=1
+17964638807028762-CP1-resolution-t01,resolution,6923684744601,7614492,4,stress,STRESS_END,1,,trial=1 cpu_ns=180015451 wall_ns=183807969 completed=1
+17964638807028762-CP1-resolution-t01,resolution,6923684791515,7614492,7,harness_ctl,TRIAL_RESULT,1,,trial=1 valid=1 reason=ok
+17964638807028762-CP1-resolution-t01,resolution,6923685222593,7614492,8,telemetry,UDP_SEND,11,,packet_seq=11 bytes=548 snapshot_rc=0 source=APPLICATION
+17964638807028762-CP1-resolution-t01,resolution,6924175081873,7614492,8,telemetry,UDP_SEND,12,,packet_seq=12 bytes=547 snapshot_rc=0 source=APPLICATION
+17964638807028762-CP1-resolution-t01,resolution,6924227683899,7614492,8,telemetry,EVENT_RECEIVE,12,,registered safety pulse; query authenticated state
+17964638807028762-CP1-resolution-t01,resolution,6924228093992,7614492,8,telemetry,UDP_SEND,13,,packet_seq=13 bytes=548 snapshot_rc=0 source=APPLICATION
+17964638807028762-CP1-resolution-t01,resolution,6924682897365,7614492,8,telemetry,UDP_SEND,14,,packet_seq=14 bytes=547 snapshot_rc=0 source=APPLICATION
+17964638807028762-CP1-resolution-t01,resolution,6925174306363,7614492,8,telemetry,UDP_SEND,15,,packet_seq=15 bytes=547 snapshot_rc=0 source=APPLICATION
+17964638807028762-CP1-resolution-t01,resolution,6925684748895,7614492,8,telemetry,UDP_SEND,16,,packet_seq=16 bytes=547 snapshot_rc=0 source=APPLICATION
+17964638807028762-CP1-resolution-t01,resolution,6926166695911,7614492,8,telemetry,UDP_SEND,17,,packet_seq=17 bytes=547 snapshot_rc=0 source=APPLICATION
+17964638807028762-CP1-resolution-t01,resolution,6926696996562,7614492,8,telemetry,UDP_SEND,18,,packet_seq=18 bytes=547 snapshot_rc=0 source=APPLICATION
+17964638807028762-CP1-resolution-t01,resolution,6927195745827,7614492,8,telemetry,UDP_SEND,19,,packet_seq=19 bytes=547 snapshot_rc=0 source=APPLICATION
+17964638807028762-CP1-resolution-t01,resolution,6927678041720,7614492,8,telemetry,UDP_SEND,20,,packet_seq=20 bytes=546 snapshot_rc=0 source=APPLICATION
+17964638807028762-CP1-resolution-t01,resolution,6928192063903,7614492,1,telemetry,CP1_RESULT,0,,rc=0 valid=1
+17964638807028762-CP1-resolution-t01,resolution,6928192457249,7614492,1,telemetry,RUN_END,0,,packets=20 authenticated_snapshots=20 rc=0

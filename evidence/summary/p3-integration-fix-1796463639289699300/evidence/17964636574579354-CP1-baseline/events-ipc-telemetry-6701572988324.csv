@@ -1,0 +1,3 @@
+run_id,mode,mono_ns,pid,tid,task,event,job_id,sample_seq,detail
+17964636574579354-CP1-baseline,baseline,6701575203054,4706332,7,ipc_client,IPC_SEND,6701575162465,,type=517 rc=0 wait_ns=0
+17964636574579354-CP1-baseline,baseline,6701627923683,4706332,7,ipc_client,IPC_TIMEOUT,6701575162465,,type=517 rc=260 wait_ns=52753467

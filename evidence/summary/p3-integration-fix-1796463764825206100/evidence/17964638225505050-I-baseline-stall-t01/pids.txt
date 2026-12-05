@@ -1,0 +1,1 @@
+broker=6533147 edge=6557725 telemetry=6557726 m4load=6545436

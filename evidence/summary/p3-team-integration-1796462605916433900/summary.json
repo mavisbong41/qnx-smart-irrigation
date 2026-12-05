@@ -1,0 +1,47 @@
+{
+  "scope": "compatibility smoke test, one trial per case; full paired counts and CP1 trace acceptance not claimed",
+  "integrated_check_rc": 0,
+  "packets_received": 110,
+  "receiver": {
+    "received": 110,
+    "invalid": 0,
+    "unexpected_source": 0,
+    "storage_drops": 0,
+    "storage_error": null
+  },
+  "telemetry_exit_codes": {
+    "17964626072494490-I-normal-t01": "0",
+    "17964626152494490-I-resolution-t01": "0",
+    "17964626252494490-I-ipc_only-t01": "0",
+    "17964626362494490-I-baseline-t01": "0",
+    "17964626462494490-I-pi_only-t01": "0",
+    "17964626562494490-I-resolution-stall-t01": "0",
+    "17964626662494490-I-baseline-stall-t01": "0",
+    "17964626762494490-I-pi_only-stall-t01": "0",
+    "17964626872494490-I-resolution-kill-t01": "0"
+  },
+  "application_sources": [
+    "APPLICATION"
+  ],
+  "event_packets": 4,
+  "receiver_outage": [
+    {
+      "action": "pause",
+      "host_mono_ns": 1961325406960000
+    },
+    {
+      "action": "resume",
+      "host_mono_ns": 1961326612552600
+    }
+  ],
+  "review_verdict": "NEEDS_INTEGRATION_FIX",
+  "vm_cpus_observed": 2,
+  "pump_state_mismatch_packets": 7,
+  "pump_state_mismatch_runs": [
+    "17964626152494490-I-resolution-t01",
+    "17964626252494490-I-ipc_only-t01",
+    "17964626562494490-I-resolution-stall-t01"
+  ],
+  "host_receiver_gap_packets": 2,
+  "full_system_acceptance": false
+}

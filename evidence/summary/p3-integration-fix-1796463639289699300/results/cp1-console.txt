@@ -1,0 +1,4 @@
+CP1 baseline edge=0 telemetry=4 broker=0
+CP1 pi_only edge=0 telemetry=4 broker=0
+CP1 ipc_only edge=0 telemetry=4 broker=0
+CP1 resolution edge=0 telemetry=4 broker=0

@@ -1,0 +1,3 @@
+run_id,mode,mono_ns,pid,tid,task,event,job_id,sample_seq,detail
+17964626762494490-I-pi_only-stall-t01,pi_only,5719992563660,3837980,1,ipc_client,IPC_SEND,5719988031538,,type=516 rc=0 wait_ns=0
+17964626762494490-I-pi_only-stall-t01,pi_only,5719992694690,3837980,1,ipc_client,IPC_RETURN,5719988031538,,type=516 rc=0 wait_ns=4649651

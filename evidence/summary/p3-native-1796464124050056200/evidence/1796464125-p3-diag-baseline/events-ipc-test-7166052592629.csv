@@ -1,0 +1,25 @@
+run_id,mode,mono_ns,pid,tid,task,event,job_id,sample_seq,detail
+1796464125-p3-diag-baseline,baseline,7166058064920,9023512,6,ipc_client,IPC_SEND,7166056038422,,type=518 rc=0 wait_ns=0
+1796464125-p3-diag-baseline,baseline,7166062225126,9023512,6,ipc_client,IPC_RETURN,7166056038422,,type=518 rc=0 wait_ns=6170147
+1796464125-p3-diag-baseline,baseline,7166062603265,9023512,4,ipc_client,IPC_SEND,7166062585064,,type=516 rc=0 wait_ns=0
+1796464125-p3-diag-baseline,baseline,7166263380678,9023512,4,ipc_client,IPC_RETURN,7166062585064,,type=516 rc=0 wait_ns=200773755
+1796464125-p3-diag-baseline,baseline,7166263545360,9023512,1,ipc_client,IPC_SEND,7166263526744,,type=512 rc=0 wait_ns=0
+1796464125-p3-diag-baseline,baseline,7166263652773,9023512,1,ipc_client,IPC_RETURN,7166263526744,,type=512 rc=0 wait_ns=115550
+1796464125-p3-diag-baseline,baseline,7166263668278,9023512,1,ipc_client,IPC_SEND,7166263659704,,type=519 rc=0 wait_ns=0
+1796464125-p3-diag-baseline,baseline,7166263742668,9023512,1,ipc_client,IPC_RETURN,7166263659704,,type=519 rc=0 wait_ns=72567
+1796464125-p3-diag-baseline,baseline,7166271452485,9023512,1,ipc_client,IPC_SEND,7166271410228,,type=519 rc=0 wait_ns=0
+1796464125-p3-diag-baseline,baseline,7166271565996,9023512,1,ipc_client,IPC_RETURN,7166271410228,,type=519 rc=0 wait_ns=144565
+1796464125-p3-diag-baseline,baseline,7166272656765,9023512,6,ipc_client,IPC_SEND,7166272636429,,type=518 rc=0 wait_ns=0
+1796464125-p3-diag-baseline,baseline,7166272745983,9023512,6,ipc_client,IPC_RETURN,7166272636429,,type=518 rc=0 wait_ns=99109
+1796464125-p3-diag-baseline,baseline,7166273017872,9023512,4,ipc_client,IPC_SEND,7166272991073,,type=516 rc=0 wait_ns=0
+1796464125-p3-diag-baseline,baseline,7166473806229,9023512,4,ipc_client,IPC_RETURN,7166272991073,,type=516 rc=0 wait_ns=200800614
+1796464125-p3-diag-baseline,baseline,7166473903877,9023512,1,ipc_client,IPC_SEND,7166473895996,,type=512 rc=0 wait_ns=0
+1796464125-p3-diag-baseline,baseline,7166473960634,9023512,1,ipc_client,IPC_RETURN,7166473895996,,type=512 rc=0 wait_ns=58322
+1796464125-p3-diag-baseline,baseline,7166473969948,9023512,1,ipc_client,IPC_SEND,7166473964157,,type=519 rc=0 wait_ns=0
+1796464125-p3-diag-baseline,baseline,7166474011886,9023512,1,ipc_client,IPC_RETURN,7166473964157,,type=519 rc=0 wait_ns=41429
+1796464125-p3-diag-baseline,baseline,7166493699640,9023512,1,ipc_client,IPC_SEND,7166493664092,,type=519 rc=0 wait_ns=0
+1796464125-p3-diag-baseline,baseline,7166493769042,9023512,1,ipc_client,IPC_RETURN,7166493664092,,type=519 rc=0 wait_ns=96443
+1796464125-p3-diag-baseline,baseline,7166494686850,9023512,6,ipc_client,IPC_SEND,7166494672667,,type=518 rc=0 wait_ns=0
+1796464125-p3-diag-baseline,baseline,7166494738314,9023512,6,ipc_client,IPC_RETURN,7166494672667,,type=518 rc=0 wait_ns=59173
+1796464125-p3-diag-baseline,baseline,7166494831720,9023512,4,ipc_client,IPC_SEND,7166494822611,,type=516 rc=0 wait_ns=0
+1796464125-p3-diag-baseline,baseline,7166561044395,9023512,4,ipc_client,IPC_RETURN,7166494822611,,type=516 rc=0 wait_ns=66208577

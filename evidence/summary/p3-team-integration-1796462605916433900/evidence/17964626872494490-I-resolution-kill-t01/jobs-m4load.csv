@@ -1,0 +1,2 @@
+run_id,mode,task,job_id,release_ns,start_ns,finish_ns,cpu_ns,deadline_ns,blocking_ns,outcome
+17964626872494490-I-resolution-kill-t01,resolution,stress,1,5730340227525,5730340603989,5730522436822,180018929,5730840227525,0,OK

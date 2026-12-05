@@ -1,0 +1,58 @@
+{
+  "scope": "P3-07 standalone native broker diagnostic, not pump safety acceptance",
+  "diagnostic_uid": 0,
+  "cpu_affinity": "CPU 0; explicit thread readback required by harness",
+  "summary": [
+    {
+      "mode": "baseline",
+      "protocol": "NONE",
+      "trials": 3,
+      "min_ipc_ms": 197.963205,
+      "median_ipc_ms": 198.867162,
+      "max_ipc_ms": 198.9703,
+      "cancellation_ms": 111.018987,
+      "verdict": "FAIL"
+    },
+    {
+      "mode": "pi_only",
+      "protocol": "INHERIT",
+      "trials": 3,
+      "min_ipc_ms": 15.709005,
+      "median_ipc_ms": 15.808762,
+      "max_ipc_ms": 15.811338,
+      "cancellation_ms": 94.71757,
+      "verdict": "PASS"
+    },
+    {
+      "mode": "ipc_only",
+      "protocol": "NONE",
+      "trials": 3,
+      "min_ipc_ms": 198.266894,
+      "median_ipc_ms": 198.454511,
+      "max_ipc_ms": 198.835834,
+      "cancellation_ms": 116.461126,
+      "verdict": "FAIL"
+    },
+    {
+      "mode": "resolution",
+      "protocol": "INHERIT",
+      "trials": 3,
+      "min_ipc_ms": 15.561555,
+      "median_ipc_ms": 15.913894,
+      "max_ipc_ms": 16.266583,
+      "cancellation_ms": 43.522977,
+      "verdict": "PASS"
+    }
+  ],
+  "errors": [
+    "baseline trial 4: native harness failed",
+    "baseline trial 4: real broker cancellation missing/outside declared bound",
+    "baseline trial 4: audit not READY on CPU 0 during coordinator sample",
+    "baseline trial 4: stress not READY on CPU 0 during coordinator sample",
+    "ipc_only trial 4: native harness failed",
+    "ipc_only trial 4: real broker cancellation missing/outside declared bound",
+    "ipc_only trial 4: audit not READY on CPU 0 during coordinator sample",
+    "ipc_only trial 4: stress not READY on CPU 0 during coordinator sample"
+  ],
+  "verdict": "FAIL"
+}

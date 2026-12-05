@@ -1,0 +1,3 @@
+run_id,mode,mono_ns,pid,tid,task,event,job_id,sample_seq,detail
+1796464124-p3-native,resolution,7164483413152,8867867,1,ipc_client,IPC_SEND,7164483373312,,type=517 rc=0 wait_ns=0
+1796464124-p3-native,resolution,7164483607598,8867867,1,ipc_client,IPC_RETURN,7164483373312,,type=517 rc=0 wait_ns=224536

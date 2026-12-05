@@ -1,0 +1,19 @@
+run_id,mode,mono_ns,pid,tid,task,event,job_id,sample_seq,detail
+17964638225505050-I-baseline-stall-t01,baseline,6863121567496,6557726,3,ipc_client,IPC_SEND,6863119079017,,type=517 rc=0 wait_ns=0
+17964638225505050-I-baseline-stall-t01,baseline,6863124558664,6557726,3,ipc_client,IPC_RETURN,6863119079017,,type=517 rc=0 wait_ns=5466487
+17964638225505050-I-baseline-stall-t01,baseline,6863124568129,6557726,3,ipc_client,IPC_SEND,6863124561583,,type=516 rc=0 wait_ns=0
+17964638225505050-I-baseline-stall-t01,baseline,6863124610906,6557726,3,ipc_client,IPC_RETURN,6863124561583,,type=516 rc=0 wait_ns=42724
+17964638225505050-I-baseline-stall-t01,baseline,6863212633712,6557726,3,ipc_client,IPC_SEND,6863212608752,,type=516 rc=0 wait_ns=0
+17964638225505050-I-baseline-stall-t01,baseline,6863212697228,6557726,3,ipc_client,IPC_RETURN,6863212608752,,type=516 rc=0 wait_ns=80767
+17964638225505050-I-baseline-stall-t01,baseline,6863263667774,6557726,3,ipc_client,IPC_SEND,6863263652876,,type=516 rc=0 wait_ns=0
+17964638225505050-I-baseline-stall-t01,baseline,6863263712064,6557726,3,ipc_client,IPC_RETURN,6863263652876,,type=516 rc=0 wait_ns=51531
+17964638225505050-I-baseline-stall-t01,baseline,6863649024219,6557726,3,ipc_client,IPC_SEND,6863649001877,,type=516 rc=0 wait_ns=0
+17964638225505050-I-baseline-stall-t01,baseline,6863649065638,6557726,3,ipc_client,IPC_RETURN,6863649001877,,type=516 rc=0 wait_ns=59646
+17964638225505050-I-baseline-stall-t01,baseline,6864144229442,6557726,3,ipc_client,IPC_SEND,6864144198443,,type=516 rc=0 wait_ns=0
+17964638225505050-I-baseline-stall-t01,baseline,6864144292835,6557726,3,ipc_client,IPC_RETURN,6864144198443,,type=516 rc=0 wait_ns=86682
+17964638225505050-I-baseline-stall-t01,baseline,6864639168585,6557726,3,ipc_client,IPC_SEND,6864639139488,,type=516 rc=0 wait_ns=0
+17964638225505050-I-baseline-stall-t01,baseline,6864639271935,6557726,3,ipc_client,IPC_RETURN,6864639139488,,type=516 rc=0 wait_ns=119741
+17964638225505050-I-baseline-stall-t01,baseline,6865133158808,6557726,3,ipc_client,IPC_SEND,6865133141211,,type=516 rc=0 wait_ns=0
+17964638225505050-I-baseline-stall-t01,baseline,6865133227120,6557726,3,ipc_client,IPC_RETURN,6865133141211,,type=516 rc=0 wait_ns=77707
+17964638225505050-I-baseline-stall-t01,baseline,6865621322702,6557726,3,ipc_client,IPC_SEND,6865621282809,,type=516 rc=0 wait_ns=0
+17964638225505050-I-baseline-stall-t01,baseline,6865682860639,6557726,3,ipc_client,IPC_TIMEOUT,6865621282809,,type=516 rc=260 wait_ns=61570530

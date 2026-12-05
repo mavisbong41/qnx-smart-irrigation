@@ -1,0 +1,19 @@
+run_id,mode,mono_ns,pid,tid,task,event,job_id,sample_seq,detail
+17964638405505050-I-resolution-kill-t01,resolution,6881848235185,6909982,3,ipc_client,IPC_SEND,6881844992209,,type=517 rc=0 wait_ns=0
+17964638405505050-I-resolution-kill-t01,resolution,6881852236239,6909982,3,ipc_client,IPC_RETURN,6881844992209,,type=517 rc=0 wait_ns=7224923
+17964638405505050-I-resolution-kill-t01,resolution,6881852252422,6909982,3,ipc_client,IPC_SEND,6881852241958,,type=516 rc=0 wait_ns=0
+17964638405505050-I-resolution-kill-t01,resolution,6881852336107,6909982,3,ipc_client,IPC_RETURN,6881852241958,,type=516 rc=0 wait_ns=82566
+17964638405505050-I-resolution-kill-t01,resolution,6881939423472,6909982,3,ipc_client,IPC_SEND,6881939398048,,type=516 rc=0 wait_ns=0
+17964638405505050-I-resolution-kill-t01,resolution,6881939523653,6909982,3,ipc_client,IPC_RETURN,6881939398048,,type=516 rc=0 wait_ns=110926
+17964638405505050-I-resolution-kill-t01,resolution,6881994561710,6909982,3,ipc_client,IPC_SEND,6881994539012,,type=516 rc=0 wait_ns=0
+17964638405505050-I-resolution-kill-t01,resolution,6881994650894,6909982,3,ipc_client,IPC_RETURN,6881994539012,,type=516 rc=0 wait_ns=99072
+17964638405505050-I-resolution-kill-t01,resolution,6882379680293,6909982,3,ipc_client,IPC_SEND,6882379639598,,type=516 rc=0 wait_ns=0
+17964638405505050-I-resolution-kill-t01,resolution,6882380011547,6909982,3,ipc_client,IPC_RETURN,6882379639598,,type=516 rc=0 wait_ns=352189
+17964638405505050-I-resolution-kill-t01,resolution,6882872154658,6909982,3,ipc_client,IPC_SEND,6882872116401,,type=516 rc=0 wait_ns=0
+17964638405505050-I-resolution-kill-t01,resolution,6882872223964,6909982,3,ipc_client,IPC_RETURN,6882872116401,,type=516 rc=0 wait_ns=99626
+17964638405505050-I-resolution-kill-t01,resolution,6883366407992,6909982,3,ipc_client,IPC_SEND,6883366379059,,type=516 rc=0 wait_ns=0
+17964638405505050-I-resolution-kill-t01,resolution,6883366471792,6909982,3,ipc_client,IPC_RETURN,6883366379059,,type=516 rc=0 wait_ns=85123
+17964638405505050-I-resolution-kill-t01,resolution,6883859021421,6909982,3,ipc_client,IPC_SEND,6883858994299,,type=516 rc=0 wait_ns=0
+17964638405505050-I-resolution-kill-t01,resolution,6883859146499,6909982,3,ipc_client,IPC_RETURN,6883858994299,,type=516 rc=0 wait_ns=138808
+17964638405505050-I-resolution-kill-t01,resolution,6884353697551,6909982,3,ipc_client,IPC_SEND,6884353656374,,type=516 rc=0 wait_ns=0
+17964638405505050-I-resolution-kill-t01,resolution,6884353719204,6909982,3,ipc_client,IPC_RETURN,6884353656374,,type=516 rc=9 wait_ns=58525

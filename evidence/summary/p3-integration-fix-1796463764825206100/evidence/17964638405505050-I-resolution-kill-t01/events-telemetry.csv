@@ -1,0 +1,27 @@
+run_id,mode,mono_ns,pid,tid,task,event,job_id,sample_seq,detail
+17964638405505050-I-resolution-kill-t01,resolution,6881843382110,6909982,1,telemetry,RUN_START,0,,main=15 worker=12 logger=8; no pump command path
+17964638405505050-I-resolution-kill-t01,resolution,6881843711584,6909982,3,telemetry,READY,0,,fifo_priority=12 UDP nonblocking; read-only broker queries
+17964638405505050-I-resolution-kill-t01,resolution,6881852604438,6909982,3,telemetry,UDP_SEND,1,,packet_seq=1 bytes=384 snapshot_rc=0 source=APPLICATION
+17964638405505050-I-resolution-kill-t01,resolution,6881939374949,6909982,3,telemetry,EVENT_RECEIVE,1,,registered safety pulse; query authenticated state
+17964638405505050-I-resolution-kill-t01,resolution,6881940011148,6909982,3,telemetry,UDP_SEND,2,,packet_seq=2 bytes=430 snapshot_rc=0 source=APPLICATION
+17964638405505050-I-resolution-kill-t01,resolution,6881994516570,6909982,3,telemetry,EVENT_RECEIVE,2,,registered safety pulse; query authenticated state
+17964638405505050-I-resolution-kill-t01,resolution,6881994871321,6909982,3,telemetry,UDP_SEND,3,,packet_seq=3 bytes=430 snapshot_rc=0 source=APPLICATION
+17964638405505050-I-resolution-kill-t01,resolution,6882380250793,6909982,3,telemetry,UDP_SEND,4,,packet_seq=4 bytes=548 snapshot_rc=0 source=APPLICATION
+17964638405505050-I-resolution-kill-t01,resolution,6882872358599,6909982,3,telemetry,UDP_SEND,5,,packet_seq=5 bytes=548 snapshot_rc=0 source=APPLICATION
+17964638405505050-I-resolution-kill-t01,resolution,6883366614105,6909982,3,telemetry,UDP_SEND,6,,packet_seq=6 bytes=549 snapshot_rc=0 source=APPLICATION
+17964638405505050-I-resolution-kill-t01,resolution,6883862403108,6909982,3,telemetry,UDP_SEND,7,,packet_seq=7 bytes=549 snapshot_rc=0 source=APPLICATION
+17964638405505050-I-resolution-kill-t01,resolution,6884354348372,6909982,3,telemetry,BROKER_UNAVAILABLE,7,,snapshot_rc=9; data unavailable; reconnect on next release
+17964638405505050-I-resolution-kill-t01,resolution,6884354521603,6909982,3,telemetry,UDP_SEND,8,,packet_seq=8 bytes=385 snapshot_rc=9 source=APPLICATION
+17964638405505050-I-resolution-kill-t01,resolution,6884850388205,6909982,3,telemetry,BROKER_UNAVAILABLE,8,,snapshot_rc=2; data unavailable; reconnect on next release
+17964638405505050-I-resolution-kill-t01,resolution,6884850634560,6909982,3,telemetry,UDP_SEND,9,,packet_seq=9 bytes=385 snapshot_rc=2 source=APPLICATION
+17964638405505050-I-resolution-kill-t01,resolution,6885377270756,6909982,3,telemetry,BROKER_UNAVAILABLE,9,,snapshot_rc=2; data unavailable; reconnect on next release
+17964638405505050-I-resolution-kill-t01,resolution,6885377436337,6909982,3,telemetry,UDP_SEND,10,,packet_seq=10 bytes=386 snapshot_rc=2 source=APPLICATION
+17964638405505050-I-resolution-kill-t01,resolution,6885846145902,6909982,3,telemetry,BROKER_UNAVAILABLE,10,,snapshot_rc=2; data unavailable; reconnect on next release
+17964638405505050-I-resolution-kill-t01,resolution,6885846249462,6909982,3,telemetry,UDP_SEND,11,,packet_seq=11 bytes=386 snapshot_rc=2 source=APPLICATION
+17964638405505050-I-resolution-kill-t01,resolution,6886346092802,6909982,3,telemetry,BROKER_UNAVAILABLE,11,,snapshot_rc=2; data unavailable; reconnect on next release
+17964638405505050-I-resolution-kill-t01,resolution,6886346202570,6909982,3,telemetry,UDP_SEND,12,,packet_seq=12 bytes=386 snapshot_rc=2 source=APPLICATION
+17964638405505050-I-resolution-kill-t01,resolution,6886882535017,6909982,3,telemetry,BROKER_UNAVAILABLE,12,,snapshot_rc=2; data unavailable; reconnect on next release
+17964638405505050-I-resolution-kill-t01,resolution,6886882643893,6909982,3,telemetry,UDP_SEND,13,,packet_seq=13 bytes=386 snapshot_rc=2 source=APPLICATION
+17964638405505050-I-resolution-kill-t01,resolution,6887378514368,6909982,3,telemetry,BROKER_UNAVAILABLE,13,,snapshot_rc=2; data unavailable; reconnect on next release
+17964638405505050-I-resolution-kill-t01,resolution,6887378724719,6909982,3,telemetry,UDP_SEND,14,,packet_seq=14 bytes=386 snapshot_rc=2 source=APPLICATION
+17964638405505050-I-resolution-kill-t01,resolution,6887872924463,6909982,1,telemetry,RUN_END,0,,packets=14 authenticated_snapshots=7 rc=0

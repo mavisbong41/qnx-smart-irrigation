@@ -1,0 +1,15 @@
+run_id,mode,mono_ns,pid,tid,task,event,job_id,sample_seq,detail
+17964638225505050-I-baseline-stall-t01,baseline,6866121387753,6557726,3,ipc_client,IPC_SEND,6866121364512,,type=517 rc=0 wait_ns=0
+17964638225505050-I-baseline-stall-t01,baseline,6866121456261,6557726,3,ipc_client,IPC_RETURN,6866121364512,,type=517 rc=0 wait_ns=84084
+17964638225505050-I-baseline-stall-t01,baseline,6866121464881,6557726,3,ipc_client,IPC_SEND,6866121458666,,type=516 rc=0 wait_ns=0
+17964638225505050-I-baseline-stall-t01,baseline,6866121506942,6557726,3,ipc_client,IPC_RETURN,6866121458666,,type=516 rc=0 wait_ns=41731
+17964638225505050-I-baseline-stall-t01,baseline,6866654160447,6557726,3,ipc_client,IPC_SEND,6866654121320,,type=516 rc=0 wait_ns=0
+17964638225505050-I-baseline-stall-t01,baseline,6866654270700,6557726,3,ipc_client,IPC_RETURN,6866654121320,,type=516 rc=0 wait_ns=136034
+17964638225505050-I-baseline-stall-t01,baseline,6867121920300,6557726,3,ipc_client,IPC_SEND,6867121886848,,type=516 rc=0 wait_ns=0
+17964638225505050-I-baseline-stall-t01,baseline,6867121993619,6557726,3,ipc_client,IPC_RETURN,6867121886848,,type=516 rc=0 wait_ns=98209
+17964638225505050-I-baseline-stall-t01,baseline,6867655438244,6557726,3,ipc_client,IPC_SEND,6867655419352,,type=516 rc=0 wait_ns=0
+17964638225505050-I-baseline-stall-t01,baseline,6867655490748,6557726,3,ipc_client,IPC_RETURN,6867655419352,,type=516 rc=0 wait_ns=62135
+17964638225505050-I-baseline-stall-t01,baseline,6868154082064,6557726,3,ipc_client,IPC_SEND,6868154051817,,type=516 rc=0 wait_ns=0
+17964638225505050-I-baseline-stall-t01,baseline,6868154146246,6557726,3,ipc_client,IPC_RETURN,6868154051817,,type=516 rc=0 wait_ns=85987
+17964638225505050-I-baseline-stall-t01,baseline,6868643301047,6557726,3,ipc_client,IPC_SEND,6868643270752,,type=516 rc=0 wait_ns=0
+17964638225505050-I-baseline-stall-t01,baseline,6868643364397,6557726,3,ipc_client,IPC_RETURN,6868643270752,,type=516 rc=0 wait_ns=85423

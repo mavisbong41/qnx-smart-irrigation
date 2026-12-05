@@ -1,0 +1,688 @@
+run_id,mode,mono_ns,pid,tid,task,event,job_id,sample_seq,detail
+17964638125505050-I-resolution-stall-t01,resolution,6853893569970,6393885,1,edge_main,RUN_START,0,,mode=resolution nonce=17964638125505050 pid=6393885
+17964638125505050-I-resolution-stall-t01,resolution,6853895794811,6393885,1,edge_main,IPC_READY,0,,role=EDGE rc=0 attempts=1
+17964638125505050-I-resolution-stall-t01,resolution,6853896761536,6393885,6,notify,PRIO_OK,0,,policy=FIFO want=32 got=32 rc=0
+17964638125505050-I-resolution-stall-t01,resolution,6853896937363,6393885,7,actuator,PRIO_OK,0,,policy=FIFO want=38 got=38 rc=0
+17964638125505050-I-resolution-stall-t01,resolution,6853897086948,6393885,8,watchdog,PRIO_OK,0,,policy=FIFO want=40 got=40 rc=0
+17964638125505050-I-resolution-stall-t01,resolution,6853897099063,6393885,1,control,CONTROL_START,0,,mode=resolution local_off_first=1 safety_ipc_unbounded=0 wd_period_ns=20000000 stale_ns=350000000
+17964638125505050-I-resolution-stall-t01,resolution,6853897687662,6393885,1,edge_main,READY,0,,
+17964638125505050-I-resolution-stall-t01,resolution,6853916949356,6393885,8,watchdog,WATCHDOG_RELEASE,0,,
+17964638125505050-I-resolution-stall-t01,resolution,6853929075887,6393885,8,watchdog,WATCHDOG_START,0,,
+17964638125505050-I-resolution-stall-t01,resolution,6853929134164,6393885,8,watchdog,WATCHDOG_END,0,,
+17964638125505050-I-resolution-stall-t01,resolution,6853981359319,6393885,8,watchdog,DEADLINE_MISS,1,,task=watchdog skipped_jobs=2 first_job=1
+17964638125505050-I-resolution-stall-t01,resolution,6853976949356,6393885,8,watchdog,WATCHDOG_RELEASE,3,,
+17964638125505050-I-resolution-stall-t01,resolution,6853981392874,6393885,8,watchdog,WATCHDOG_START,3,,
+17964638125505050-I-resolution-stall-t01,resolution,6853981424839,6393885,8,watchdog,WATCHDOG_END,3,,
+17964638125505050-I-resolution-stall-t01,resolution,6853981454196,6393885,6,notify,IPC_SEND,0,,type=PUMP_REPORT timeout_ns=30000000
+17964638125505050-I-resolution-stall-t01,resolution,6853984491414,6393885,6,notify,IPC_RETURN,0,,type=PUMP_REPORT rc=0 wait_ns=3037218
+17964638125505050-I-resolution-stall-t01,resolution,6854038983829,6393885,8,watchdog,DEADLINE_MISS,4,,task=watchdog skipped_jobs=2 first_job=4
+17964638125505050-I-resolution-stall-t01,resolution,6854036949356,6393885,8,watchdog,WATCHDOG_RELEASE,6,,
+17964638125505050-I-resolution-stall-t01,resolution,6854038997727,6393885,8,watchdog,WATCHDOG_START,6,,
+17964638125505050-I-resolution-stall-t01,resolution,6854039024204,6393885,8,watchdog,WATCHDOG_END,6,,
+17964638125505050-I-resolution-stall-t01,resolution,6854039125255,6393885,7,actuator,PUMP_ON,1,1,reason=DRY moisture_bp=1733 pump_seq=1
+17964638125505050-I-resolution-stall-t01,resolution,6854039157163,6393885,6,notify,IPC_SEND,0,,type=PUMP_REPORT timeout_ns=30000000
+17964638125505050-I-resolution-stall-t01,resolution,6854039286369,6393885,6,notify,IPC_RETURN,0,,type=PUMP_REPORT rc=0 wait_ns=129206
+17964638125505050-I-resolution-stall-t01,resolution,6854093629809,6393885,8,watchdog,DEADLINE_MISS,7,,task=watchdog skipped_jobs=1 first_job=7
+17964638125505050-I-resolution-stall-t01,resolution,6854076949356,6393885,8,watchdog,WATCHDOG_RELEASE,8,,
+17964638125505050-I-resolution-stall-t01,resolution,6854093649519,6393885,8,watchdog,WATCHDOG_START,8,,
+17964638125505050-I-resolution-stall-t01,resolution,6854093698116,6393885,8,watchdog,WATCHDOG_END,8,,
+17964638125505050-I-resolution-stall-t01,resolution,6854093753969,6393885,6,notify,IPC_SEND,0,1,type=SENSOR_REPORT timeout_ns=30000000
+17964638125505050-I-resolution-stall-t01,resolution,6854093959953,6393885,6,notify,IPC_RETURN,0,1,type=SENSOR_REPORT rc=0 wait_ns=205984
+17964638125505050-I-resolution-stall-t01,resolution,6854145310354,6393885,8,watchdog,DEADLINE_MISS,9,,task=watchdog skipped_jobs=2 first_job=9
+17964638125505050-I-resolution-stall-t01,resolution,6854136949356,6393885,8,watchdog,WATCHDOG_RELEASE,11,,
+17964638125505050-I-resolution-stall-t01,resolution,6854145322637,6393885,8,watchdog,WATCHDOG_START,11,,
+17964638125505050-I-resolution-stall-t01,resolution,6854145350899,6393885,8,watchdog,WATCHDOG_END,11,,
+17964638125505050-I-resolution-stall-t01,resolution,6854204169788,6393885,8,watchdog,DEADLINE_MISS,12,,task=watchdog skipped_jobs=2 first_job=12
+17964638125505050-I-resolution-stall-t01,resolution,6854196949356,6393885,8,watchdog,WATCHDOG_RELEASE,14,,
+17964638125505050-I-resolution-stall-t01,resolution,6854204184573,6393885,8,watchdog,WATCHDOG_START,14,,
+17964638125505050-I-resolution-stall-t01,resolution,6854204212224,6393885,8,watchdog,WATCHDOG_END,14,,
+17964638125505050-I-resolution-stall-t01,resolution,6854204252406,6393885,6,notify,IPC_SEND,0,2,type=SENSOR_REPORT timeout_ns=30000000
+17964638125505050-I-resolution-stall-t01,resolution,6854204371777,6393885,6,notify,IPC_RETURN,0,2,type=SENSOR_REPORT rc=0 wait_ns=119371
+17964638125505050-I-resolution-stall-t01,resolution,6854257173620,6393885,8,watchdog,DEADLINE_MISS,15,,task=watchdog skipped_jobs=2 first_job=15
+17964638125505050-I-resolution-stall-t01,resolution,6854256949356,6393885,8,watchdog,WATCHDOG_RELEASE,17,,
+17964638125505050-I-resolution-stall-t01,resolution,6854257193950,6393885,8,watchdog,WATCHDOG_START,17,,
+17964638125505050-I-resolution-stall-t01,resolution,6854257242379,6393885,8,watchdog,WATCHDOG_END,17,,
+17964638125505050-I-resolution-stall-t01,resolution,6854311640258,6393885,8,watchdog,DEADLINE_MISS,18,,task=watchdog skipped_jobs=1 first_job=18
+17964638125505050-I-resolution-stall-t01,resolution,6854296949356,6393885,8,watchdog,WATCHDOG_RELEASE,19,,
+17964638125505050-I-resolution-stall-t01,resolution,6854311658495,6393885,8,watchdog,WATCHDOG_START,19,,
+17964638125505050-I-resolution-stall-t01,resolution,6854311687704,6393885,8,watchdog,WATCHDOG_END,19,,
+17964638125505050-I-resolution-stall-t01,resolution,6854311768007,6393885,6,notify,IPC_SEND,0,3,type=SENSOR_REPORT timeout_ns=30000000
+17964638125505050-I-resolution-stall-t01,resolution,6854312037066,6393885,6,notify,IPC_RETURN,0,3,type=SENSOR_REPORT rc=0 wait_ns=269059
+17964638125505050-I-resolution-stall-t01,resolution,6854363584307,6393885,8,watchdog,DEADLINE_MISS,20,,task=watchdog skipped_jobs=2 first_job=20
+17964638125505050-I-resolution-stall-t01,resolution,6854356949356,6393885,8,watchdog,WATCHDOG_RELEASE,22,,
+17964638125505050-I-resolution-stall-t01,resolution,6854363599918,6393885,8,watchdog,WATCHDOG_START,22,,
+17964638125505050-I-resolution-stall-t01,resolution,6854363628637,6393885,8,watchdog,WATCHDOG_END,22,,
+17964638125505050-I-resolution-stall-t01,resolution,6854420562900,6393885,8,watchdog,DEADLINE_MISS,23,,task=watchdog skipped_jobs=2 first_job=23
+17964638125505050-I-resolution-stall-t01,resolution,6854416949356,6393885,8,watchdog,WATCHDOG_RELEASE,25,,
+17964638125505050-I-resolution-stall-t01,resolution,6854420584573,6393885,8,watchdog,WATCHDOG_START,25,,
+17964638125505050-I-resolution-stall-t01,resolution,6854420615784,6393885,8,watchdog,WATCHDOG_END,25,,
+17964638125505050-I-resolution-stall-t01,resolution,6854420666790,6393885,6,notify,IPC_SEND,0,4,type=SENSOR_REPORT timeout_ns=30000000
+17964638125505050-I-resolution-stall-t01,resolution,6854420864146,6393885,6,notify,IPC_RETURN,0,4,type=SENSOR_REPORT rc=0 wait_ns=197356
+17964638125505050-I-resolution-stall-t01,resolution,6854477542074,6393885,8,watchdog,DEADLINE_MISS,26,,task=watchdog skipped_jobs=2 first_job=26
+17964638125505050-I-resolution-stall-t01,resolution,6854476949356,6393885,8,watchdog,WATCHDOG_RELEASE,28,,
+17964638125505050-I-resolution-stall-t01,resolution,6854477557084,6393885,8,watchdog,WATCHDOG_START,28,,
+17964638125505050-I-resolution-stall-t01,resolution,6854477585448,6393885,8,watchdog,WATCHDOG_END,28,,
+17964638125505050-I-resolution-stall-t01,resolution,6854533378856,6393885,8,watchdog,DEADLINE_MISS,29,,task=watchdog skipped_jobs=1 first_job=29
+17964638125505050-I-resolution-stall-t01,resolution,6854516949356,6393885,8,watchdog,WATCHDOG_RELEASE,30,,
+17964638125505050-I-resolution-stall-t01,resolution,6854533393342,6393885,8,watchdog,WATCHDOG_START,30,,
+17964638125505050-I-resolution-stall-t01,resolution,6854533421307,6393885,8,watchdog,WATCHDOG_END,30,,
+17964638125505050-I-resolution-stall-t01,resolution,6854533458226,6393885,6,notify,IPC_SEND,0,5,type=SENSOR_REPORT timeout_ns=30000000
+17964638125505050-I-resolution-stall-t01,resolution,6854533576355,6393885,6,notify,IPC_RETURN,0,5,type=SENSOR_REPORT rc=0 wait_ns=118129
+17964638125505050-I-resolution-stall-t01,resolution,6854570525013,6393885,8,watchdog,DEADLINE_MISS,31,,task=watchdog skipped_jobs=1 first_job=31
+17964638125505050-I-resolution-stall-t01,resolution,6854556949356,6393885,8,watchdog,WATCHDOG_RELEASE,32,,
+17964638125505050-I-resolution-stall-t01,resolution,6854570538712,6393885,8,watchdog,WATCHDOG_START,32,,
+17964638125505050-I-resolution-stall-t01,resolution,6854570566584,6393885,8,watchdog,WATCHDOG_END,32,,
+17964638125505050-I-resolution-stall-t01,resolution,6854576949356,6393885,8,watchdog,WATCHDOG_RELEASE,33,,
+17964638125505050-I-resolution-stall-t01,resolution,6854593483355,6393885,8,watchdog,WATCHDOG_START,33,,
+17964638125505050-I-resolution-stall-t01,resolution,6854593570472,6393885,8,watchdog,WATCHDOG_END,33,,
+17964638125505050-I-resolution-stall-t01,resolution,6854638960080,6393885,8,watchdog,DEADLINE_MISS,34,,task=watchdog skipped_jobs=2 first_job=34
+17964638125505050-I-resolution-stall-t01,resolution,6854636949356,6393885,8,watchdog,WATCHDOG_RELEASE,36,,
+17964638125505050-I-resolution-stall-t01,resolution,6854638980722,6393885,8,watchdog,WATCHDOG_START,36,,
+17964638125505050-I-resolution-stall-t01,resolution,6854639029703,6393885,8,watchdog,WATCHDOG_END,36,,
+17964638125505050-I-resolution-stall-t01,resolution,6854654639052,6393885,6,notify,IPC_SEND,0,7,type=SENSOR_REPORT timeout_ns=30000000
+17964638125505050-I-resolution-stall-t01,resolution,6854654867202,6393885,6,notify,IPC_RETURN,0,7,type=SENSOR_REPORT rc=0 wait_ns=228150
+17964638125505050-I-resolution-stall-t01,resolution,6854699033792,6393885,8,watchdog,DEADLINE_MISS,37,,task=watchdog skipped_jobs=2 first_job=37
+17964638125505050-I-resolution-stall-t01,resolution,6854696949356,6393885,8,watchdog,WATCHDOG_RELEASE,39,,
+17964638125505050-I-resolution-stall-t01,resolution,6854699047935,6393885,8,watchdog,WATCHDOG_START,39,,
+17964638125505050-I-resolution-stall-t01,resolution,6854699076777,6393885,8,watchdog,WATCHDOG_END,39,,
+17964638125505050-I-resolution-stall-t01,resolution,6854748816298,6393885,8,watchdog,DEADLINE_MISS,40,,task=watchdog skipped_jobs=1 first_job=40
+17964638125505050-I-resolution-stall-t01,resolution,6854736949356,6393885,8,watchdog,WATCHDOG_RELEASE,41,,
+17964638125505050-I-resolution-stall-t01,resolution,6854748837260,6393885,8,watchdog,WATCHDOG_START,41,,
+17964638125505050-I-resolution-stall-t01,resolution,6854748868481,6393885,8,watchdog,WATCHDOG_END,41,,
+17964638125505050-I-resolution-stall-t01,resolution,6854756949356,6393885,8,watchdog,WATCHDOG_RELEASE,42,,
+17964638125505050-I-resolution-stall-t01,resolution,6854760640155,6393885,8,watchdog,WATCHDOG_START,42,,
+17964638125505050-I-resolution-stall-t01,resolution,6854760772547,6393885,8,watchdog,WATCHDOG_END,42,,
+17964638125505050-I-resolution-stall-t01,resolution,6854760825747,6393885,6,notify,IPC_SEND,0,8,type=SENSOR_REPORT timeout_ns=30000000
+17964638125505050-I-resolution-stall-t01,resolution,6854761029853,6393885,6,notify,IPC_RETURN,0,8,type=SENSOR_REPORT rc=0 wait_ns=204106
+17964638125505050-I-resolution-stall-t01,resolution,6854809298425,6393885,8,watchdog,DEADLINE_MISS,43,,task=watchdog skipped_jobs=1 first_job=43
+17964638125505050-I-resolution-stall-t01,resolution,6854796949356,6393885,8,watchdog,WATCHDOG_RELEASE,44,,
+17964638125505050-I-resolution-stall-t01,resolution,6854809319713,6393885,8,watchdog,WATCHDOG_START,44,,
+17964638125505050-I-resolution-stall-t01,resolution,6854809369199,6393885,8,watchdog,WATCHDOG_END,44,,
+17964638125505050-I-resolution-stall-t01,resolution,6854862720851,6393885,8,watchdog,DEADLINE_MISS,45,,task=watchdog skipped_jobs=2 first_job=45
+17964638125505050-I-resolution-stall-t01,resolution,6854856949356,6393885,8,watchdog,WATCHDOG_RELEASE,47,,
+17964638125505050-I-resolution-stall-t01,resolution,6854862738486,6393885,8,watchdog,WATCHDOG_START,47,,
+17964638125505050-I-resolution-stall-t01,resolution,6854862774127,6393885,8,watchdog,WATCHDOG_END,47,,
+17964638125505050-I-resolution-stall-t01,resolution,6854862940625,6393885,6,notify,IPC_SEND,0,9,type=SENSOR_REPORT timeout_ns=30000000
+17964638125505050-I-resolution-stall-t01,resolution,6854863142984,6393885,6,notify,IPC_RETURN,0,9,type=SENSOR_REPORT rc=0 wait_ns=202359
+17964638125505050-I-resolution-stall-t01,resolution,6854912458304,6393885,8,watchdog,DEADLINE_MISS,48,,task=watchdog skipped_jobs=1 first_job=48
+17964638125505050-I-resolution-stall-t01,resolution,6854896949356,6393885,8,watchdog,WATCHDOG_RELEASE,49,,
+17964638125505050-I-resolution-stall-t01,resolution,6854912474323,6393885,8,watchdog,WATCHDOG_START,49,,
+17964638125505050-I-resolution-stall-t01,resolution,6854912503142,6393885,8,watchdog,WATCHDOG_END,49,,
+17964638125505050-I-resolution-stall-t01,resolution,6854916949356,6393885,8,watchdog,WATCHDOG_RELEASE,50,,
+17964638125505050-I-resolution-stall-t01,resolution,6854930030165,6393885,8,watchdog,WATCHDOG_START,50,,
+17964638125505050-I-resolution-stall-t01,resolution,6854930130900,6393885,8,watchdog,WATCHDOG_END,50,,
+17964638125505050-I-resolution-stall-t01,resolution,6854968150232,6393885,8,watchdog,DEADLINE_MISS,51,,task=watchdog skipped_jobs=1 first_job=51
+17964638125505050-I-resolution-stall-t01,resolution,6854956949356,6393885,8,watchdog,WATCHDOG_RELEASE,52,,
+17964638125505050-I-resolution-stall-t01,resolution,6854968165151,6393885,8,watchdog,WATCHDOG_START,52,,
+17964638125505050-I-resolution-stall-t01,resolution,6854968194587,6393885,8,watchdog,WATCHDOG_END,52,,
+17964638125505050-I-resolution-stall-t01,resolution,6854968232876,6393885,6,notify,IPC_SEND,0,10,type=SENSOR_REPORT timeout_ns=30000000
+17964638125505050-I-resolution-stall-t01,resolution,6854968356665,6393885,6,notify,IPC_RETURN,0,10,type=SENSOR_REPORT rc=0 wait_ns=123789
+17964638125505050-I-resolution-stall-t01,resolution,6855027297800,6393885,8,watchdog,DEADLINE_MISS,53,,task=watchdog skipped_jobs=2 first_job=53
+17964638125505050-I-resolution-stall-t01,resolution,6855016949356,6393885,8,watchdog,WATCHDOG_RELEASE,55,,
+17964638125505050-I-resolution-stall-t01,resolution,6855027311683,6393885,8,watchdog,WATCHDOG_START,55,,
+17964638125505050-I-resolution-stall-t01,resolution,6855027340243,6393885,8,watchdog,WATCHDOG_END,55,,
+17964638125505050-I-resolution-stall-t01,resolution,6855080145757,6393885,8,watchdog,DEADLINE_MISS,56,,task=watchdog skipped_jobs=2 first_job=56
+17964638125505050-I-resolution-stall-t01,resolution,6855076949356,6393885,8,watchdog,WATCHDOG_RELEASE,58,,
+17964638125505050-I-resolution-stall-t01,resolution,6855080167341,6393885,8,watchdog,WATCHDOG_START,58,,
+17964638125505050-I-resolution-stall-t01,resolution,6855080216180,6393885,8,watchdog,WATCHDOG_END,58,,
+17964638125505050-I-resolution-stall-t01,resolution,6855080291920,6393885,6,notify,IPC_SEND,0,11,type=SENSOR_REPORT timeout_ns=30000000
+17964638125505050-I-resolution-stall-t01,resolution,6855080489857,6393885,6,notify,IPC_RETURN,0,11,type=SENSOR_REPORT rc=0 wait_ns=197937
+17964638125505050-I-resolution-stall-t01,resolution,6855096949356,6393885,8,watchdog,WATCHDOG_RELEASE,59,,
+17964638125505050-I-resolution-stall-t01,resolution,6855102709302,6393885,8,watchdog,WATCHDOG_START,59,,
+17964638125505050-I-resolution-stall-t01,resolution,6855102772467,6393885,8,watchdog,WATCHDOG_END,59,,
+17964638125505050-I-resolution-stall-t01,resolution,6855145049786,6393885,8,watchdog,DEADLINE_MISS,60,,task=watchdog skipped_jobs=1 first_job=60
+17964638125505050-I-resolution-stall-t01,resolution,6855136949356,6393885,8,watchdog,WATCHDOG_RELEASE,61,,
+17964638125505050-I-resolution-stall-t01,resolution,6855145062776,6393885,8,watchdog,WATCHDOG_START,61,,
+17964638125505050-I-resolution-stall-t01,resolution,6855145080098,6393885,8,watchdog,WATCHDOG_END,61,,
+17964638125505050-I-resolution-stall-t01,resolution,6855192194092,6393885,8,watchdog,DEADLINE_MISS,62,,task=watchdog skipped_jobs=1 first_job=62
+17964638125505050-I-resolution-stall-t01,resolution,6855176949356,6393885,8,watchdog,WATCHDOG_RELEASE,63,,
+17964638125505050-I-resolution-stall-t01,resolution,6855192208418,6393885,8,watchdog,WATCHDOG_START,63,,
+17964638125505050-I-resolution-stall-t01,resolution,6855192236968,6393885,8,watchdog,WATCHDOG_END,63,,
+17964638125505050-I-resolution-stall-t01,resolution,6855230219849,6393885,8,watchdog,DEADLINE_MISS,64,,task=watchdog skipped_jobs=1 first_job=64
+17964638125505050-I-resolution-stall-t01,resolution,6855216949356,6393885,8,watchdog,WATCHDOG_RELEASE,65,,
+17964638125505050-I-resolution-stall-t01,resolution,6855230239717,6393885,8,watchdog,WATCHDOG_START,65,,
+17964638125505050-I-resolution-stall-t01,resolution,6855230288449,6393885,8,watchdog,WATCHDOG_END,65,,
+17964638125505050-I-resolution-stall-t01,resolution,6855230361090,6393885,6,notify,IPC_SEND,0,12,type=SENSOR_REPORT timeout_ns=30000000
+17964638125505050-I-resolution-stall-t01,resolution,6855230563644,6393885,6,notify,IPC_RETURN,0,12,type=SENSOR_REPORT rc=0 wait_ns=202554
+17964638125505050-I-resolution-stall-t01,resolution,6855236949356,6393885,8,watchdog,WATCHDOG_RELEASE,66,,
+17964638125505050-I-resolution-stall-t01,resolution,6855251532631,6393885,8,watchdog,WATCHDOG_START,66,,
+17964638125505050-I-resolution-stall-t01,resolution,6855251598574,6393885,8,watchdog,WATCHDOG_END,66,,
+17964638125505050-I-resolution-stall-t01,resolution,6855256949356,6393885,8,watchdog,WATCHDOG_RELEASE,67,,
+17964638125505050-I-resolution-stall-t01,resolution,6855272046793,6393885,8,watchdog,WATCHDOG_START,67,,
+17964638125505050-I-resolution-stall-t01,resolution,6855272104159,6393885,8,watchdog,WATCHDOG_END,67,,
+17964638125505050-I-resolution-stall-t01,resolution,6855301479365,6393885,8,watchdog,DEADLINE_MISS,68,,task=watchdog skipped_jobs=1 first_job=68
+17964638125505050-I-resolution-stall-t01,resolution,6855296949356,6393885,8,watchdog,WATCHDOG_RELEASE,69,,
+17964638125505050-I-resolution-stall-t01,resolution,6855301519378,6393885,8,watchdog,WATCHDOG_START,69,,
+17964638125505050-I-resolution-stall-t01,resolution,6855301579798,6393885,8,watchdog,WATCHDOG_END,69,,
+17964638125505050-I-resolution-stall-t01,resolution,6855356496023,6393885,8,watchdog,DEADLINE_MISS,70,,task=watchdog skipped_jobs=1 first_job=70
+17964638125505050-I-resolution-stall-t01,resolution,6855336949356,6393885,8,watchdog,WATCHDOG_RELEASE,71,,
+17964638125505050-I-resolution-stall-t01,resolution,6855356519667,6393885,8,watchdog,WATCHDOG_START,71,,
+17964638125505050-I-resolution-stall-t01,resolution,6855356572016,6393885,8,watchdog,WATCHDOG_END,71,,
+17964638125505050-I-resolution-stall-t01,resolution,6855356647299,6393885,6,notify,IPC_SEND,0,14,type=SENSOR_REPORT timeout_ns=30000000
+17964638125505050-I-resolution-stall-t01,resolution,6855356851467,6393885,6,notify,IPC_RETURN,0,14,type=SENSOR_REPORT rc=0 wait_ns=204168
+17964638125505050-I-resolution-stall-t01,resolution,6855356949356,6393885,8,watchdog,WATCHDOG_RELEASE,72,,
+17964638125505050-I-resolution-stall-t01,resolution,6855376013568,6393885,8,watchdog,WATCHDOG_START,72,,
+17964638125505050-I-resolution-stall-t01,resolution,6855376060132,6393885,8,watchdog,WATCHDOG_END,72,,
+17964638125505050-I-resolution-stall-t01,resolution,6855410509103,6393885,8,watchdog,DEADLINE_MISS,73,,task=watchdog skipped_jobs=1 first_job=73
+17964638125505050-I-resolution-stall-t01,resolution,6855396949356,6393885,8,watchdog,WATCHDOG_RELEASE,74,,
+17964638125505050-I-resolution-stall-t01,resolution,6855410522506,6393885,8,watchdog,WATCHDOG_START,74,,
+17964638125505050-I-resolution-stall-t01,resolution,6855410550740,6393885,8,watchdog,WATCHDOG_END,74,,
+17964638125505050-I-resolution-stall-t01,resolution,6855416949356,6393885,8,watchdog,WATCHDOG_RELEASE,75,,
+17964638125505050-I-resolution-stall-t01,resolution,6855421928486,6393885,8,watchdog,WATCHDOG_START,75,,
+17964638125505050-I-resolution-stall-t01,resolution,6855422376044,6393885,8,watchdog,WATCHDOG_END,75,,
+17964638125505050-I-resolution-stall-t01,resolution,6855462491386,6393885,8,watchdog,DEADLINE_MISS,76,,task=watchdog skipped_jobs=1 first_job=76
+17964638125505050-I-resolution-stall-t01,resolution,6855456949356,6393885,8,watchdog,WATCHDOG_RELEASE,77,,
+17964638125505050-I-resolution-stall-t01,resolution,6855462506595,6393885,8,watchdog,WATCHDOG_START,77,,
+17964638125505050-I-resolution-stall-t01,resolution,6855462535523,6393885,8,watchdog,WATCHDOG_END,77,,
+17964638125505050-I-resolution-stall-t01,resolution,6855462565983,6393885,6,notify,IPC_SEND,0,15,type=SENSOR_REPORT timeout_ns=30000000
+17964638125505050-I-resolution-stall-t01,resolution,6855462693166,6393885,6,notify,IPC_RETURN,0,15,type=SENSOR_REPORT rc=0 wait_ns=127183
+17964638125505050-I-resolution-stall-t01,resolution,6855521461534,6393885,8,watchdog,DEADLINE_MISS,78,,task=watchdog skipped_jobs=2 first_job=78
+17964638125505050-I-resolution-stall-t01,resolution,6855516949356,6393885,8,watchdog,WATCHDOG_RELEASE,80,,
+17964638125505050-I-resolution-stall-t01,resolution,6855521476031,6393885,8,watchdog,WATCHDOG_START,80,,
+17964638125505050-I-resolution-stall-t01,resolution,6855521504826,6393885,8,watchdog,WATCHDOG_END,80,,
+17964638125505050-I-resolution-stall-t01,resolution,6855562401820,6393885,8,watchdog,DEADLINE_MISS,81,,task=watchdog skipped_jobs=1 first_job=81
+17964638125505050-I-resolution-stall-t01,resolution,6855556949356,6393885,8,watchdog,WATCHDOG_RELEASE,82,,
+17964638125505050-I-resolution-stall-t01,resolution,6855562414778,6393885,8,watchdog,WATCHDOG_START,82,,
+17964638125505050-I-resolution-stall-t01,resolution,6855562443270,6393885,8,watchdog,WATCHDOG_END,82,,
+17964638125505050-I-resolution-stall-t01,resolution,6855575183964,6393885,6,notify,IPC_SEND,0,16,type=SENSOR_REPORT timeout_ns=30000000
+17964638125505050-I-resolution-stall-t01,resolution,6855575439095,6393885,6,notify,IPC_RETURN,0,16,type=SENSOR_REPORT rc=0 wait_ns=255131
+17964638125505050-I-resolution-stall-t01,resolution,6855627492099,6393885,8,watchdog,DEADLINE_MISS,83,,task=watchdog skipped_jobs=2 first_job=83
+17964638125505050-I-resolution-stall-t01,resolution,6855616949356,6393885,8,watchdog,WATCHDOG_RELEASE,85,,
+17964638125505050-I-resolution-stall-t01,resolution,6855627507662,6393885,8,watchdog,WATCHDOG_START,85,,
+17964638125505050-I-resolution-stall-t01,resolution,6855627537900,6393885,8,watchdog,WATCHDOG_END,85,,
+17964638125505050-I-resolution-stall-t01,resolution,6855636949356,6393885,8,watchdog,WATCHDOG_RELEASE,86,,
+17964638125505050-I-resolution-stall-t01,resolution,6855647356135,6393885,8,watchdog,WATCHDOG_START,86,,
+17964638125505050-I-resolution-stall-t01,resolution,6855647614225,6393885,8,watchdog,WATCHDOG_END,86,,
+17964638125505050-I-resolution-stall-t01,resolution,6855684544527,6393885,8,watchdog,DEADLINE_MISS,87,,task=watchdog skipped_jobs=1 first_job=87
+17964638125505050-I-resolution-stall-t01,resolution,6855676949356,6393885,8,watchdog,WATCHDOG_RELEASE,88,,
+17964638125505050-I-resolution-stall-t01,resolution,6855684565082,6393885,8,watchdog,WATCHDOG_START,88,,
+17964638125505050-I-resolution-stall-t01,resolution,6855684614306,6393885,8,watchdog,WATCHDOG_END,88,,
+17964638125505050-I-resolution-stall-t01,resolution,6855684686191,6393885,6,notify,IPC_SEND,0,17,type=SENSOR_REPORT timeout_ns=30000000
+17964638125505050-I-resolution-stall-t01,resolution,6855684885474,6393885,6,notify,IPC_RETURN,0,17,type=SENSOR_REPORT rc=0 wait_ns=199283
+17964638125505050-I-resolution-stall-t01,resolution,6855696949356,6393885,8,watchdog,WATCHDOG_RELEASE,89,,
+17964638125505050-I-resolution-stall-t01,resolution,6855700128325,6393885,8,watchdog,WATCHDOG_START,89,,
+17964638125505050-I-resolution-stall-t01,resolution,6855700270720,6393885,8,watchdog,WATCHDOG_END,89,,
+17964638125505050-I-resolution-stall-t01,resolution,6855738659518,6393885,8,watchdog,DEADLINE_MISS,90,,task=watchdog skipped_jobs=1 first_job=90
+17964638125505050-I-resolution-stall-t01,resolution,6855736949356,6393885,8,watchdog,WATCHDOG_RELEASE,91,,
+17964638125505050-I-resolution-stall-t01,resolution,6855738679902,6393885,8,watchdog,WATCHDOG_START,91,,
+17964638125505050-I-resolution-stall-t01,resolution,6855738729453,6393885,8,watchdog,WATCHDOG_END,91,,
+17964638125505050-I-resolution-stall-t01,resolution,6855793963816,6393885,8,watchdog,DEADLINE_MISS,92,,task=watchdog skipped_jobs=1 first_job=92
+17964638125505050-I-resolution-stall-t01,resolution,6855776949356,6393885,8,watchdog,WATCHDOG_RELEASE,93,,
+17964638125505050-I-resolution-stall-t01,resolution,6855793981234,6393885,8,watchdog,WATCHDOG_START,93,,
+17964638125505050-I-resolution-stall-t01,resolution,6855794010198,6393885,8,watchdog,WATCHDOG_END,93,,
+17964638125505050-I-resolution-stall-t01,resolution,6855794050885,6393885,6,notify,IPC_SEND,0,18,type=SENSOR_REPORT timeout_ns=30000000
+17964638125505050-I-resolution-stall-t01,resolution,6855794175278,6393885,6,notify,IPC_RETURN,0,18,type=SENSOR_REPORT rc=0 wait_ns=124393
+17964638125505050-I-resolution-stall-t01,resolution,6855848834033,6393885,8,watchdog,DEADLINE_MISS,94,,task=watchdog skipped_jobs=2 first_job=94
+17964638125505050-I-resolution-stall-t01,resolution,6855836949356,6393885,8,watchdog,WATCHDOG_RELEASE,96,,
+17964638125505050-I-resolution-stall-t01,resolution,6855848847821,6393885,8,watchdog,WATCHDOG_START,96,,
+17964638125505050-I-resolution-stall-t01,resolution,6855848876031,6393885,8,watchdog,WATCHDOG_END,96,,
+17964638125505050-I-resolution-stall-t01,resolution,6855848887615,6393885,7,actuator,DEADLINE_MISS,55,,task=actuator lateness_ns=1947929 blocking_ns=0
+17964638125505050-I-resolution-stall-t01,resolution,6855904308715,6393885,8,watchdog,DEADLINE_MISS,97,,task=watchdog skipped_jobs=2 first_job=97
+17964638125505050-I-resolution-stall-t01,resolution,6855896949356,6393885,8,watchdog,WATCHDOG_RELEASE,99,,
+17964638125505050-I-resolution-stall-t01,resolution,6855904329549,6393885,8,watchdog,WATCHDOG_START,99,,
+17964638125505050-I-resolution-stall-t01,resolution,6855904379802,6393885,8,watchdog,WATCHDOG_END,99,,
+17964638125505050-I-resolution-stall-t01,resolution,6855904454435,6393885,6,notify,IPC_SEND,0,19,type=SENSOR_REPORT timeout_ns=30000000
+17964638125505050-I-resolution-stall-t01,resolution,6855904751721,6393885,6,notify,IPC_RETURN,0,19,type=SENSOR_REPORT rc=0 wait_ns=297286
+17964638125505050-I-resolution-stall-t01,resolution,6855904990301,6393885,3,anomaly_rx,ANOMALY_PULSE,1,16,value=16 advisory=1
+17964638125505050-I-resolution-stall-t01,resolution,6855958906990,6393885,8,watchdog,DEADLINE_MISS,100,,task=watchdog skipped_jobs=2 first_job=100
+17964638125505050-I-resolution-stall-t01,resolution,6855956949356,6393885,8,watchdog,WATCHDOG_RELEASE,102,,
+17964638125505050-I-resolution-stall-t01,resolution,6855958926945,6393885,8,watchdog,WATCHDOG_START,102,,
+17964638125505050-I-resolution-stall-t01,resolution,6855958975528,6393885,8,watchdog,WATCHDOG_END,102,,
+17964638125505050-I-resolution-stall-t01,resolution,6855976949356,6393885,8,watchdog,WATCHDOG_RELEASE,103,,
+17964638125505050-I-resolution-stall-t01,resolution,6855983009522,6393885,8,watchdog,WATCHDOG_START,103,,
+17964638125505050-I-resolution-stall-t01,resolution,6855983074686,6393885,8,watchdog,WATCHDOG_END,103,,
+17964638125505050-I-resolution-stall-t01,resolution,6856027150830,6393885,8,watchdog,DEADLINE_MISS,104,,task=watchdog skipped_jobs=1 first_job=104
+17964638125505050-I-resolution-stall-t01,resolution,6856016949356,6393885,8,watchdog,WATCHDOG_RELEASE,105,,
+17964638125505050-I-resolution-stall-t01,resolution,6856027172920,6393885,8,watchdog,WATCHDOG_START,105,,
+17964638125505050-I-resolution-stall-t01,resolution,6856027226998,6393885,8,watchdog,WATCHDOG_END,105,,
+17964638125505050-I-resolution-stall-t01,resolution,6856027285273,6393885,6,notify,IPC_SEND,0,20,type=SENSOR_REPORT timeout_ns=30000000
+17964638125505050-I-resolution-stall-t01,resolution,6856027478755,6393885,6,notify,IPC_RETURN,0,20,type=SENSOR_REPORT rc=0 wait_ns=193482
+17964638125505050-I-resolution-stall-t01,resolution,6856069117804,6393885,8,watchdog,DEADLINE_MISS,106,,task=watchdog skipped_jobs=1 first_job=106
+17964638125505050-I-resolution-stall-t01,resolution,6856056949356,6393885,8,watchdog,WATCHDOG_RELEASE,107,,
+17964638125505050-I-resolution-stall-t01,resolution,6856069138561,6393885,8,watchdog,WATCHDOG_START,107,,
+17964638125505050-I-resolution-stall-t01,resolution,6856069187305,6393885,8,watchdog,WATCHDOG_END,107,,
+17964638125505050-I-resolution-stall-t01,resolution,6856121276942,6393885,8,watchdog,DEADLINE_MISS,108,,task=watchdog skipped_jobs=2 first_job=108
+17964638125505050-I-resolution-stall-t01,resolution,6856116949356,6393885,8,watchdog,WATCHDOG_RELEASE,110,,
+17964638125505050-I-resolution-stall-t01,resolution,6856121291784,6393885,8,watchdog,WATCHDOG_START,110,,
+17964638125505050-I-resolution-stall-t01,resolution,6856121320494,6393885,8,watchdog,WATCHDOG_END,110,,
+17964638125505050-I-resolution-stall-t01,resolution,6856136949356,6393885,8,watchdog,WATCHDOG_RELEASE,111,,
+17964638125505050-I-resolution-stall-t01,resolution,6856146127038,6393885,8,watchdog,WATCHDOG_START,111,,
+17964638125505050-I-resolution-stall-t01,resolution,6856146216944,6393885,8,watchdog,WATCHDOG_END,111,,
+17964638125505050-I-resolution-stall-t01,resolution,6856146237979,6393885,6,notify,IPC_SEND,0,22,type=SENSOR_REPORT timeout_ns=30000000
+17964638125505050-I-resolution-stall-t01,resolution,6856179927718,6393885,8,watchdog,DEADLINE_MISS,112,,task=watchdog skipped_jobs=1 first_job=112
+17964638125505050-I-resolution-stall-t01,resolution,6856176949356,6393885,8,watchdog,WATCHDOG_RELEASE,113,,
+17964638125505050-I-resolution-stall-t01,resolution,6856179944337,6393885,8,watchdog,WATCHDOG_START,113,,
+17964638125505050-I-resolution-stall-t01,resolution,6856179972383,6393885,8,watchdog,WATCHDOG_END,113,,
+17964638125505050-I-resolution-stall-t01,resolution,6856180007114,6393885,6,notify,IPC_TIMEOUT,0,22,type=SENSOR_REPORT rc=260 wait_ns=33769135
+17964638125505050-I-resolution-stall-t01,resolution,6856196949356,6393885,8,watchdog,WATCHDOG_RELEASE,114,,
+17964638125505050-I-resolution-stall-t01,resolution,6856200945098,6393885,8,watchdog,WATCHDOG_START,114,,
+17964638125505050-I-resolution-stall-t01,resolution,6856200957340,6393885,8,watchdog,STALE_DETECTED,114,23,last_valid=6855848925250 stale_onset=6856198925250 detect_after_onset_ns=2032090 action=LOCAL_OFF
+17964638125505050-I-resolution-stall-t01,resolution,6856200957340,6393885,8,watchdog,PUMP_OFF,2,23,reason=STALE edge=ON_TO_OFF latched=1 last_valid=6855848925250 pump_seq=2 path=local
+17964638125505050-I-resolution-stall-t01,resolution,6856200982426,6393885,8,watchdog,WATCHDOG_END,114,,
+17964638125505050-I-resolution-stall-t01,resolution,6856200996063,6393885,6,notify,IPC_SEND,0,,type=PUMP_REPORT timeout_ns=30000000
+17964638125505050-I-resolution-stall-t01,resolution,6856216949356,6393885,8,watchdog,WATCHDOG_RELEASE,115,,
+17964638125505050-I-resolution-stall-t01,resolution,6856220967099,6393885,8,watchdog,WATCHDOG_START,115,,
+17964638125505050-I-resolution-stall-t01,resolution,6856220995591,6393885,8,watchdog,WATCHDOG_END,115,,
+17964638125505050-I-resolution-stall-t01,resolution,6856231963495,6393885,6,notify,IPC_TIMEOUT,0,,type=PUMP_REPORT rc=260 wait_ns=30967432
+17964638125505050-I-resolution-stall-t01,resolution,6856231969821,6393885,6,notify,IPC_SEND,0,,type=SAFETY_STOP_REQUEST timeout_ns=30000000
+17964638125505050-I-resolution-stall-t01,resolution,6856236949356,6393885,8,watchdog,WATCHDOG_RELEASE,116,,
+17964638125505050-I-resolution-stall-t01,resolution,6856243175047,6393885,8,watchdog,WATCHDOG_START,116,,
+17964638125505050-I-resolution-stall-t01,resolution,6856243200098,6393885,8,watchdog,WATCHDOG_END,116,,
+17964638125505050-I-resolution-stall-t01,resolution,6856256949356,6393885,8,watchdog,WATCHDOG_RELEASE,117,,
+17964638125505050-I-resolution-stall-t01,resolution,6856260966217,6393885,8,watchdog,WATCHDOG_START,117,,
+17964638125505050-I-resolution-stall-t01,resolution,6856260992675,6393885,8,watchdog,WATCHDOG_END,117,,
+17964638125505050-I-resolution-stall-t01,resolution,6856262936031,6393885,6,notify,IPC_TIMEOUT,0,,type=SAFETY_STOP_REQUEST rc=260 wait_ns=30966210
+17964638125505050-I-resolution-stall-t01,resolution,6856276949356,6393885,8,watchdog,WATCHDOG_RELEASE,118,,
+17964638125505050-I-resolution-stall-t01,resolution,6856280921642,6393885,8,watchdog,WATCHDOG_START,118,,
+17964638125505050-I-resolution-stall-t01,resolution,6856280939708,6393885,8,watchdog,WATCHDOG_END,118,,
+17964638125505050-I-resolution-stall-t01,resolution,6856296949356,6393885,8,watchdog,WATCHDOG_RELEASE,119,,
+17964638125505050-I-resolution-stall-t01,resolution,6856300897875,6393885,8,watchdog,WATCHDOG_START,119,,
+17964638125505050-I-resolution-stall-t01,resolution,6856300942092,6393885,8,watchdog,WATCHDOG_END,119,,
+17964638125505050-I-resolution-stall-t01,resolution,6856313946634,6393885,6,notify,IPC_SEND,0,,type=PUMP_REPORT timeout_ns=30000000
+17964638125505050-I-resolution-stall-t01,resolution,6856316949356,6393885,8,watchdog,WATCHDOG_RELEASE,120,,
+17964638125505050-I-resolution-stall-t01,resolution,6856320929111,6393885,8,watchdog,WATCHDOG_START,120,,
+17964638125505050-I-resolution-stall-t01,resolution,6856320947040,6393885,8,watchdog,WATCHDOG_END,120,,
+17964638125505050-I-resolution-stall-t01,resolution,6856336949356,6393885,8,watchdog,WATCHDOG_RELEASE,121,,
+17964638125505050-I-resolution-stall-t01,resolution,6856341100952,6393885,8,watchdog,WATCHDOG_START,121,,
+17964638125505050-I-resolution-stall-t01,resolution,6856341126607,6393885,8,watchdog,WATCHDOG_END,121,,
+17964638125505050-I-resolution-stall-t01,resolution,6856344926006,6393885,6,notify,IPC_TIMEOUT,0,,type=PUMP_REPORT rc=260 wait_ns=30979372
+17964638125505050-I-resolution-stall-t01,resolution,6856344933505,6393885,6,notify,IPC_SEND,0,24,type=SENSOR_REPORT timeout_ns=30000000
+17964638125505050-I-resolution-stall-t01,resolution,6856356949356,6393885,8,watchdog,WATCHDOG_RELEASE,122,,
+17964638125505050-I-resolution-stall-t01,resolution,6856360910241,6393885,8,watchdog,WATCHDOG_START,122,,
+17964638125505050-I-resolution-stall-t01,resolution,6856360926328,6393885,8,watchdog,WATCHDOG_END,122,,
+17964638125505050-I-resolution-stall-t01,resolution,6856399174822,6393885,8,watchdog,DEADLINE_MISS,123,,task=watchdog skipped_jobs=1 first_job=123
+17964638125505050-I-resolution-stall-t01,resolution,6856396949356,6393885,8,watchdog,WATCHDOG_RELEASE,124,,
+17964638125505050-I-resolution-stall-t01,resolution,6856399189911,6393885,8,watchdog,WATCHDOG_START,124,,
+17964638125505050-I-resolution-stall-t01,resolution,6856399218876,6393885,8,watchdog,WATCHDOG_END,124,,
+17964638125505050-I-resolution-stall-t01,resolution,6856399253977,6393885,6,notify,IPC_TIMEOUT,0,24,type=SENSOR_REPORT rc=260 wait_ns=54320472
+17964638125505050-I-resolution-stall-t01,resolution,6856416949356,6393885,8,watchdog,WATCHDOG_RELEASE,125,,
+17964638125505050-I-resolution-stall-t01,resolution,6856436755354,6393885,8,watchdog,WATCHDOG_START,125,,
+17964638125505050-I-resolution-stall-t01,resolution,6856436992363,6393885,8,watchdog,DEADLINE_MISS,125,,task=watchdog lateness_ns=43007 blocking_ns=0
+17964638125505050-I-resolution-stall-t01,resolution,6856437005631,6393885,8,watchdog,WATCHDOG_END,125,,
+17964638125505050-I-resolution-stall-t01,resolution,6856436949356,6393885,8,watchdog,WATCHDOG_RELEASE,126,,
+17964638125505050-I-resolution-stall-t01,resolution,6856454019548,6393885,8,watchdog,WATCHDOG_START,126,,
+17964638125505050-I-resolution-stall-t01,resolution,6856454082333,6393885,8,watchdog,WATCHDOG_END,126,,
+17964638125505050-I-resolution-stall-t01,resolution,6856454137190,6393885,6,notify,IPC_SEND,0,,type=PUMP_REPORT timeout_ns=30000000
+17964638125505050-I-resolution-stall-t01,resolution,6856456949356,6393885,8,watchdog,WATCHDOG_RELEASE,127,,
+17964638125505050-I-resolution-stall-t01,resolution,6856462740905,6393885,8,watchdog,WATCHDOG_START,127,,
+17964638125505050-I-resolution-stall-t01,resolution,6856463155824,6393885,8,watchdog,WATCHDOG_END,127,,
+17964638125505050-I-resolution-stall-t01,resolution,6856511076879,6393885,8,watchdog,DEADLINE_MISS,128,,task=watchdog skipped_jobs=1 first_job=128
+17964638125505050-I-resolution-stall-t01,resolution,6856496949356,6393885,8,watchdog,WATCHDOG_RELEASE,129,,
+17964638125505050-I-resolution-stall-t01,resolution,6856511098106,6393885,8,watchdog,WATCHDOG_START,129,,
+17964638125505050-I-resolution-stall-t01,resolution,6856511127700,6393885,8,watchdog,WATCHDOG_END,129,,
+17964638125505050-I-resolution-stall-t01,resolution,6856511163227,6393885,6,notify,IPC_TIMEOUT,0,,type=PUMP_REPORT rc=260 wait_ns=57026037
+17964638125505050-I-resolution-stall-t01,resolution,6856511169637,6393885,6,notify,IPC_SEND,0,25,type=SENSOR_REPORT timeout_ns=30000000
+17964638125505050-I-resolution-stall-t01,resolution,6856564689176,6393885,8,watchdog,DEADLINE_MISS,130,,task=watchdog skipped_jobs=2 first_job=130
+17964638125505050-I-resolution-stall-t01,resolution,6856556949356,6393885,8,watchdog,WATCHDOG_RELEASE,132,,
+17964638125505050-I-resolution-stall-t01,resolution,6856564708139,6393885,8,watchdog,WATCHDOG_START,132,,
+17964638125505050-I-resolution-stall-t01,resolution,6856564736741,6393885,8,watchdog,WATCHDOG_END,132,,
+17964638125505050-I-resolution-stall-t01,resolution,6856564772647,6393885,6,notify,IPC_TIMEOUT,0,25,type=SENSOR_REPORT rc=260 wait_ns=53603010
+17964638125505050-I-resolution-stall-t01,resolution,6856618865570,6393885,8,watchdog,DEADLINE_MISS,133,,task=watchdog skipped_jobs=2 first_job=133
+17964638125505050-I-resolution-stall-t01,resolution,6856616949356,6393885,8,watchdog,WATCHDOG_RELEASE,135,,
+17964638125505050-I-resolution-stall-t01,resolution,6856618890465,6393885,8,watchdog,WATCHDOG_START,135,,
+17964638125505050-I-resolution-stall-t01,resolution,6856618940808,6393885,8,watchdog,WATCHDOG_END,135,,
+17964638125505050-I-resolution-stall-t01,resolution,6856618990449,6393885,6,notify,IPC_SEND,0,,type=PUMP_REPORT timeout_ns=30000000
+17964638125505050-I-resolution-stall-t01,resolution,6856636949356,6393885,8,watchdog,WATCHDOG_RELEASE,136,,
+17964638125505050-I-resolution-stall-t01,resolution,6856639834160,6393885,8,watchdog,WATCHDOG_START,136,,
+17964638125505050-I-resolution-stall-t01,resolution,6856640087271,6393885,8,watchdog,WATCHDOG_END,136,,
+17964638125505050-I-resolution-stall-t01,resolution,6856656949356,6393885,8,watchdog,WATCHDOG_RELEASE,137,,
+17964638125505050-I-resolution-stall-t01,resolution,6856673588578,6393885,8,watchdog,WATCHDOG_START,137,,
+17964638125505050-I-resolution-stall-t01,resolution,6856673625890,6393885,8,watchdog,WATCHDOG_END,137,,
+17964638125505050-I-resolution-stall-t01,resolution,6856673661497,6393885,6,notify,IPC_TIMEOUT,0,,type=PUMP_REPORT rc=260 wait_ns=54671048
+17964638125505050-I-resolution-stall-t01,resolution,6856673668044,6393885,6,notify,IPC_SEND,0,27,type=SENSOR_REPORT timeout_ns=30000000
+17964638125505050-I-resolution-stall-t01,resolution,6856698963185,6393885,8,watchdog,DEADLINE_MISS,138,,task=watchdog skipped_jobs=1 first_job=138
+17964638125505050-I-resolution-stall-t01,resolution,6856696949356,6393885,8,watchdog,WATCHDOG_RELEASE,139,,
+17964638125505050-I-resolution-stall-t01,resolution,6856698989690,6393885,8,watchdog,WATCHDOG_START,139,,
+17964638125505050-I-resolution-stall-t01,resolution,6856699039298,6393885,8,watchdog,WATCHDOG_END,139,,
+17964638125505050-I-resolution-stall-t01,resolution,6856715152122,6393885,6,notify,IPC_TIMEOUT,0,27,type=SENSOR_REPORT rc=260 wait_ns=41484078
+17964638125505050-I-resolution-stall-t01,resolution,6856716949356,6393885,8,watchdog,WATCHDOG_RELEASE,140,,
+17964638125505050-I-resolution-stall-t01,resolution,6856729665587,6393885,8,watchdog,WATCHDOG_START,140,,
+17964638125505050-I-resolution-stall-t01,resolution,6856729837758,6393885,8,watchdog,WATCHDOG_END,140,,
+17964638125505050-I-resolution-stall-t01,resolution,6856767970316,6393885,8,watchdog,DEADLINE_MISS,141,,task=watchdog skipped_jobs=1 first_job=141
+17964638125505050-I-resolution-stall-t01,resolution,6856756949356,6393885,8,watchdog,WATCHDOG_RELEASE,142,,
+17964638125505050-I-resolution-stall-t01,resolution,6856767991493,6393885,8,watchdog,WATCHDOG_START,142,,
+17964638125505050-I-resolution-stall-t01,resolution,6856768044625,6393885,8,watchdog,WATCHDOG_END,142,,
+17964638125505050-I-resolution-stall-t01,resolution,6856768093503,6393885,6,notify,IPC_SEND,0,,type=PUMP_REPORT timeout_ns=30000000
+17964638125505050-I-resolution-stall-t01,resolution,6856768295859,6393885,6,notify,IPC_RETURN,0,,type=PUMP_REPORT rc=0 wait_ns=202356
+17964638125505050-I-resolution-stall-t01,resolution,6856840196345,6393885,8,watchdog,DEADLINE_MISS,143,,task=watchdog skipped_jobs=3 first_job=143
+17964638125505050-I-resolution-stall-t01,resolution,6856836949356,6393885,8,watchdog,WATCHDOG_RELEASE,146,,
+17964638125505050-I-resolution-stall-t01,resolution,6856840217417,6393885,8,watchdog,WATCHDOG_START,146,,
+17964638125505050-I-resolution-stall-t01,resolution,6856840266364,6393885,8,watchdog,WATCHDOG_END,146,,
+17964638125505050-I-resolution-stall-t01,resolution,6856840348734,6393885,6,notify,IPC_SEND,0,28,type=SENSOR_REPORT timeout_ns=30000000
+17964638125505050-I-resolution-stall-t01,resolution,6856840555046,6393885,6,notify,IPC_RETURN,0,28,type=SENSOR_REPORT rc=0 wait_ns=206312
+17964638125505050-I-resolution-stall-t01,resolution,6856892344276,6393885,8,watchdog,DEADLINE_MISS,147,,task=watchdog skipped_jobs=1 first_job=147
+17964638125505050-I-resolution-stall-t01,resolution,6856876949356,6393885,8,watchdog,WATCHDOG_RELEASE,148,,
+17964638125505050-I-resolution-stall-t01,resolution,6856892359423,6393885,8,watchdog,WATCHDOG_START,148,,
+17964638125505050-I-resolution-stall-t01,resolution,6856892389100,6393885,8,watchdog,WATCHDOG_END,148,,
+17964638125505050-I-resolution-stall-t01,resolution,6856946480969,6393885,8,watchdog,DEADLINE_MISS,149,,task=watchdog skipped_jobs=2 first_job=149
+17964638125505050-I-resolution-stall-t01,resolution,6856936949356,6393885,8,watchdog,WATCHDOG_RELEASE,151,,
+17964638125505050-I-resolution-stall-t01,resolution,6856946495212,6393885,8,watchdog,WATCHDOG_START,151,,
+17964638125505050-I-resolution-stall-t01,resolution,6856946523898,6393885,8,watchdog,WATCHDOG_END,151,,
+17964638125505050-I-resolution-stall-t01,resolution,6856946569125,6393885,6,notify,IPC_SEND,0,29,type=SENSOR_REPORT timeout_ns=30000000
+17964638125505050-I-resolution-stall-t01,resolution,6856946779259,6393885,6,notify,IPC_RETURN,0,29,type=SENSOR_REPORT rc=0 wait_ns=210134
+17964638125505050-I-resolution-stall-t01,resolution,6856946852852,6393885,7,actuator,RECOVERY,4,30,pump_seq=4 last_valid=6856946794494 
+17964638125505050-I-resolution-stall-t01,resolution,6856946852852,6393885,7,actuator,PUMP_ON,4,30,reason=DRY moisture_bp=1681 pump_seq=4
+17964638125505050-I-resolution-stall-t01,resolution,6856946875180,6393885,6,notify,IPC_SEND,0,,type=PUMP_REPORT timeout_ns=30000000
+17964638125505050-I-resolution-stall-t01,resolution,6856946992768,6393885,6,notify,IPC_RETURN,0,,type=PUMP_REPORT rc=0 wait_ns=117588
+17964638125505050-I-resolution-stall-t01,resolution,6856956949356,6393885,8,watchdog,WATCHDOG_RELEASE,152,,
+17964638125505050-I-resolution-stall-t01,resolution,6856965901173,6393885,8,watchdog,WATCHDOG_START,152,,
+17964638125505050-I-resolution-stall-t01,resolution,6856965936043,6393885,8,watchdog,WATCHDOG_END,152,,
+17964638125505050-I-resolution-stall-t01,resolution,6856998120839,6393885,8,watchdog,DEADLINE_MISS,153,,task=watchdog skipped_jobs=1 first_job=153
+17964638125505050-I-resolution-stall-t01,resolution,6856996949356,6393885,8,watchdog,WATCHDOG_RELEASE,154,,
+17964638125505050-I-resolution-stall-t01,resolution,6856998133946,6393885,8,watchdog,WATCHDOG_START,154,,
+17964638125505050-I-resolution-stall-t01,resolution,6856998162155,6393885,8,watchdog,WATCHDOG_END,154,,
+17964638125505050-I-resolution-stall-t01,resolution,6856998277576,6393885,3,anomaly_rx,ANOMALY_PULSE,2,4,value=4 advisory=1
+17964638125505050-I-resolution-stall-t01,resolution,6857059120112,6393885,8,watchdog,DEADLINE_MISS,155,,task=watchdog skipped_jobs=2 first_job=155
+17964638125505050-I-resolution-stall-t01,resolution,6857056949356,6393885,8,watchdog,WATCHDOG_RELEASE,157,,
+17964638125505050-I-resolution-stall-t01,resolution,6857059139315,6393885,8,watchdog,WATCHDOG_START,157,,
+17964638125505050-I-resolution-stall-t01,resolution,6857059188124,6393885,8,watchdog,WATCHDOG_END,157,,
+17964638125505050-I-resolution-stall-t01,resolution,6857059244413,6393885,6,notify,IPC_SEND,0,31,type=SENSOR_REPORT timeout_ns=30000000
+17964638125505050-I-resolution-stall-t01,resolution,6857059448589,6393885,6,notify,IPC_RETURN,0,31,type=SENSOR_REPORT rc=0 wait_ns=204176
+17964638125505050-I-resolution-stall-t01,resolution,6857076949356,6393885,8,watchdog,WATCHDOG_RELEASE,158,,
+17964638125505050-I-resolution-stall-t01,resolution,6857079039257,6393885,8,watchdog,WATCHDOG_START,158,,
+17964638125505050-I-resolution-stall-t01,resolution,6857079105239,6393885,8,watchdog,WATCHDOG_END,158,,
+17964638125505050-I-resolution-stall-t01,resolution,6857096949356,6393885,8,watchdog,WATCHDOG_RELEASE,159,,
+17964638125505050-I-resolution-stall-t01,resolution,6857114737982,6393885,8,watchdog,WATCHDOG_START,159,,
+17964638125505050-I-resolution-stall-t01,resolution,6857114800391,6393885,8,watchdog,WATCHDOG_END,159,,
+17964638125505050-I-resolution-stall-t01,resolution,6857116949356,6393885,8,watchdog,WATCHDOG_RELEASE,160,,
+17964638125505050-I-resolution-stall-t01,resolution,6857118922722,6393885,8,watchdog,WATCHDOG_START,160,,
+17964638125505050-I-resolution-stall-t01,resolution,6857118958471,6393885,8,watchdog,WATCHDOG_END,160,,
+17964638125505050-I-resolution-stall-t01,resolution,6857169215841,6393885,8,watchdog,DEADLINE_MISS,161,,task=watchdog skipped_jobs=1 first_job=161
+17964638125505050-I-resolution-stall-t01,resolution,6857156949356,6393885,8,watchdog,WATCHDOG_RELEASE,162,,
+17964638125505050-I-resolution-stall-t01,resolution,6857169234962,6393885,8,watchdog,WATCHDOG_START,162,,
+17964638125505050-I-resolution-stall-t01,resolution,6857169282815,6393885,8,watchdog,WATCHDOG_END,162,,
+17964638125505050-I-resolution-stall-t01,resolution,6857169356551,6393885,6,notify,IPC_SEND,0,32,type=SENSOR_REPORT timeout_ns=30000000
+17964638125505050-I-resolution-stall-t01,resolution,6857169555790,6393885,6,notify,IPC_RETURN,0,32,type=SENSOR_REPORT rc=0 wait_ns=199239
+17964638125505050-I-resolution-stall-t01,resolution,6857219674374,6393885,8,watchdog,DEADLINE_MISS,163,,task=watchdog skipped_jobs=2 first_job=163
+17964638125505050-I-resolution-stall-t01,resolution,6857216949356,6393885,8,watchdog,WATCHDOG_RELEASE,165,,
+17964638125505050-I-resolution-stall-t01,resolution,6857219691511,6393885,8,watchdog,WATCHDOG_START,165,,
+17964638125505050-I-resolution-stall-t01,resolution,6857219720903,6393885,8,watchdog,WATCHDOG_END,165,,
+17964638125505050-I-resolution-stall-t01,resolution,6857279162177,6393885,8,watchdog,DEADLINE_MISS,166,,task=watchdog skipped_jobs=2 first_job=166
+17964638125505050-I-resolution-stall-t01,resolution,6857276949356,6393885,8,watchdog,WATCHDOG_RELEASE,168,,
+17964638125505050-I-resolution-stall-t01,resolution,6857279182233,6393885,8,watchdog,WATCHDOG_START,168,,
+17964638125505050-I-resolution-stall-t01,resolution,6857279230698,6393885,8,watchdog,WATCHDOG_END,168,,
+17964638125505050-I-resolution-stall-t01,resolution,6857279302763,6393885,6,notify,IPC_SEND,0,33,type=SENSOR_REPORT timeout_ns=30000000
+17964638125505050-I-resolution-stall-t01,resolution,6857279511869,6393885,6,notify,IPC_RETURN,0,33,type=SENSOR_REPORT rc=0 wait_ns=209106
+17964638125505050-I-resolution-stall-t01,resolution,6857332723905,6393885,8,watchdog,DEADLINE_MISS,169,,task=watchdog skipped_jobs=1 first_job=169
+17964638125505050-I-resolution-stall-t01,resolution,6857316949356,6393885,8,watchdog,WATCHDOG_RELEASE,170,,
+17964638125505050-I-resolution-stall-t01,resolution,6857332739597,6393885,8,watchdog,WATCHDOG_START,170,,
+17964638125505050-I-resolution-stall-t01,resolution,6857332784650,6393885,8,watchdog,WATCHDOG_END,170,,
+17964638125505050-I-resolution-stall-t01,resolution,6857387761069,6393885,8,watchdog,DEADLINE_MISS,171,,task=watchdog skipped_jobs=2 first_job=171
+17964638125505050-I-resolution-stall-t01,resolution,6857376949356,6393885,8,watchdog,WATCHDOG_RELEASE,173,,
+17964638125505050-I-resolution-stall-t01,resolution,6857387775508,6393885,8,watchdog,WATCHDOG_START,173,,
+17964638125505050-I-resolution-stall-t01,resolution,6857387807780,6393885,8,watchdog,WATCHDOG_END,173,,
+17964638125505050-I-resolution-stall-t01,resolution,6857387852352,6393885,6,notify,IPC_SEND,0,34,type=SENSOR_REPORT timeout_ns=30000000
+17964638125505050-I-resolution-stall-t01,resolution,6857387972712,6393885,6,notify,IPC_RETURN,0,34,type=SENSOR_REPORT rc=0 wait_ns=120360
+17964638125505050-I-resolution-stall-t01,resolution,6857437294331,6393885,8,watchdog,DEADLINE_MISS,174,,task=watchdog skipped_jobs=2 first_job=174
+17964638125505050-I-resolution-stall-t01,resolution,6857436949356,6393885,8,watchdog,WATCHDOG_RELEASE,176,,
+17964638125505050-I-resolution-stall-t01,resolution,6857437308737,6393885,8,watchdog,WATCHDOG_START,176,,
+17964638125505050-I-resolution-stall-t01,resolution,6857437336884,6393885,8,watchdog,WATCHDOG_END,176,,
+17964638125505050-I-resolution-stall-t01,resolution,6857498544337,6393885,8,watchdog,DEADLINE_MISS,177,,task=watchdog skipped_jobs=2 first_job=177
+17964638125505050-I-resolution-stall-t01,resolution,6857496949356,6393885,8,watchdog,WATCHDOG_RELEASE,179,,
+17964638125505050-I-resolution-stall-t01,resolution,6857498559421,6393885,8,watchdog,WATCHDOG_START,179,,
+17964638125505050-I-resolution-stall-t01,resolution,6857498587582,6393885,8,watchdog,WATCHDOG_END,179,,
+17964638125505050-I-resolution-stall-t01,resolution,6857498599681,6393885,7,actuator,DEADLINE_MISS,104,,task=actuator lateness_ns=1659995 blocking_ns=0
+17964638125505050-I-resolution-stall-t01,resolution,6857498619209,6393885,6,notify,IPC_SEND,0,35,type=SENSOR_REPORT timeout_ns=30000000
+17964638125505050-I-resolution-stall-t01,resolution,6857498742193,6393885,6,notify,IPC_RETURN,0,35,type=SENSOR_REPORT rc=0 wait_ns=122984
+17964638125505050-I-resolution-stall-t01,resolution,6857552320645,6393885,8,watchdog,DEADLINE_MISS,180,,task=watchdog skipped_jobs=1 first_job=180
+17964638125505050-I-resolution-stall-t01,resolution,6857536949356,6393885,8,watchdog,WATCHDOG_RELEASE,181,,
+17964638125505050-I-resolution-stall-t01,resolution,6857552342529,6393885,8,watchdog,WATCHDOG_START,181,,
+17964638125505050-I-resolution-stall-t01,resolution,6857552390981,6393885,8,watchdog,WATCHDOG_END,181,,
+17964638125505050-I-resolution-stall-t01,resolution,6857606471048,6393885,8,watchdog,DEADLINE_MISS,182,,task=watchdog skipped_jobs=2 first_job=182
+17964638125505050-I-resolution-stall-t01,resolution,6857596949356,6393885,8,watchdog,WATCHDOG_RELEASE,184,,
+17964638125505050-I-resolution-stall-t01,resolution,6857606493341,6393885,8,watchdog,WATCHDOG_START,184,,
+17964638125505050-I-resolution-stall-t01,resolution,6857606544259,6393885,8,watchdog,WATCHDOG_END,184,,
+17964638125505050-I-resolution-stall-t01,resolution,6857606615697,6393885,6,notify,IPC_SEND,0,36,type=SENSOR_REPORT timeout_ns=30000000
+17964638125505050-I-resolution-stall-t01,resolution,6857606805662,6393885,6,notify,IPC_RETURN,0,36,type=SENSOR_REPORT rc=0 wait_ns=189965
+17964638125505050-I-resolution-stall-t01,resolution,6857616949356,6393885,8,watchdog,WATCHDOG_RELEASE,185,,
+17964638125505050-I-resolution-stall-t01,resolution,6857625964752,6393885,8,watchdog,WATCHDOG_START,185,,
+17964638125505050-I-resolution-stall-t01,resolution,6857625999064,6393885,8,watchdog,WATCHDOG_END,185,,
+17964638125505050-I-resolution-stall-t01,resolution,6857663434245,6393885,8,watchdog,DEADLINE_MISS,186,,task=watchdog skipped_jobs=1 first_job=186
+17964638125505050-I-resolution-stall-t01,resolution,6857656949356,6393885,8,watchdog,WATCHDOG_RELEASE,187,,
+17964638125505050-I-resolution-stall-t01,resolution,6857663452116,6393885,8,watchdog,WATCHDOG_START,187,,
+17964638125505050-I-resolution-stall-t01,resolution,6857663503753,6393885,8,watchdog,WATCHDOG_END,187,,
+17964638125505050-I-resolution-stall-t01,resolution,6857698894672,6393885,8,watchdog,DEADLINE_MISS,188,,task=watchdog skipped_jobs=1 first_job=188
+17964638125505050-I-resolution-stall-t01,resolution,6857696949356,6393885,8,watchdog,WATCHDOG_RELEASE,189,,
+17964638125505050-I-resolution-stall-t01,resolution,6857698916914,6393885,8,watchdog,WATCHDOG_START,189,,
+17964638125505050-I-resolution-stall-t01,resolution,6857698966489,6393885,8,watchdog,WATCHDOG_END,189,,
+17964638125505050-I-resolution-stall-t01,resolution,6857714084954,6393885,6,notify,IPC_SEND,0,38,type=SENSOR_REPORT timeout_ns=30000000
+17964638125505050-I-resolution-stall-t01,resolution,6857714292932,6393885,6,notify,IPC_RETURN,0,38,type=SENSOR_REPORT rc=0 wait_ns=207978
+17964638125505050-I-resolution-stall-t01,resolution,6857769538585,6393885,8,watchdog,DEADLINE_MISS,190,,task=watchdog skipped_jobs=2 first_job=190
+17964638125505050-I-resolution-stall-t01,resolution,6857756949356,6393885,8,watchdog,WATCHDOG_RELEASE,192,,
+17964638125505050-I-resolution-stall-t01,resolution,6857769550294,6393885,8,watchdog,WATCHDOG_START,192,,
+17964638125505050-I-resolution-stall-t01,resolution,6857769568817,6393885,8,watchdog,WATCHDOG_END,192,,
+17964638125505050-I-resolution-stall-t01,resolution,6857776949356,6393885,8,watchdog,WATCHDOG_RELEASE,193,,
+17964638125505050-I-resolution-stall-t01,resolution,6857789125283,6393885,8,watchdog,WATCHDOG_START,193,,
+17964638125505050-I-resolution-stall-t01,resolution,6857789168666,6393885,8,watchdog,WATCHDOG_END,193,,
+17964638125505050-I-resolution-stall-t01,resolution,6857827780155,6393885,8,watchdog,DEADLINE_MISS,194,,task=watchdog skipped_jobs=1 first_job=194
+17964638125505050-I-resolution-stall-t01,resolution,6857816949356,6393885,8,watchdog,WATCHDOG_RELEASE,195,,
+17964638125505050-I-resolution-stall-t01,resolution,6857827795564,6393885,8,watchdog,WATCHDOG_START,195,,
+17964638125505050-I-resolution-stall-t01,resolution,6857827823803,6393885,8,watchdog,WATCHDOG_END,195,,
+17964638125505050-I-resolution-stall-t01,resolution,6857864182806,6393885,8,watchdog,DEADLINE_MISS,196,,task=watchdog skipped_jobs=1 first_job=196
+17964638125505050-I-resolution-stall-t01,resolution,6857856949356,6393885,8,watchdog,WATCHDOG_RELEASE,197,,
+17964638125505050-I-resolution-stall-t01,resolution,6857865023674,6393885,8,watchdog,WATCHDOG_START,197,,
+17964638125505050-I-resolution-stall-t01,resolution,6857865322102,6393885,8,watchdog,WATCHDOG_END,197,,
+17964638125505050-I-resolution-stall-t01,resolution,6857882003662,6393885,6,notify,IPC_SEND,0,39,type=SENSOR_REPORT timeout_ns=30000000
+17964638125505050-I-resolution-stall-t01,resolution,6857882232399,6393885,6,notify,IPC_RETURN,0,39,type=SENSOR_REPORT rc=0 wait_ns=228737
+17964638125505050-I-resolution-stall-t01,resolution,6857936410222,6393885,8,watchdog,DEADLINE_MISS,198,,task=watchdog skipped_jobs=2 first_job=198
+17964638125505050-I-resolution-stall-t01,resolution,6857916949356,6393885,8,watchdog,WATCHDOG_RELEASE,200,,
+17964638125505050-I-resolution-stall-t01,resolution,6857936430996,6393885,8,watchdog,WATCHDOG_START,200,,
+17964638125505050-I-resolution-stall-t01,resolution,6857936479914,6393885,8,watchdog,WATCHDOG_END,200,,
+17964638125505050-I-resolution-stall-t01,resolution,6857970447996,6393885,8,watchdog,DEADLINE_MISS,201,,task=watchdog skipped_jobs=1 first_job=201
+17964638125505050-I-resolution-stall-t01,resolution,6857956949356,6393885,8,watchdog,WATCHDOG_RELEASE,202,,
+17964638125505050-I-resolution-stall-t01,resolution,6857970484807,6393885,8,watchdog,WATCHDOG_START,202,,
+17964638125505050-I-resolution-stall-t01,resolution,6857970533877,6393885,8,watchdog,WATCHDOG_END,202,,
+17964638125505050-I-resolution-stall-t01,resolution,6857991859665,6393885,6,notify,IPC_SEND,0,40,type=SENSOR_REPORT timeout_ns=30000000
+17964638125505050-I-resolution-stall-t01,resolution,6857991964033,6393885,6,notify,IPC_RETURN,0,40,type=SENSOR_REPORT rc=0 wait_ns=104368
+17964638125505050-I-resolution-stall-t01,resolution,6858045810529,6393885,8,watchdog,DEADLINE_MISS,203,,task=watchdog skipped_jobs=3 first_job=203
+17964638125505050-I-resolution-stall-t01,resolution,6858036949356,6393885,8,watchdog,WATCHDOG_RELEASE,206,,
+17964638125505050-I-resolution-stall-t01,resolution,6858045823708,6393885,8,watchdog,WATCHDOG_START,206,,
+17964638125505050-I-resolution-stall-t01,resolution,6858045851486,6393885,8,watchdog,WATCHDOG_END,206,,
+17964638125505050-I-resolution-stall-t01,resolution,6858100856564,6393885,8,watchdog,DEADLINE_MISS,207,,task=watchdog skipped_jobs=2 first_job=207
+17964638125505050-I-resolution-stall-t01,resolution,6858096949356,6393885,8,watchdog,WATCHDOG_RELEASE,209,,
+17964638125505050-I-resolution-stall-t01,resolution,6858100877451,6393885,8,watchdog,WATCHDOG_START,209,,
+17964638125505050-I-resolution-stall-t01,resolution,6858100926633,6393885,8,watchdog,WATCHDOG_END,209,,
+17964638125505050-I-resolution-stall-t01,resolution,6858100947898,6393885,7,actuator,DEADLINE_MISS,121,,task=actuator lateness_ns=4008212 blocking_ns=0
+17964638125505050-I-resolution-stall-t01,resolution,6858101000623,6393885,6,notify,IPC_SEND,0,41,type=SENSOR_REPORT timeout_ns=30000000
+17964638125505050-I-resolution-stall-t01,resolution,6858101193099,6393885,6,notify,IPC_RETURN,0,41,type=SENSOR_REPORT rc=0 wait_ns=192476
+17964638125505050-I-resolution-stall-t01,resolution,6858157377848,6393885,8,watchdog,DEADLINE_MISS,210,,task=watchdog skipped_jobs=2 first_job=210
+17964638125505050-I-resolution-stall-t01,resolution,6858156949356,6393885,8,watchdog,WATCHDOG_RELEASE,212,,
+17964638125505050-I-resolution-stall-t01,resolution,6858157401000,6393885,8,watchdog,WATCHDOG_START,212,,
+17964638125505050-I-resolution-stall-t01,resolution,6858157450428,6393885,8,watchdog,WATCHDOG_END,212,,
+17964638125505050-I-resolution-stall-t01,resolution,6858210453714,6393885,8,watchdog,DEADLINE_MISS,213,,task=watchdog skipped_jobs=1 first_job=213
+17964638125505050-I-resolution-stall-t01,resolution,6858196949356,6393885,8,watchdog,WATCHDOG_RELEASE,214,,
+17964638125505050-I-resolution-stall-t01,resolution,6858210470317,6393885,8,watchdog,WATCHDOG_START,214,,
+17964638125505050-I-resolution-stall-t01,resolution,6858210500287,6393885,8,watchdog,WATCHDOG_END,214,,
+17964638125505050-I-resolution-stall-t01,resolution,6858210543387,6393885,6,notify,IPC_SEND,0,42,type=SENSOR_REPORT timeout_ns=30000000
+17964638125505050-I-resolution-stall-t01,resolution,6858210668124,6393885,6,notify,IPC_RETURN,0,42,type=SENSOR_REPORT rc=0 wait_ns=124737
+17964638125505050-I-resolution-stall-t01,resolution,6858266080185,6393885,8,watchdog,DEADLINE_MISS,215,,task=watchdog skipped_jobs=2 first_job=215
+17964638125505050-I-resolution-stall-t01,resolution,6858256949356,6393885,8,watchdog,WATCHDOG_RELEASE,217,,
+17964638125505050-I-resolution-stall-t01,resolution,6858266092014,6393885,8,watchdog,WATCHDOG_START,217,,
+17964638125505050-I-resolution-stall-t01,resolution,6858266112252,6393885,8,watchdog,WATCHDOG_END,217,,
+17964638125505050-I-resolution-stall-t01,resolution,6858325982431,6393885,8,watchdog,DEADLINE_MISS,218,,task=watchdog skipped_jobs=2 first_job=218
+17964638125505050-I-resolution-stall-t01,resolution,6858316949356,6393885,8,watchdog,WATCHDOG_RELEASE,220,,
+17964638125505050-I-resolution-stall-t01,resolution,6858326004530,6393885,8,watchdog,WATCHDOG_START,220,,
+17964638125505050-I-resolution-stall-t01,resolution,6858326054186,6393885,8,watchdog,WATCHDOG_END,220,,
+17964638125505050-I-resolution-stall-t01,resolution,6858326125902,6393885,6,notify,IPC_SEND,0,43,type=SENSOR_REPORT timeout_ns=30000000
+17964638125505050-I-resolution-stall-t01,resolution,6858326320686,6393885,6,notify,IPC_RETURN,0,43,type=SENSOR_REPORT rc=0 wait_ns=194784
+17964638125505050-I-resolution-stall-t01,resolution,6858375335539,6393885,8,watchdog,DEADLINE_MISS,221,,task=watchdog skipped_jobs=1 first_job=221
+17964638125505050-I-resolution-stall-t01,resolution,6858356949356,6393885,8,watchdog,WATCHDOG_RELEASE,222,,
+17964638125505050-I-resolution-stall-t01,resolution,6858375352381,6393885,8,watchdog,WATCHDOG_START,222,,
+17964638125505050-I-resolution-stall-t01,resolution,6858375381949,6393885,8,watchdog,WATCHDOG_END,222,,
+17964638125505050-I-resolution-stall-t01,resolution,6858430052936,6393885,8,watchdog,DEADLINE_MISS,223,,task=watchdog skipped_jobs=2 first_job=223
+17964638125505050-I-resolution-stall-t01,resolution,6858416949356,6393885,8,watchdog,WATCHDOG_RELEASE,225,,
+17964638125505050-I-resolution-stall-t01,resolution,6858430073883,6393885,8,watchdog,WATCHDOG_START,225,,
+17964638125505050-I-resolution-stall-t01,resolution,6858430122527,6393885,8,watchdog,WATCHDOG_END,225,,
+17964638125505050-I-resolution-stall-t01,resolution,6858430208139,6393885,6,notify,IPC_SEND,0,44,type=SENSOR_REPORT timeout_ns=30000000
+17964638125505050-I-resolution-stall-t01,resolution,6858430403089,6393885,6,notify,IPC_RETURN,0,44,type=SENSOR_REPORT rc=0 wait_ns=194950
+17964638125505050-I-resolution-stall-t01,resolution,6858487615251,6393885,8,watchdog,DEADLINE_MISS,226,,task=watchdog skipped_jobs=2 first_job=226
+17964638125505050-I-resolution-stall-t01,resolution,6858476949356,6393885,8,watchdog,WATCHDOG_RELEASE,228,,
+17964638125505050-I-resolution-stall-t01,resolution,6858487629279,6393885,8,watchdog,WATCHDOG_START,228,,
+17964638125505050-I-resolution-stall-t01,resolution,6858487674344,6393885,8,watchdog,WATCHDOG_END,228,,
+17964638125505050-I-resolution-stall-t01,resolution,6858524444829,6393885,8,watchdog,DEADLINE_MISS,229,,task=watchdog skipped_jobs=1 first_job=229
+17964638125505050-I-resolution-stall-t01,resolution,6858516949356,6393885,8,watchdog,WATCHDOG_RELEASE,230,,
+17964638125505050-I-resolution-stall-t01,resolution,6858524463847,6393885,8,watchdog,WATCHDOG_START,230,,
+17964638125505050-I-resolution-stall-t01,resolution,6858524514970,6393885,8,watchdog,WATCHDOG_END,230,,
+17964638125505050-I-resolution-stall-t01,resolution,6858536949356,6393885,8,watchdog,WATCHDOG_RELEASE,231,,
+17964638125505050-I-resolution-stall-t01,resolution,6858546463601,6393885,8,watchdog,WATCHDOG_START,231,,
+17964638125505050-I-resolution-stall-t01,resolution,6858546526644,6393885,8,watchdog,WATCHDOG_END,231,,
+17964638125505050-I-resolution-stall-t01,resolution,6858546548402,6393885,6,notify,IPC_SEND,0,46,type=SENSOR_REPORT timeout_ns=30000000
+17964638125505050-I-resolution-stall-t01,resolution,6858546753517,6393885,6,notify,IPC_RETURN,0,46,type=SENSOR_REPORT rc=0 wait_ns=205115
+17964638125505050-I-resolution-stall-t01,resolution,6858596084744,6393885,8,watchdog,DEADLINE_MISS,232,,task=watchdog skipped_jobs=1 first_job=232
+17964638125505050-I-resolution-stall-t01,resolution,6858576949356,6393885,8,watchdog,WATCHDOG_RELEASE,233,,
+17964638125505050-I-resolution-stall-t01,resolution,6858596105515,6393885,8,watchdog,WATCHDOG_START,233,,
+17964638125505050-I-resolution-stall-t01,resolution,6858596156705,6393885,8,watchdog,WATCHDOG_END,233,,
+17964638125505050-I-resolution-stall-t01,resolution,6858652755225,6393885,8,watchdog,DEADLINE_MISS,234,,task=watchdog skipped_jobs=2 first_job=234
+17964638125505050-I-resolution-stall-t01,resolution,6858636949356,6393885,8,watchdog,WATCHDOG_RELEASE,236,,
+17964638125505050-I-resolution-stall-t01,resolution,6858652775205,6393885,8,watchdog,WATCHDOG_START,236,,
+17964638125505050-I-resolution-stall-t01,resolution,6858652823971,6393885,8,watchdog,WATCHDOG_END,236,,
+17964638125505050-I-resolution-stall-t01,resolution,6858652845021,6393885,7,actuator,DEADLINE_MISS,136,,task=actuator lateness_ns=5905335 blocking_ns=0
+17964638125505050-I-resolution-stall-t01,resolution,6858656949356,6393885,8,watchdog,WATCHDOG_RELEASE,237,,
+17964638125505050-I-resolution-stall-t01,resolution,6858672954283,6393885,8,watchdog,WATCHDOG_START,237,,
+17964638125505050-I-resolution-stall-t01,resolution,6858672986442,6393885,8,watchdog,WATCHDOG_END,237,,
+17964638125505050-I-resolution-stall-t01,resolution,6858700027135,6393885,8,watchdog,DEADLINE_MISS,238,,task=watchdog skipped_jobs=1 first_job=238
+17964638125505050-I-resolution-stall-t01,resolution,6858696949356,6393885,8,watchdog,WATCHDOG_RELEASE,239,,
+17964638125505050-I-resolution-stall-t01,resolution,6858700113096,6393885,8,watchdog,WATCHDOG_START,239,,
+17964638125505050-I-resolution-stall-t01,resolution,6858700371319,6393885,8,watchdog,WATCHDOG_END,239,,
+17964638125505050-I-resolution-stall-t01,resolution,6858706091135,6393885,6,notify,IPC_SEND,0,48,type=SENSOR_REPORT timeout_ns=30000000
+17964638125505050-I-resolution-stall-t01,resolution,6858706927655,6393885,6,notify,IPC_RETURN,0,48,type=SENSOR_REPORT rc=0 wait_ns=836520
+17964638125505050-I-resolution-stall-t01,resolution,6858762456755,6393885,8,watchdog,DEADLINE_MISS,240,,task=watchdog skipped_jobs=2 first_job=240
+17964638125505050-I-resolution-stall-t01,resolution,6858756949356,6393885,8,watchdog,WATCHDOG_RELEASE,242,,
+17964638125505050-I-resolution-stall-t01,resolution,6858762478747,6393885,8,watchdog,WATCHDOG_START,242,,
+17964638125505050-I-resolution-stall-t01,resolution,6858762527195,6393885,8,watchdog,WATCHDOG_END,242,,
+17964638125505050-I-resolution-stall-t01,resolution,6858776949356,6393885,8,watchdog,WATCHDOG_RELEASE,243,,
+17964638125505050-I-resolution-stall-t01,resolution,6858783023163,6393885,8,watchdog,WATCHDOG_START,243,,
+17964638125505050-I-resolution-stall-t01,resolution,6858783053627,6393885,8,watchdog,WATCHDOG_END,243,,
+17964638125505050-I-resolution-stall-t01,resolution,6858796949356,6393885,8,watchdog,WATCHDOG_RELEASE,244,,
+17964638125505050-I-resolution-stall-t01,resolution,6858816491565,6393885,8,watchdog,WATCHDOG_START,244,,
+17964638125505050-I-resolution-stall-t01,resolution,6858816554104,6393885,8,watchdog,WATCHDOG_END,244,,
+17964638125505050-I-resolution-stall-t01,resolution,6858816949356,6393885,8,watchdog,WATCHDOG_RELEASE,245,,
+17964638125505050-I-resolution-stall-t01,resolution,6858825538909,6393885,8,watchdog,WATCHDOG_START,245,,
+17964638125505050-I-resolution-stall-t01,resolution,6858825998972,6393885,8,watchdog,WATCHDOG_END,245,,
+17964638125505050-I-resolution-stall-t01,resolution,6858872525096,6393885,8,watchdog,DEADLINE_MISS,246,,task=watchdog skipped_jobs=1 first_job=246
+17964638125505050-I-resolution-stall-t01,resolution,6858856949356,6393885,8,watchdog,WATCHDOG_RELEASE,247,,
+17964638125505050-I-resolution-stall-t01,resolution,6858872537778,6393885,8,watchdog,WATCHDOG_START,247,,
+17964638125505050-I-resolution-stall-t01,resolution,6858872565770,6393885,8,watchdog,WATCHDOG_END,247,,
+17964638125505050-I-resolution-stall-t01,resolution,6858872607770,6393885,6,notify,IPC_SEND,0,49,type=SENSOR_REPORT timeout_ns=30000000
+17964638125505050-I-resolution-stall-t01,resolution,6858872731363,6393885,6,notify,IPC_RETURN,0,49,type=SENSOR_REPORT rc=0 wait_ns=123593
+17964638125505050-I-resolution-stall-t01,resolution,6858876949356,6393885,8,watchdog,WATCHDOG_RELEASE,248,,
+17964638125505050-I-resolution-stall-t01,resolution,6858893547705,6393885,8,watchdog,WATCHDOG_START,248,,
+17964638125505050-I-resolution-stall-t01,resolution,6858893756737,6393885,8,watchdog,WATCHDOG_END,248,,
+17964638125505050-I-resolution-stall-t01,resolution,6858926812288,6393885,8,watchdog,DEADLINE_MISS,249,,task=watchdog skipped_jobs=1 first_job=249
+17964638125505050-I-resolution-stall-t01,resolution,6858916949356,6393885,8,watchdog,WATCHDOG_RELEASE,250,,
+17964638125505050-I-resolution-stall-t01,resolution,6858926842740,6393885,8,watchdog,WATCHDOG_START,250,,
+17964638125505050-I-resolution-stall-t01,resolution,6858926896059,6393885,8,watchdog,WATCHDOG_END,250,,
+17964638125505050-I-resolution-stall-t01,resolution,6858936949356,6393885,8,watchdog,WATCHDOG_RELEASE,251,,
+17964638125505050-I-resolution-stall-t01,resolution,6858942075319,6393885,8,watchdog,WATCHDOG_START,251,,
+17964638125505050-I-resolution-stall-t01,resolution,6858942164626,6393885,8,watchdog,WATCHDOG_END,251,,
+17964638125505050-I-resolution-stall-t01,resolution,6858980501132,6393885,8,watchdog,DEADLINE_MISS,252,,task=watchdog skipped_jobs=1 first_job=252
+17964638125505050-I-resolution-stall-t01,resolution,6858976949356,6393885,8,watchdog,WATCHDOG_RELEASE,253,,
+17964638125505050-I-resolution-stall-t01,resolution,6858980516753,6393885,8,watchdog,WATCHDOG_START,253,,
+17964638125505050-I-resolution-stall-t01,resolution,6858980545070,6393885,8,watchdog,WATCHDOG_END,253,,
+17964638125505050-I-resolution-stall-t01,resolution,6858980574734,6393885,6,notify,IPC_SEND,0,50,type=SENSOR_REPORT timeout_ns=30000000
+17964638125505050-I-resolution-stall-t01,resolution,6858980708226,6393885,6,notify,IPC_RETURN,0,50,type=SENSOR_REPORT rc=0 wait_ns=133492
+17964638125505050-I-resolution-stall-t01,resolution,6859037099526,6393885,8,watchdog,DEADLINE_MISS,254,,task=watchdog skipped_jobs=2 first_job=254
+17964638125505050-I-resolution-stall-t01,resolution,6859036949356,6393885,8,watchdog,WATCHDOG_RELEASE,256,,
+17964638125505050-I-resolution-stall-t01,resolution,6859037120995,6393885,8,watchdog,WATCHDOG_START,256,,
+17964638125505050-I-resolution-stall-t01,resolution,6859037170178,6393885,8,watchdog,WATCHDOG_END,256,,
+17964638125505050-I-resolution-stall-t01,resolution,6859088202447,6393885,8,watchdog,DEADLINE_MISS,257,,task=watchdog skipped_jobs=1 first_job=257
+17964638125505050-I-resolution-stall-t01,resolution,6859076949356,6393885,8,watchdog,WATCHDOG_RELEASE,258,,
+17964638125505050-I-resolution-stall-t01,resolution,6859088214154,6393885,8,watchdog,WATCHDOG_START,258,,
+17964638125505050-I-resolution-stall-t01,resolution,6859088232075,6393885,8,watchdog,WATCHDOG_END,258,,
+17964638125505050-I-resolution-stall-t01,resolution,6859088257498,6393885,6,notify,IPC_SEND,0,51,type=SENSOR_REPORT timeout_ns=30000000
+17964638125505050-I-resolution-stall-t01,resolution,6859088331183,6393885,6,notify,IPC_RETURN,0,51,type=SENSOR_REPORT rc=0 wait_ns=73685
+17964638125505050-I-resolution-stall-t01,resolution,6859096949356,6393885,8,watchdog,WATCHDOG_RELEASE,259,,
+17964638125505050-I-resolution-stall-t01,resolution,6859098904671,6393885,8,watchdog,WATCHDOG_START,259,,
+17964638125505050-I-resolution-stall-t01,resolution,6859098911859,6393885,8,watchdog,WATCHDOG_END,259,,
+17964638125505050-I-resolution-stall-t01,resolution,6859146597608,6393885,8,watchdog,DEADLINE_MISS,260,,task=watchdog skipped_jobs=1 first_job=260
+17964638125505050-I-resolution-stall-t01,resolution,6859136949356,6393885,8,watchdog,WATCHDOG_RELEASE,261,,
+17964638125505050-I-resolution-stall-t01,resolution,6859146618075,6393885,8,watchdog,WATCHDOG_START,261,,
+17964638125505050-I-resolution-stall-t01,resolution,6859146666678,6393885,8,watchdog,WATCHDOG_END,261,,
+17964638125505050-I-resolution-stall-t01,resolution,6859202826361,6393885,8,watchdog,DEADLINE_MISS,262,,task=watchdog skipped_jobs=2 first_job=262
+17964638125505050-I-resolution-stall-t01,resolution,6859196949356,6393885,8,watchdog,WATCHDOG_RELEASE,264,,
+17964638125505050-I-resolution-stall-t01,resolution,6859202843116,6393885,8,watchdog,WATCHDOG_START,264,,
+17964638125505050-I-resolution-stall-t01,resolution,6859202873703,6393885,8,watchdog,WATCHDOG_END,264,,
+17964638125505050-I-resolution-stall-t01,resolution,6859202915704,6393885,6,notify,IPC_SEND,0,52,type=SENSOR_REPORT timeout_ns=30000000
+17964638125505050-I-resolution-stall-t01,resolution,6859203042862,6393885,6,notify,IPC_RETURN,0,52,type=SENSOR_REPORT rc=0 wait_ns=127158
+17964638125505050-I-resolution-stall-t01,resolution,6859255113145,6393885,8,watchdog,DEADLINE_MISS,265,,task=watchdog skipped_jobs=1 first_job=265
+17964638125505050-I-resolution-stall-t01,resolution,6859236949356,6393885,8,watchdog,WATCHDOG_RELEASE,266,,
+17964638125505050-I-resolution-stall-t01,resolution,6859255127339,6393885,8,watchdog,WATCHDOG_START,266,,
+17964638125505050-I-resolution-stall-t01,resolution,6859255155853,6393885,8,watchdog,WATCHDOG_END,266,,
+17964638125505050-I-resolution-stall-t01,resolution,6859308441576,6393885,8,watchdog,DEADLINE_MISS,267,,task=watchdog skipped_jobs=2 first_job=267
+17964638125505050-I-resolution-stall-t01,resolution,6859296949356,6393885,8,watchdog,WATCHDOG_RELEASE,269,,
+17964638125505050-I-resolution-stall-t01,resolution,6859308456631,6393885,8,watchdog,WATCHDOG_START,269,,
+17964638125505050-I-resolution-stall-t01,resolution,6859308485451,6393885,8,watchdog,WATCHDOG_END,269,,
+17964638125505050-I-resolution-stall-t01,resolution,6859308526168,6393885,6,notify,IPC_SEND,0,53,type=SENSOR_REPORT timeout_ns=30000000
+17964638125505050-I-resolution-stall-t01,resolution,6859308648785,6393885,6,notify,IPC_RETURN,0,53,type=SENSOR_REPORT rc=0 wait_ns=122617
+17964638125505050-I-resolution-stall-t01,resolution,6859363540775,6393885,8,watchdog,DEADLINE_MISS,270,,task=watchdog skipped_jobs=2 first_job=270
+17964638125505050-I-resolution-stall-t01,resolution,6859356949356,6393885,8,watchdog,WATCHDOG_RELEASE,272,,
+17964638125505050-I-resolution-stall-t01,resolution,6859363556598,6393885,8,watchdog,WATCHDOG_START,272,,
+17964638125505050-I-resolution-stall-t01,resolution,6859363585356,6393885,8,watchdog,WATCHDOG_END,272,,
+17964638125505050-I-resolution-stall-t01,resolution,6859419071183,6393885,8,watchdog,DEADLINE_MISS,273,,task=watchdog skipped_jobs=2 first_job=273
+17964638125505050-I-resolution-stall-t01,resolution,6859416949356,6393885,8,watchdog,WATCHDOG_RELEASE,275,,
+17964638125505050-I-resolution-stall-t01,resolution,6859419093471,6393885,8,watchdog,WATCHDOG_START,275,,
+17964638125505050-I-resolution-stall-t01,resolution,6859419147857,6393885,8,watchdog,WATCHDOG_END,275,,
+17964638125505050-I-resolution-stall-t01,resolution,6859419226035,6393885,6,notify,IPC_SEND,0,54,type=SENSOR_REPORT timeout_ns=30000000
+17964638125505050-I-resolution-stall-t01,resolution,6859419442159,6393885,6,notify,IPC_RETURN,0,54,type=SENSOR_REPORT rc=0 wait_ns=216124
+17964638125505050-I-resolution-stall-t01,resolution,6859473782599,6393885,8,watchdog,DEADLINE_MISS,276,,task=watchdog skipped_jobs=1 first_job=276
+17964638125505050-I-resolution-stall-t01,resolution,6859456949356,6393885,8,watchdog,WATCHDOG_RELEASE,277,,
+17964638125505050-I-resolution-stall-t01,resolution,6859473801792,6393885,8,watchdog,WATCHDOG_START,277,,
+17964638125505050-I-resolution-stall-t01,resolution,6859473832198,6393885,8,watchdog,WATCHDOG_END,277,,
+17964638125505050-I-resolution-stall-t01,resolution,6859529721616,6393885,8,watchdog,DEADLINE_MISS,278,,task=watchdog skipped_jobs=2 first_job=278
+17964638125505050-I-resolution-stall-t01,resolution,6859516949356,6393885,8,watchdog,WATCHDOG_RELEASE,280,,
+17964638125505050-I-resolution-stall-t01,resolution,6859529738250,6393885,8,watchdog,WATCHDOG_START,280,,
+17964638125505050-I-resolution-stall-t01,resolution,6859529766805,6393885,8,watchdog,WATCHDOG_END,280,,
+17964638125505050-I-resolution-stall-t01,resolution,6859529802253,6393885,6,notify,IPC_SEND,0,55,type=SENSOR_REPORT timeout_ns=30000000
+17964638125505050-I-resolution-stall-t01,resolution,6859529929606,6393885,6,notify,IPC_RETURN,0,55,type=SENSOR_REPORT rc=0 wait_ns=127353
+17964638125505050-I-resolution-stall-t01,resolution,6859586045180,6393885,8,watchdog,DEADLINE_MISS,281,,task=watchdog skipped_jobs=2 first_job=281
+17964638125505050-I-resolution-stall-t01,resolution,6859576949356,6393885,8,watchdog,WATCHDOG_RELEASE,283,,
+17964638125505050-I-resolution-stall-t01,resolution,6859586067522,6393885,8,watchdog,WATCHDOG_START,283,,
+17964638125505050-I-resolution-stall-t01,resolution,6859586118773,6393885,8,watchdog,WATCHDOG_END,283,,
+17964638125505050-I-resolution-stall-t01,resolution,6859639611039,6393885,8,watchdog,DEADLINE_MISS,284,,task=watchdog skipped_jobs=2 first_job=284
+17964638125505050-I-resolution-stall-t01,resolution,6859636949356,6393885,8,watchdog,WATCHDOG_RELEASE,286,,
+17964638125505050-I-resolution-stall-t01,resolution,6859639632853,6393885,8,watchdog,WATCHDOG_START,286,,
+17964638125505050-I-resolution-stall-t01,resolution,6859639686619,6393885,8,watchdog,WATCHDOG_END,286,,
+17964638125505050-I-resolution-stall-t01,resolution,6859639768573,6393885,6,notify,IPC_SEND,0,56,type=SENSOR_REPORT timeout_ns=30000000
+17964638125505050-I-resolution-stall-t01,resolution,6859640079250,6393885,6,notify,IPC_RETURN,0,56,type=SENSOR_REPORT rc=0 wait_ns=310677
+17964638125505050-I-resolution-stall-t01,resolution,6859695951560,6393885,8,watchdog,DEADLINE_MISS,287,,task=watchdog skipped_jobs=1 first_job=287
+17964638125505050-I-resolution-stall-t01,resolution,6859676949356,6393885,8,watchdog,WATCHDOG_RELEASE,288,,
+17964638125505050-I-resolution-stall-t01,resolution,6859695967256,6393885,8,watchdog,WATCHDOG_START,288,,
+17964638125505050-I-resolution-stall-t01,resolution,6859695996926,6393885,8,watchdog,WATCHDOG_END,288,,
+17964638125505050-I-resolution-stall-t01,resolution,6859747818861,6393885,8,watchdog,DEADLINE_MISS,289,,task=watchdog skipped_jobs=2 first_job=289
+17964638125505050-I-resolution-stall-t01,resolution,6859736949356,6393885,8,watchdog,WATCHDOG_RELEASE,291,,
+17964638125505050-I-resolution-stall-t01,resolution,6859747840403,6393885,8,watchdog,WATCHDOG_START,291,,
+17964638125505050-I-resolution-stall-t01,resolution,6859747947274,6393885,8,watchdog,WATCHDOG_END,291,,
+17964638125505050-I-resolution-stall-t01,resolution,6859748034435,6393885,6,notify,IPC_SEND,0,58,type=SENSOR_REPORT timeout_ns=30000000
+17964638125505050-I-resolution-stall-t01,resolution,6859748225761,6393885,6,notify,IPC_RETURN,0,58,type=SENSOR_REPORT rc=0 wait_ns=191326
+17964638125505050-I-resolution-stall-t01,resolution,6859756949356,6393885,8,watchdog,WATCHDOG_RELEASE,292,,
+17964638125505050-I-resolution-stall-t01,resolution,6859768738287,6393885,8,watchdog,WATCHDOG_START,292,,
+17964638125505050-I-resolution-stall-t01,resolution,6859769019223,6393885,8,watchdog,WATCHDOG_END,292,,
+17964638125505050-I-resolution-stall-t01,resolution,6859804323189,6393885,8,watchdog,DEADLINE_MISS,293,,task=watchdog skipped_jobs=1 first_job=293
+17964638125505050-I-resolution-stall-t01,resolution,6859796949356,6393885,8,watchdog,WATCHDOG_RELEASE,294,,
+17964638125505050-I-resolution-stall-t01,resolution,6859804345605,6393885,8,watchdog,WATCHDOG_START,294,,
+17964638125505050-I-resolution-stall-t01,resolution,6859804394953,6393885,8,watchdog,WATCHDOG_END,294,,
+17964638125505050-I-resolution-stall-t01,resolution,6859816949356,6393885,8,watchdog,WATCHDOG_RELEASE,295,,
+17964638125505050-I-resolution-stall-t01,resolution,6859817275208,6393885,8,watchdog,WATCHDOG_START,295,,
+17964638125505050-I-resolution-stall-t01,resolution,6859817409192,6393885,8,watchdog,WATCHDOG_END,295,,
+17964638125505050-I-resolution-stall-t01,resolution,6859836949356,6393885,8,watchdog,WATCHDOG_RELEASE,296,,
+17964638125505050-I-resolution-stall-t01,resolution,6859855194569,6393885,8,watchdog,WATCHDOG_START,296,,
+17964638125505050-I-resolution-stall-t01,resolution,6859855232353,6393885,8,watchdog,WATCHDOG_END,296,,
+17964638125505050-I-resolution-stall-t01,resolution,6859855325940,6393885,6,notify,IPC_SEND,0,59,type=SENSOR_REPORT timeout_ns=30000000
+17964638125505050-I-resolution-stall-t01,resolution,6859855485163,6393885,6,notify,IPC_RETURN,0,59,type=SENSOR_REPORT rc=0 wait_ns=159223
+17964638125505050-I-resolution-stall-t01,resolution,6859856949356,6393885,8,watchdog,WATCHDOG_RELEASE,297,,
+17964638125505050-I-resolution-stall-t01,resolution,6859876002541,6393885,8,watchdog,WATCHDOG_START,297,,
+17964638125505050-I-resolution-stall-t01,resolution,6859876034661,6393885,8,watchdog,WATCHDOG_END,297,,
+17964638125505050-I-resolution-stall-t01,resolution,6859916540721,6393885,8,watchdog,DEADLINE_MISS,298,,task=watchdog skipped_jobs=1 first_job=298
+17964638125505050-I-resolution-stall-t01,resolution,6859896949356,6393885,8,watchdog,WATCHDOG_RELEASE,299,,
+17964638125505050-I-resolution-stall-t01,resolution,6859916561016,6393885,8,watchdog,WATCHDOG_START,299,,
+17964638125505050-I-resolution-stall-t01,resolution,6859916609329,6393885,8,watchdog,WATCHDOG_END,299,,
+17964638125505050-I-resolution-stall-t01,resolution,6859969129540,6393885,8,watchdog,DEADLINE_MISS,300,,task=watchdog skipped_jobs=2 first_job=300
+17964638125505050-I-resolution-stall-t01,resolution,6859956949356,6393885,8,watchdog,WATCHDOG_RELEASE,302,,
+17964638125505050-I-resolution-stall-t01,resolution,6859969144523,6393885,8,watchdog,WATCHDOG_START,302,,
+17964638125505050-I-resolution-stall-t01,resolution,6859969172085,6393885,8,watchdog,WATCHDOG_END,302,,
+17964638125505050-I-resolution-stall-t01,resolution,6859969202204,6393885,6,notify,IPC_SEND,0,60,type=SENSOR_REPORT timeout_ns=30000000
+17964638125505050-I-resolution-stall-t01,resolution,6859969326806,6393885,6,notify,IPC_RETURN,0,60,type=SENSOR_REPORT rc=0 wait_ns=124602
+17964638125505050-I-resolution-stall-t01,resolution,6859969469011,6393885,1,edge_main,SHUTDOWN_BEGIN,0,,cause=duration signal=0 health=0
+17964638125505050-I-resolution-stall-t01,resolution,6859969665558,6393885,1,control,PUMP_OFF,5,,reason=SHUTDOWN edge=ON_TO_OFF latched=0 last_valid=6859916696260 pump_seq=5 path=shutdown
+17964638125505050-I-resolution-stall-t01,resolution,6859969912920,6393885,1,edge_main,CONTROL_STATS,0,,wd_jobs=148 wd_miss=156 wd_skipped=155 act_jobs=177 act_miss=4 notify_ok=50 notify_fail=9 notify_timeout=9
+17964638125505050-I-resolution-stall-t01,resolution,6859970486025,6393885,1,edge_main,RUN_END,0,,exit_code=0 log_dropped=0 log_critical_dropped=0

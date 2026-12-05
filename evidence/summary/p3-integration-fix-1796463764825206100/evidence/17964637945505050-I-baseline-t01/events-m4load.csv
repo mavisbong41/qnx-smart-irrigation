@@ -1,0 +1,10 @@
+run_id,mode,mono_ns,pid,tid,task,event,job_id,sample_seq,detail
+17964637945505050-I-baseline-t01,baseline,6834354617412,6078492,1,m4load,RUN_START,0,,mode=baseline inject=none broker_pid=6066203 hold_ms=0
+17964637945505050-I-baseline-t01,baseline,6834354692615,6078492,3,stress,PRIO_OK,0,,policy=FIFO want=20 got=20 rc=0
+17964637945505050-I-baseline-t01,baseline,6834355719435,6078492,1,m4load,READY,0,,scse3143.irrigation.test.v1
+17964637945505050-I-baseline-t01,baseline,6837400286272,6078492,5,m4load_gate,FAULT_ACK_RX,0,,trial=1
+17964637945505050-I-baseline-t01,baseline,6837406051472,6078492,1,m4load,ONSET_KNOWN,0,,last_valid=6837287779730 dropout_sample=6837287779730 stale_onset=6837637779730 ack=6837400286272
+17964637945505050-I-baseline-t01,baseline,6837593030303,6078492,3,stress,STRESS_START,1,,trial=1 budget_cpu_ns=180000000 cpu_clock=1
+17964637945505050-I-baseline-t01,baseline,6837776314478,6078492,3,stress,STRESS_END,1,,trial=1 cpu_ns=180012807 wall_ns=183277209 completed=1
+17964637945505050-I-baseline-t01,baseline,6837593007985,6078492,1,m4load,BURN_RELEASE,0,,stress_rc=0 onset_minus_us=44771
+17964637945505050-I-baseline-t01,baseline,6837776348612,6078492,1,m4load,TRIAL_RESULT,0,,valid=1 reason=ok burn_cpu_ns=180012807 burn_wall_ns=183277209

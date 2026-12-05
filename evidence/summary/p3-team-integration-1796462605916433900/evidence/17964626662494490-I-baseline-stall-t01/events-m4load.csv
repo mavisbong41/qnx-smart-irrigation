@@ -1,0 +1,12 @@
+run_id,mode,mono_ns,pid,tid,task,event,job_id,sample_seq,detail
+17964626662494490-I-baseline-stall-t01,baseline,5706781781436,3624988,1,m4load,RUN_START,0,,mode=baseline inject=SIGSTOP broker_pid=3612699 hold_ms=500
+17964626662494490-I-baseline-stall-t01,baseline,5706781940983,3624988,3,stress,PRIO_OK,0,,policy=FIFO want=20 got=20 rc=0
+17964626662494490-I-baseline-stall-t01,baseline,5706783675783,3624988,1,m4load,READY,0,,scse3143.irrigation.test.v1
+17964626662494490-I-baseline-stall-t01,baseline,5709813284977,3624988,5,m4load_gate,FAULT_ACK_RX,0,,trial=1
+17964626662494490-I-baseline-stall-t01,baseline,5709817586915,3624988,1,m4load,ONSET_KNOWN,0,,last_valid=5709712164730 dropout_sample=5709712164730 stale_onset=5710062164730 ack=5709813284977
+17964626662494490-I-baseline-stall-t01,baseline,5709923190927,3624988,1,m4load,BROKER_FAULT,0,,signal=SIGSTOP rc=0 state=1 seen_after_us=10472
+17964626662494490-I-baseline-stall-t01,baseline,5710012991037,3624988,3,stress,STRESS_START,1,,trial=1 budget_cpu_ns=180000000 cpu_clock=1
+17964626662494490-I-baseline-stall-t01,baseline,5710012966497,3624988,1,m4load,BURN_RELEASE,0,,stress_rc=0 onset_minus_us=49198
+17964626662494490-I-baseline-stall-t01,baseline,5710195101264,3624988,3,stress,STRESS_END,1,,trial=1 cpu_ns=180020955 wall_ns=182097673 completed=1
+17964626662494490-I-baseline-stall-t01,baseline,5710562996528,3624988,1,m4load,BROKER_RESUMED,0,,rc=0 onset_plus_us=500831
+17964626662494490-I-baseline-stall-t01,baseline,5710563050300,3624988,1,m4load,TRIAL_RESULT,0,,valid=1 reason=ok burn_cpu_ns=180020955 burn_wall_ns=182097673

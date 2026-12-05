@@ -1,0 +1,11 @@
+case                 trials   pass  onset->OFF us min/median/p95/max   wd_miss total
+I-normal                  1      1  -                                      153
+I-resolution              1      1  7160 / 7160 / 7160 / 7160              150
+I-ipc_only                1      1  2908 / 2908 / 2908 / 2908              161
+I-baseline                1      1  2427 / 2427 / 2427 / 2427              152
+I-pi_only                 1      1  2335 / 2335 / 2335 / 2335              147
+I-resolution-stall        1      1  2032 / 2032 / 2032 / 2032              156
+I-baseline-stall          1      1  527078 / 527078 / 527078 / 527078      173
+I-pi_only-stall           1      1  527444 / 527444 / 527444 / 527444      172
+I-resolution-kill         1      1  18307 / 18307 / 18307 / 18307          148
+integrated_check: PASS

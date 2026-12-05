@@ -1,0 +1,18 @@
+run_id,mode,mono_ns,pid,tid,task,event,job_id,sample_seq,detail
+17964626362494490-I-baseline-t01,baseline,5677227833944,3096605,1,telemetry,RUN_START,0,,main=15 worker=12 logger=8; no pump command path
+17964626362494490-I-baseline-t01,baseline,5677228249610,3096605,3,telemetry,READY,0,,fifo_priority=12 UDP nonblocking; read-only broker queries
+17964626362494490-I-baseline-t01,baseline,5677244244062,3096605,3,telemetry,UDP_SEND,1,,packet_seq=1 bytes=375 snapshot_rc=0 source=APPLICATION
+17964626362494490-I-baseline-t01,baseline,5677730215512,3096605,3,telemetry,UDP_SEND,2,,packet_seq=2 bytes=539 snapshot_rc=0 source=APPLICATION
+17964626362494490-I-baseline-t01,baseline,5678230023153,3096605,3,telemetry,UDP_SEND,3,,packet_seq=3 bytes=539 snapshot_rc=0 source=APPLICATION
+17964626362494490-I-baseline-t01,baseline,5678736436734,3096605,3,telemetry,UDP_SEND,4,,packet_seq=4 bytes=540 snapshot_rc=0 source=APPLICATION
+17964626362494490-I-baseline-t01,baseline,5679235673535,3096605,3,telemetry,UDP_SEND,5,,packet_seq=5 bytes=540 snapshot_rc=0 source=APPLICATION
+17964626362494490-I-baseline-t01,baseline,5679500467348,3096605,3,telemetry,EVENT_RECEIVE,5,,registered safety pulse; query authenticated state
+17964626362494490-I-baseline-t01,baseline,5679500677949,3096605,3,telemetry,UDP_SEND,6,,packet_seq=6 bytes=541 snapshot_rc=0 source=APPLICATION
+17964626362494490-I-baseline-t01,baseline,5679729247744,3096605,3,telemetry,UDP_SEND,7,,packet_seq=7 bytes=540 snapshot_rc=0 source=APPLICATION
+17964626362494490-I-baseline-t01,baseline,5680230170221,3096605,3,telemetry,UDP_SEND,8,,packet_seq=8 bytes=540 snapshot_rc=0 source=APPLICATION
+17964626362494490-I-baseline-t01,baseline,5680729406214,3096605,3,telemetry,UDP_SEND,9,,packet_seq=9 bytes=540 snapshot_rc=0 source=APPLICATION
+17964626362494490-I-baseline-t01,baseline,5681229799638,3096605,3,telemetry,UDP_SEND,10,,packet_seq=10 bytes=541 snapshot_rc=0 source=APPLICATION
+17964626362494490-I-baseline-t01,baseline,5681729500200,3096605,3,telemetry,UDP_SEND,11,,packet_seq=11 bytes=541 snapshot_rc=0 source=APPLICATION
+17964626362494490-I-baseline-t01,baseline,5682230579860,3096605,3,telemetry,UDP_SEND,12,,packet_seq=12 bytes=541 snapshot_rc=0 source=APPLICATION
+17964626362494490-I-baseline-t01,baseline,5682729337346,3096605,3,telemetry,UDP_SEND,13,,packet_seq=13 bytes=541 snapshot_rc=0 source=APPLICATION
+17964626362494490-I-baseline-t01,baseline,5683232818297,3096605,1,telemetry,RUN_END,0,,packets=13 authenticated_snapshots=13 rc=0

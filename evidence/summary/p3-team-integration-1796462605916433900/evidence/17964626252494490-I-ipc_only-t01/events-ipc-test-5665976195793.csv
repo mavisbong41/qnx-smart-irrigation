@@ -1,0 +1,3 @@
+run_id,mode,mono_ns,pid,tid,task,event,job_id,sample_seq,detail
+17964626252494490-I-ipc_only-t01,ipc_only,5669025553223,2924572,1,ipc_client,IPC_SEND,5669022187779,,type=516 rc=0 wait_ns=0
+17964626252494490-I-ipc_only-t01,ipc_only,5669025671738,2924572,1,ipc_client,IPC_RETURN,5669022187779,,type=516 rc=0 wait_ns=3463594
