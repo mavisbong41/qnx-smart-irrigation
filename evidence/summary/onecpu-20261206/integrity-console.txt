@@ -1,0 +1,5 @@
+cp2_baseline {'trials': 10, 'packets': 140, 'sent': 140, 'send_fail': 0, 'missing_received': 0, 'unexpected_received': 0, 'duplicate': 0, 'out_of_order': 0, 'inconsistent': 0, 'unavailable_snapshots': 10, 'stale_snapshots': 40}
+cp2_resolution {'trials': 10, 'packets': 138, 'sent': 140, 'send_fail': 0, 'missing_received': 2, 'unexpected_received': 0, 'duplicate': 0, 'out_of_order': 0, 'inconsistent': 0, 'unavailable_snapshots': 9, 'stale_snapshots': 39}
+cp1_baseline {'trials': 10, 'packets': 210, 'sent': 210, 'send_fail': 0, 'missing_received': 0, 'unexpected_received': 0, 'duplicate': 0, 'out_of_order': 0, 'inconsistent': 0, 'unavailable_snapshots': 0, 'stale_snapshots': 80}
+cp1_resolution {'trials': 10, 'packets': 220, 'sent': 220, 'send_fail': 0, 'missing_received': 0, 'unexpected_received': 0, 'duplicate': 0, 'out_of_order': 0, 'inconsistent': 0, 'unavailable_snapshots': 0, 'stale_snapshots': 90}
+Integrity comparison: PASS issues: 0

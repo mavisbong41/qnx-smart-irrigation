@@ -1,0 +1,5 @@
+baseline {'trials': 10, 'passes': 10, 'latency_min_us': 219797, 'latency_max_us': 228975, 'watchdog_misses': 102, 'trials_with_watchdog_misses': 10}
+pi_only {'trials': 5, 'passes': 5, 'latency_min_us': 25036, 'latency_max_us': 28190, 'watchdog_misses': 0, 'trials_with_watchdog_misses': 0}
+ipc_only {'trials': 5, 'passes': 5, 'latency_min_us': 7551, 'latency_max_us': 10001, 'watchdog_misses': 0, 'trials_with_watchdog_misses': 0}
+resolution {'trials': 10, 'passes': 10, 'latency_min_us': 7006, 'latency_max_us': 9890, 'watchdog_misses': 0, 'trials_with_watchdog_misses': 0}
+CP1 safety: PASS

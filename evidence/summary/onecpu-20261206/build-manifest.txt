@@ -1,0 +1,8 @@
+commit 602861d2397f1d5b0f6e35011f0cf995539a907a (= origin/main 602861d, unchanged sources)
+build: make all test-qnx, qcc SDP 8.0, -Vgcc_ntox86_64 -std=gnu11 -Wall -Wextra -Werror -Wno-unused-parameter -O2 -g
+100b5443bf3613fe9b6f2efd808c2d207383a65fefc51d5b871c3b4f8a384fa5 *ipc_security_broker
+7013944d60f1dea0269196bb14dc36f6c11c99b5ead1a20ab8f37ffb38a03f0e *irrigation_edge
+b668f57a4d02e3740c453d4d6975b28a8d8d4b55f36a4ce5de361bbfdb455afe *telemetry_genai_client
+75e644fec06d3c6c80c198c4a17caeb26e262cfd9d99432d2f1822b8485c7243 *m4_load
+58b35b32350b2041fbafbbda2d6a630639449470b03c4fd2412599497e4008db *qnx_tests
+60b0a4223a06774c553927f6a93ff85188028b82317981cac1778d2ecd5c71f2 *p3_timeout_peer
