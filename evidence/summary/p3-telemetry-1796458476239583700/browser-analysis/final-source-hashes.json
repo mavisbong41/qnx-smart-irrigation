@@ -1,0 +1,9 @@
+{
+  "host/telemetry_dashboard.py": "54b83e959b60a11c7b405e79d74e5843161b4d8d11bd9d2f29e9c9733f29ee4f",
+  "host/telemetry_store.py": "67f92c2d682029b4954bfe2787cad961cdd99878becd5f0b34971d40ca1a76ac",
+  "host/telemetry_protocol.py": "be483914077d01bb55e38c0e2011423cd43bd66cdc6077b51c47bd686bd5b396",
+  "host/genai_analysis.py": "30e478da5b45a281aad66b54c74530646f0835ea7e0032c609c072f875a3861a",
+  "host/setup_local_model.py": "1b25e4b2ecd8db7c0efb5f6c70f440c67d25d2c71bcd0b27ab3cc06040745a58",
+  "host/start_local_model.py": "c669549ddfbc376df1f77081d62e2c8d679cfc03813514d2d7f1cfd3b1975f97",
+  "host/dashboard/dashboard.js": "cda7765e2c9284fa7752f480d5ae9b418d1cd8320a08e734fe7a615bcaa6a492"
+}

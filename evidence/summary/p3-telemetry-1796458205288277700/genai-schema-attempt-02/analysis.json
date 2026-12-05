@@ -1,0 +1,49 @@
+{
+  "label": "GENAI INTERPRETATION — human review required",
+  "provider": "OpenAI-compatible model API",
+  "endpoint": "http://127.0.0.1:18081/v1",
+  "requested_model": "irrigation-local",
+  "started_host_ns": 1796458393502123200,
+  "facts_sha256": "926803ee1f0b73a5ea502b17d29735a3433a3943b557ff7a5049de0ce05d5937",
+  "status": "COMPLETED",
+  "review_status": "FACT_REFERENCES_MATCH",
+  "issues": [],
+  "actual_model": "irrigation-local",
+  "raw_text": "{\n  \"summary\": \"Telemetry run identifier: 1796458205424965601-udp-b\",\n  \"claims\": [\n    {\n      \"fact_id\": \"run_id\",\n      \"value\": \"1796458205424965601-udp-b\",\n      \"interpretation\": \"Actual telemetry run identifier\"\n    },\n    {\n      \"fact_id\": \"feed_mode\",\n      \"value\": \"LIVE\",\n      \"interpretation\": \"LIVE or explicitly labeled REPLAY\"\n    },\n    {\n      \"fact_id\": \"source\",\n      \"value\": \"COMPONENT_TEST\",\n      \"interpretation\": \"COMPONENT_TEST means scripted inputs, not integrated pump-safety evidence\"\n    }\n  ],\n  \"limitations\": [\n    \"Sequence gaps observed, not proven network loss\"\n  ],\n  \"suggested_checks\": [\n    \"Duplicate packets observed\"\n  ]\n}",
+  "usage": {
+    "completion_tokens": 226,
+    "prompt_tokens": 1168,
+    "total_tokens": 1394,
+    "prompt_tokens_details": {
+      "cached_tokens": 1167
+    }
+  },
+  "response_sha256": "9b9d68c9ab668103fa47329c107ac353ed773b400ae0725eca640678c5491918",
+  "interpretation": {
+    "summary": "Telemetry run identifier: 1796458205424965601-udp-b",
+    "claims": [
+      {
+        "fact_id": "run_id",
+        "value": "1796458205424965601-udp-b",
+        "interpretation": "Actual telemetry run identifier"
+      },
+      {
+        "fact_id": "feed_mode",
+        "value": "LIVE",
+        "interpretation": "LIVE or explicitly labeled REPLAY"
+      },
+      {
+        "fact_id": "source",
+        "value": "COMPONENT_TEST",
+        "interpretation": "COMPONENT_TEST means scripted inputs, not integrated pump-safety evidence"
+      }
+    ],
+    "limitations": [
+      "Sequence gaps observed, not proven network loss"
+    ],
+    "suggested_checks": [
+      "Duplicate packets observed"
+    ]
+  },
+  "finished_host_ns": 1796458401200184200
+}

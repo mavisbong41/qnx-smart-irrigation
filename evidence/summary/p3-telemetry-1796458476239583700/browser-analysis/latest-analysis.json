@@ -1,0 +1,60 @@
+{
+  "label": "GENAI INTERPRETATION \u2014 human review required",
+  "provider": "OpenAI-compatible model API",
+  "endpoint": "http://127.0.0.1:18081/v1",
+  "requested_model": "irrigation-local",
+  "started_host_ns": 1796458861804568400,
+  "facts_sha256": "e7bafffe46e6a5f61ab9fd099e766e9256bd586447b6d80f8b80fab150b2df88",
+  "status": "COMPLETED",
+  "review_status": "FACT_REFERENCES_MATCH",
+  "issues": [],
+  "actual_model": "irrigation-local",
+  "raw_text": "{\n  \"summary\": \"Telemetry run identifier 1796458476351952901-udp-b\",\n  \"claims\": [\n    {\n      \"fact_id\": \"feed_mode\",\n      \"value\": \"REPLAY\",\n      \"interpretation\": \"LIVE or explicitly labeled REPLAY\"\n    },\n    {\n      \"fact_id\": \"source\",\n      \"value\": \"COMPONENT_TEST\",\n      \"interpretation\": \"COMPONENT_TEST means scripted inputs, not integrated pump-safety evidence\"\n    },\n    {\n      \"fact_id\": \"packets_received\",\n      \"value\": 21,\n      \"interpretation\": \"Validated packets received for this run\"\n    },\n    {\n      \"fact_id\": \"sequence_gaps\",\n      \"value\": 0,\n      \"interpretation\": \"Sequence gaps observed, not proven network loss\"\n    }\n  ],\n  \"limitations\": [\n    \"telemetry:1796458476351952901-udp-b\",\n    \"telemetry:1796458476351952901-udp-b\",\n    \"telemetry:1796458476351952901-udp-b\"\n  ],\n  \"suggested_checks\": [\n    \"telemetry:1796458476351952901-udp-b\",\n    \"telemetry:1796458476351952901-udp-b\",\n    \"telemetry:1796458476351952901-udp-b\"\n  ]\n}",
+  "usage": {
+    "completion_tokens": 402,
+    "prompt_tokens": 1192,
+    "total_tokens": 1594,
+    "prompt_tokens_details": {
+      "cached_tokens": 235
+    }
+  },
+  "response_sha256": "8b0c1fb02c5acb2cd650ba1026386290305bf8bb6c15f75e4c9385e7851c5426",
+  "interpretation": {
+    "summary": "Telemetry run identifier 1796458476351952901-udp-b",
+    "claims": [
+      {
+        "fact_id": "feed_mode",
+        "value": "REPLAY",
+        "interpretation": "LIVE or explicitly labeled REPLAY"
+      },
+      {
+        "fact_id": "source",
+        "value": "COMPONENT_TEST",
+        "interpretation": "COMPONENT_TEST means scripted inputs, not integrated pump-safety evidence"
+      },
+      {
+        "fact_id": "packets_received",
+        "value": 21,
+        "interpretation": "Validated packets received for this run"
+      },
+      {
+        "fact_id": "sequence_gaps",
+        "value": 0,
+        "interpretation": "Sequence gaps observed, not proven network loss"
+      }
+    ],
+    "limitations": [
+      "telemetry:1796458476351952901-udp-b",
+      "telemetry:1796458476351952901-udp-b",
+      "telemetry:1796458476351952901-udp-b"
+    ],
+    "suggested_checks": [
+      "telemetry:1796458476351952901-udp-b",
+      "telemetry:1796458476351952901-udp-b",
+      "telemetry:1796458476351952901-udp-b"
+    ]
+  },
+  "finished_host_ns": 1796458880355141700,
+  "run_id": "1796458476351952901-udp-b",
+  "evidence_feed_mode": "REPLAY"
+}

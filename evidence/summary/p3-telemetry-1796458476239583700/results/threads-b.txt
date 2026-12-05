@@ -1,0 +1,5 @@
+     pid tid name                         thread name          STATE          Blocked                     
+ 1179674   1 ./bin/telemetry_genai_client 1                    JOIN           3                           
+ 1179674   2 ./bin/telemetry_genai_client log_writer           CONDVAR        (0x1005a74e8)               
+ 1179674   3 ./bin/telemetry_genai_client telemetry_poll       RECEIVE        1                           
+ 1179674   4 ./bin/telemetry_genai_client log_writer           CONDVAR        (0x1005a7f08)               

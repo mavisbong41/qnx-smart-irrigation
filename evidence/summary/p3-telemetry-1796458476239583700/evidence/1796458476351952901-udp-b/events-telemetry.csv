@@ -1,0 +1,34 @@
+run_id,mode,mono_ns,pid,tid,task,event,job_id,sample_seq,detail
+1796458476351952901-udp-b,resolution,1528020556102,1179674,1,telemetry,RUN_START,0,,main=15 worker=12 logger=8; no pump command path
+1796458476351952901-udp-b,resolution,1528020909002,1179674,3,telemetry,READY,0,,fifo_priority=12 UDP nonblocking; read-only broker queries
+1796458476351952901-udp-b,resolution,1528028706470,1179674,3,telemetry,BROKER_UNAVAILABLE,0,,snapshot_rc=2; data unavailable; reconnect on next release
+1796458476351952901-udp-b,resolution,1528028961729,1179674,3,telemetry,UDP_SEND,1,,packet_seq=1 bytes=374 snapshot_rc=2 source=COMPONENT_TEST
+1796458476351952901-udp-b,resolution,1528522794629,1179674,3,telemetry,BROKER_UNAVAILABLE,1,,snapshot_rc=2; data unavailable; reconnect on next release
+1796458476351952901-udp-b,resolution,1528522911318,1179674,3,telemetry,UDP_SEND,2,,packet_seq=2 bytes=374 snapshot_rc=2 source=COMPONENT_TEST
+1796458476351952901-udp-b,resolution,1529029253939,1179674,3,telemetry,BROKER_UNAVAILABLE,2,,snapshot_rc=2; data unavailable; reconnect on next release
+1796458476351952901-udp-b,resolution,1529029358254,1179674,3,telemetry,UDP_SEND,3,,packet_seq=3 bytes=374 snapshot_rc=2 source=COMPONENT_TEST
+1796458476351952901-udp-b,resolution,1529525451408,1179674,3,telemetry,UDP_SEND,4,,packet_seq=4 bytes=537 snapshot_rc=0 source=COMPONENT_TEST
+1796458476351952901-udp-b,resolution,1529944011975,1179674,3,telemetry,EVENT_RECEIVE,4,,registered safety pulse; query authenticated state
+1796458476351952901-udp-b,resolution,1529944182940,1179674,3,telemetry,UDP_SEND,5,,packet_seq=5 bytes=539 snapshot_rc=0 source=COMPONENT_TEST
+1796458476351952901-udp-b,resolution,1530021294838,1179674,3,telemetry,UDP_SEND,6,,packet_seq=6 bytes=538 snapshot_rc=0 source=COMPONENT_TEST
+1796458476351952901-udp-b,resolution,1530522635830,1179674,3,telemetry,UDP_SEND,7,,packet_seq=7 bytes=538 snapshot_rc=0 source=COMPONENT_TEST
+1796458476351952901-udp-b,resolution,1530942209793,1179674,3,telemetry,EVENT_RECEIVE,7,,registered safety pulse; query authenticated state
+1796458476351952901-udp-b,resolution,1530942348225,1179674,3,telemetry,UDP_SEND,8,,packet_seq=8 bytes=539 snapshot_rc=0 source=COMPONENT_TEST
+1796458476351952901-udp-b,resolution,1531023363661,1179674,3,telemetry,UDP_SEND,9,,packet_seq=9 bytes=538 snapshot_rc=0 source=COMPONENT_TEST
+1796458476351952901-udp-b,resolution,1531521711126,1179674,3,telemetry,UDP_SEND,10,,packet_seq=10 bytes=539 snapshot_rc=0 source=COMPONENT_TEST
+1796458476351952901-udp-b,resolution,1531942301674,1179674,3,telemetry,EVENT_RECEIVE,10,,registered safety pulse; query authenticated state
+1796458476351952901-udp-b,resolution,1531942521399,1179674,3,telemetry,UDP_SEND,11,,packet_seq=11 bytes=540 snapshot_rc=0 source=COMPONENT_TEST
+1796458476351952901-udp-b,resolution,1532022422854,1179674,3,telemetry,UDP_SEND,12,,packet_seq=12 bytes=539 snapshot_rc=0 source=COMPONENT_TEST
+1796458476351952901-udp-b,resolution,1532521349174,1179674,3,telemetry,UDP_SEND,13,,packet_seq=13 bytes=539 snapshot_rc=0 source=COMPONENT_TEST
+1796458476351952901-udp-b,resolution,1532942202064,1179674,3,telemetry,EVENT_RECEIVE,13,,registered safety pulse; query authenticated state
+1796458476351952901-udp-b,resolution,1532942425853,1179674,3,telemetry,UDP_SEND,14,,packet_seq=14 bytes=540 snapshot_rc=0 source=COMPONENT_TEST
+1796458476351952901-udp-b,resolution,1533021298500,1179674,3,telemetry,UDP_SEND,15,,packet_seq=15 bytes=539 snapshot_rc=0 source=COMPONENT_TEST
+1796458476351952901-udp-b,resolution,1533521330803,1179674,3,telemetry,UDP_SEND,16,,packet_seq=16 bytes=539 snapshot_rc=0 source=COMPONENT_TEST
+1796458476351952901-udp-b,resolution,1533942072479,1179674,3,telemetry,EVENT_RECEIVE,16,,registered safety pulse; query authenticated state
+1796458476351952901-udp-b,resolution,1533942290813,1179674,3,telemetry,UDP_SEND,17,,packet_seq=17 bytes=540 snapshot_rc=0 source=COMPONENT_TEST
+1796458476351952901-udp-b,resolution,1534022815057,1179674,3,telemetry,UDP_SEND,18,,packet_seq=18 bytes=539 snapshot_rc=0 source=COMPONENT_TEST
+1796458476351952901-udp-b,resolution,1534521193907,1179674,3,telemetry,UDP_SEND,19,,packet_seq=19 bytes=539 snapshot_rc=0 source=COMPONENT_TEST
+1796458476351952901-udp-b,resolution,1534942554032,1179674,3,telemetry,EVENT_RECEIVE,19,,registered safety pulse; query authenticated state
+1796458476351952901-udp-b,resolution,1534942904588,1179674,3,telemetry,UDP_SEND,20,,packet_seq=20 bytes=540 snapshot_rc=0 source=COMPONENT_TEST
+1796458476351952901-udp-b,resolution,1535022328584,1179674,3,telemetry,UDP_SEND,21,,packet_seq=21 bytes=539 snapshot_rc=0 source=COMPONENT_TEST
+1796458476351952901-udp-b,resolution,1535073464519,1179674,1,telemetry,RUN_END,0,,packets=21 authenticated_snapshots=18 rc=0

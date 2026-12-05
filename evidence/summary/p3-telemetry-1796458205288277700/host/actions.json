@@ -1,0 +1,10 @@
+[
+  {
+    "action": "receiver_paused",
+    "host_mono_ns": 1956924309216100
+  },
+  {
+    "action": "receiver_resumed",
+    "host_mono_ns": 1956925620617900
+  }
+]

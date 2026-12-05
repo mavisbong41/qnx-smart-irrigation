@@ -1,0 +1,98 @@
+[
+  {
+    "id": "run_id",
+    "value": "1796458205424965601-udp-b",
+    "meaning": "Actual telemetry run identifier",
+    "evidence": "telemetry:1796458205424965601-udp-b"
+  },
+  {
+    "id": "feed_mode",
+    "value": "LIVE",
+    "meaning": "LIVE or explicitly labeled REPLAY",
+    "evidence": "telemetry:1796458205424965601-udp-b"
+  },
+  {
+    "id": "source",
+    "value": "COMPONENT_TEST",
+    "meaning": "COMPONENT_TEST means scripted inputs, not integrated pump-safety evidence",
+    "evidence": "telemetry:1796458205424965601-udp-b"
+  },
+  {
+    "id": "packets_received",
+    "value": 21,
+    "meaning": "Validated packets received for this run",
+    "evidence": "telemetry:1796458205424965601-udp-b"
+  },
+  {
+    "id": "sequence_gaps",
+    "value": 0,
+    "meaning": "Sequence gaps observed, not proven network loss",
+    "evidence": "telemetry:1796458205424965601-udp-b"
+  },
+  {
+    "id": "duplicates",
+    "value": 0,
+    "meaning": "Duplicate packets observed",
+    "evidence": "telemetry:1796458205424965601-udp-b"
+  },
+  {
+    "id": "out_of_order",
+    "value": 0,
+    "meaning": "Out-of-order packets observed",
+    "evidence": "telemetry:1796458205424965601-udp-b"
+  },
+  {
+    "id": "last_broker_connected",
+    "value": true,
+    "meaning": "Broker status at the last received packet",
+    "evidence": "telemetry:1796458205424965601-udp-b"
+  },
+  {
+    "id": "last_moisture_bp",
+    "value": 1900,
+    "meaning": "Last reported soil moisture in basis points",
+    "evidence": "telemetry:1796458205424965601-udp-b"
+  },
+  {
+    "id": "last_pump_state",
+    "value": 1,
+    "meaning": "Last reported virtual pump state: OFF=0, ON=1, OFF-latched=2",
+    "evidence": "telemetry:1796458205424965601-udp-b"
+  },
+  {
+    "id": "ipc_timeouts",
+    "value": 0,
+    "meaning": "Telemetry client's IPC timeout counter",
+    "evidence": "telemetry:1796458205424965601-udp-b"
+  },
+  {
+    "id": "system_deadline_misses",
+    "value": null,
+    "meaning": "Null means unavailable; do not infer zero or successful safety timing",
+    "evidence": "telemetry:1796458205424965601-udp-b"
+  },
+  {
+    "id": "diagnostic_median_baseline",
+    "value": 202.974,
+    "meaning": "Separate P3-07 diagnostic median IPC milliseconds; not pump shutdown latency or a proven bound",
+    "evidence": "P3-07 contention-summary.json:baseline"
+  },
+  {
+    "id": "diagnostic_median_pi_only",
+    "value": 18.36,
+    "meaning": "Separate P3-07 diagnostic median IPC milliseconds; not pump shutdown latency or a proven bound",
+    "evidence": "P3-07 contention-summary.json:pi_only"
+  },
+  {
+    "id": "diagnostic_median_ipc_only",
+    "value": 201.358,
+    "meaning": "Separate P3-07 diagnostic median IPC milliseconds; not pump shutdown latency or a proven bound",
+    "evidence": "P3-07 contention-summary.json:ipc_only"
+  },
+  {
+    "id": "diagnostic_median_resolution",
+    "value": 18.434,
+    "meaning": "Separate P3-07 diagnostic median IPC milliseconds; not pump shutdown latency or a proven bound",
+    "evidence": "P3-07 contention-summary.json:resolution"
+  }
+]

@@ -1,0 +1,41 @@
+{
+  "base_commit": "bcee7ac45afbdd58c05567d9c2a60998145be36c",
+  "target": "192.168.56.101",
+  "host": "192.168.56.1",
+  "udp_port": 43143,
+  "application_uid": 1000,
+  "run_ids": [
+    "1796458476351952900-udp-a",
+    "1796458476351952901-udp-b"
+  ],
+  "source_label": "COMPONENT_TEST",
+  "source_sha256": {
+    "Makefile": "5eda28517d9db971cce448c015e19e68b8fbe5b50c8a0f225b47e16cb771648e",
+    "src/telemetry/telemetry_json.h": "01329a05808ba8646bf6e792fcc717a552c3224f3170816b449d4c4a3b2bf3f3",
+    "src/telemetry/telemetry_json_core.c": "8f8f9bf958bebe74c200af87ec9bf52494202cf8edf376bf05defaf33cd361ba",
+    "src/telemetry/telemetry_main.c": "46d92b1f694fb9e71ea64111a583ddc4fce4830ebbdeba4db84f82066f09736f",
+    "host/analyze_p3_contention.py": "6beefa6237135f58551f578300e1ecd09d85b47adc786ba907031de2903640b8",
+    "host/genai_analysis.py": "1e7fa5b14e5a41cc0ea88d162d475d92b8c687beaac0a893e04ad99811eb40fc",
+    "host/generate_role_keys.py": "e6b442b338ce6d5b094ffd468186ccb03bb54c157c2a93ed808577140550eaf8",
+    "host/inspect_p3_traces.py": "a5a920ac37468e406b11b58148cbb7018e34375e139e21c2a83428f1e4fe26a0",
+    "host/run_p3_tests.py": "7edfd2f92fcb05c87efd43358aad2a46f7b290efafbd682b11762ce98acf7c41",
+    "host/run_telemetry_tests.py": "0d17c89ce303e4c52d2accfbb5f54983ae5eb6934ff4ad6aaa787cb9f6ccb8d5",
+    "host/setup_local_model.py": "9620c88c43124a2085993fcfe2de83b58dec60ab1c68aaa3b7f8e617dc9dcdb0",
+    "host/start_local_model.py": "c669549ddfbc376df1f77081d62e2c8d679cfc03813514d2d7f1cfd3b1975f97",
+    "host/telemetry_dashboard.py": "54b83e959b60a11c7b405e79d74e5843161b4d8d11bd9d2f29e9c9733f29ee4f",
+    "host/telemetry_protocol.py": "be483914077d01bb55e38c0e2011423cd43bd66cdc6077b51c47bd686bd5b396",
+    "host/telemetry_store.py": "67f92c2d682029b4954bfe2787cad961cdd99878becd5f0b34971d40ca1a76ac",
+    "host/dashboard/dashboard.css": "d19b595d975e3f49dd5ff841b8f200cc0c201bf1af014661b6d214980ceac6cd",
+    "host/dashboard/dashboard.js": "cda7765e2c9284fa7752f480d5ae9b418d1cd8320a08e734fe7a615bcaa6a492",
+    "host/dashboard/index.html": "5f350cbfbaa931c2fe7b71692d08babbf88e8535a6f65a6632d3e7ba16d4c858",
+    "tests/p3/contention_main.c": "0a682ba7c54b3f461ef7030345a5df5104d7ee13dd8b26f8afc8ac7fce84ce5e",
+    "tests/p3/telemetry_fixture_main.c": "08a5ba8e51923017ee28c15accbb7412d32033f890d328d4d520ea2b5d2937a0",
+    "tests/p3/timeout_fixture.h": "2577daa5800906268d440b01f54f76424411a27ecc3bb52b8c3144233e0a3274",
+    "tests/p3/timeout_peer_main.c": "1525930de7ec91b42fce056e1cf471ca89cb3d4ec9734dda0a10a58c4570ad61"
+  },
+  "binary_sha256": {
+    "ipc_security_broker": "8d48eef6e0411a6ef65a6adf5a373d64cfa7ea02d4021b2114914982a77e5a54",
+    "telemetry_genai_client": "b135d4fa4f7fe3ee5f073101ef4d8ac529a2b9b071083f636bc5d7dfa5bd4970",
+    "p3_telemetry_fixture": "84c3e72e26706fcbeb57826c758220490364de406f9b425ce932f967b5df3027"
+  }
+}

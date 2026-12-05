@@ -1,0 +1,44 @@
+{
+  "label": "GENAI INTERPRETATION \u2014 human review required",
+  "provider": "OpenAI-compatible model API",
+  "endpoint": "http://127.0.0.1:18081/v1",
+  "requested_model": "irrigation-local",
+  "started_host_ns": 1796458228545062100,
+  "facts_sha256": "926803ee1f0b73a5ea502b17d29735a3433a3943b557ff7a5049de0ce05d5937",
+  "status": "COMPLETED",
+  "review_status": "NEEDS_REVIEW",
+  "issues": [
+    "Model did not return the requested structured interpretation"
+  ],
+  "actual_model": "irrigation-local",
+  "raw_text": "{\n  \"id\": \"run_id\",\n  \"value\": \"1796458205424965601-udp-b\",\n  \"meaning\": \"Actual telemetry run identifier\",\n  \"evidence\": \"telemetry:1796458205424965601-udp-b\",\n  \"sequence_gaps\": 0,\n  \"duplicates\": 0,\n  \"out_of_order\": 0,\n  \"last_broker_connected\": true,\n  \"last_moisture_bp\": 1900,\n  \"last_pump_state\": 1,\n  \"ipc_timeouts\": 0,\n  \"system_deadline_misses\": null,\n  \"diagnostic_median_baseline\": 202.974,\n  \"diagnostic_median_pi_only\": 18.36,\n  \"diagnostic_median_ipc_only\": 18.36,\n  \"diagnostic_median_resolution\": 18.434,\n  \"diagnostic_median_pi_only\": 18.36,\n  \"diagnostic_median_ipc_only\": 201.358,\n  \"diagnostic_median_resolution\": 18.434\n}",
+  "usage": {
+    "completion_tokens": 306,
+    "prompt_tokens": 1168,
+    "total_tokens": 1474,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "response_sha256": "fe613f0d0be9f30aed8ca136ad815ea3d5ae54d2e59433a54cb81b0b0a0ffcfd",
+  "interpretation": {
+    "id": "run_id",
+    "value": "1796458205424965601-udp-b",
+    "meaning": "Actual telemetry run identifier",
+    "evidence": "telemetry:1796458205424965601-udp-b",
+    "sequence_gaps": 0,
+    "duplicates": 0,
+    "out_of_order": 0,
+    "last_broker_connected": true,
+    "last_moisture_bp": 1900,
+    "last_pump_state": 1,
+    "ipc_timeouts": 0,
+    "system_deadline_misses": null,
+    "diagnostic_median_baseline": 202.974,
+    "diagnostic_median_pi_only": 18.36,
+    "diagnostic_median_ipc_only": 201.358,
+    "diagnostic_median_resolution": 18.434
+  },
+  "finished_host_ns": 1796458243847299700,
+  "run_id": "1796458205424965601-udp-b"
+}

@@ -1,0 +1,57 @@
+{
+  "label": "GENAI INTERPRETATION — human review required",
+  "provider": "OpenAI-compatible model API",
+  "endpoint": "http://127.0.0.1:18081/v1",
+  "requested_model": "irrigation-local",
+  "started_host_ns": 1796459651904187900,
+  "facts_sha256": "a64e2e5989cc7ad66e06c9789694e3e2ee421a8e0bbecbcbe6a6569b4a0c7164",
+  "status": "COMPLETED",
+  "review_status": "FACT_REFERENCES_MATCH",
+  "review_policy": "fact-values-numbers-known-state-v2",
+  "issues": [],
+  "actual_model": "irrigation-local",
+  "raw_text": "{\n  \"summary\": \"This telemetry run recorded 21 valid packets, with no sequence gaps, duplicates, or out-of-order packets observed. The last pump state was ON, and the last soil moisture was 1900 basis points. The last broker was connected.\",\n  \"claims\": [\n    {\"fact_id\": \"run_id\", \"value\": \"1796458476351952901-udp-b\", \"interpretation\": \"Actual telemetry run identifier\"},\n    {\"fact_id\": \"feed_mode\", \"value\": \"LIVE\", \"interpretation\": \"LIVE or explicitly labeled REPLAY\"},\n    {\"fact_id\": \"source\", \"value\": \"COMPONENT_TEST\", \"interpretation\": \"COMPONENT_TEST means scripted inputs, not integrated pump-safety evidence\"},\n    {\"fact_id\": \"packets_received\", \"value\": 21, \"interpretation\": \"Validated packets received for this run.\"}\n  ],\n  \"limitations\": [\n    \"Sequence gaps observed, not proven network loss\",\n    \"Duplicate packets observed\"\n  ],\n  \"suggested_checks\": [\n    \"Check for sequence gaps and duplicates\",\n    \"Verify the pump state and soil moisture\"\n  ]\n}",
+  "usage": {
+    "completion_tokens": 263,
+    "prompt_tokens": 1118,
+    "total_tokens": 1381,
+    "prompt_tokens_details": {
+      "cached_tokens": 685
+    }
+  },
+  "response_sha256": "6fcdf967efe018aac1bd981514599fe7b3133a5a0060834293660f17b9598493",
+  "interpretation": {
+    "summary": "This telemetry run recorded 21 valid packets, with no sequence gaps, duplicates, or out-of-order packets observed. The last pump state was ON, and the last soil moisture was 1900 basis points. The last broker was connected.",
+    "claims": [
+      {
+        "fact_id": "run_id",
+        "value": "1796458476351952901-udp-b",
+        "interpretation": "Actual telemetry run identifier"
+      },
+      {
+        "fact_id": "feed_mode",
+        "value": "LIVE",
+        "interpretation": "LIVE or explicitly labeled REPLAY"
+      },
+      {
+        "fact_id": "source",
+        "value": "COMPONENT_TEST",
+        "interpretation": "COMPONENT_TEST means scripted inputs, not integrated pump-safety evidence"
+      },
+      {
+        "fact_id": "packets_received",
+        "value": 21,
+        "interpretation": "Validated packets received for this run."
+      }
+    ],
+    "limitations": [
+      "Sequence gaps observed, not proven network loss",
+      "Duplicate packets observed"
+    ],
+    "suggested_checks": [
+      "Check for sequence gaps and duplicates",
+      "Verify the pump state and soil moisture"
+    ]
+  },
+  "finished_host_ns": 1796459665439993400
+}

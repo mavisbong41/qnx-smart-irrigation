@@ -1,0 +1,92 @@
+{
+  "scope": "P3 telemetry/host component test; scripted EDGE inputs, not P1/P2 safety acceptance",
+  "checks": [
+    {
+      "id": "P3-09-NATIVE",
+      "expected": "six clean native process exits",
+      "observed": {
+        "broker-a-exit.txt": "0",
+        "broker-b-exit.txt": "0",
+        "fixture-a-exit.txt": "0",
+        "fixture-b-exit.txt": "0",
+        "telemetry-a-exit.txt": "0",
+        "telemetry-b-exit.txt": "0"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "P3-09-UDP",
+      "expected": "actual QNX UDP packets from both run nonces",
+      "observed": {
+        "phase_a": 27,
+        "phase_b": 21
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "P3-09-SOURCE",
+      "expected": "all scripted test inputs explicitly labeled",
+      "observed": 48,
+      "verdict": "PASS"
+    },
+    {
+      "id": "P3-09-EVENT",
+      "expected": "registered pulse triggers authenticated query",
+      "observed": 12,
+      "verdict": "PASS"
+    },
+    {
+      "id": "T20-HOST-OUTAGE",
+      "expected": "receiver rebinds and reports actual sequence gaps",
+      "observed": {
+        "actions": 2,
+        "gaps": 4
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "P3-09-BROKER-OUTAGE",
+      "expected": "after valid snapshots, broker death yields unknown data without hanging",
+      "observed": 7,
+      "verdict": "PASS"
+    },
+    {
+      "id": "P3-09-STALE",
+      "expected": "stale/latch reports and fresh values are forwarded",
+      "observed": [
+        1,
+        2
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "id": "P3-10-API",
+      "expected": "dashboard serves captured run IDs",
+      "observed": [
+        "1796458476351952900-udp-a",
+        "1796458476351952901-udp-b"
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "id": "P3-10-REPLAY",
+      "expected": "replay preserves packets and labels REPLAY",
+      "observed": {
+        "feed_mode": "REPLAY",
+        "received": 48
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "T22-GENAI",
+      "expected": "real configured model response retained with claim-review status",
+      "observed": {
+        "status": "COMPLETED",
+        "review_status": "FACT_REFERENCES_MATCH",
+        "issues": []
+      },
+      "verdict": "PASS"
+    }
+  ],
+  "verdict": "PASS"
+}
