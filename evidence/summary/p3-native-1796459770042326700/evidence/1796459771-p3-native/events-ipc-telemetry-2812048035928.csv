@@ -1,0 +1,5 @@
+run_id,mode,mono_ns,pid,tid,task,event,job_id,sample_seq,detail
+1796459771-p3-native,resolution,2812050340337,1900571,1,ipc_client,IPC_SEND,2812050319878,,type=517 rc=0 wait_ns=0
+1796459771-p3-native,resolution,2812050383731,1900571,1,ipc_client,IPC_RETURN,2812050319878,,type=517 rc=0 wait_ns=59591
+1796459771-p3-native,resolution,2812050426110,1900571,1,ipc_client,IPC_SEND,2812050411151,,type=516 rc=0 wait_ns=0
+1796459771-p3-native,resolution,2812050480113,1900571,1,ipc_client,IPC_RETURN,2812050411151,,type=516 rc=0 wait_ns=64605
