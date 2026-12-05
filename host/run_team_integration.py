@@ -115,7 +115,7 @@ fi
 mkdir -p {remote}/bin {remote}/keys {remote}/lib
 ''',newline='\n')
 binaries=['ipc_security_broker','irrigation_edge','telemetry_genai_client','m4_load','qnx_tests','p3_timeout_peer']
-(stage/'run_cp1.sh').write_bytes((ROOT/'tests/integration/run_cp1.sh').read_bytes())
+(stage/'run_cp1.sh').write_text((ROOT/'tests/integration/run_cp1.sh').read_text(), newline='\n')
 commands=base+[f'upload {local(stage/"prepare.sh")} {remote}-prepare.sh']+execbase+[f'run {remote}-prepare.sh']
 uploads=[(ROOT/'build/qnx'/n,'bin/'+n) for n in binaries]
 uploads += [(stage/n,n) for n in ['run_integrated.sh','run_cp1.sh','run.sh','bootstrap.sh','experiment.conf']]

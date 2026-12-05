@@ -1,0 +1,2 @@
+# QNX /proc/boot/ksh requires LF scripts even when cloned on Windows.
+*.sh text eol=lf
