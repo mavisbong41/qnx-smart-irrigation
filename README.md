@@ -77,22 +77,30 @@ handle deployment and setup for their respective VMs. [Mode policies](docs/desig
 
 ## Recorded QNX results
 
-The one-vCPU QNX 8.0 matrix matched its mode-specific expectations in **61 of 61
-trials**. This includes baseline trials designed to reproduce a deadline miss
-and a normal trial that observed dry-to-wet switching. The table shows elapsed
-time from stale onset to pump OFF, with ten trials per listed mode.
+The **61-trial one-vCPU QNX 8.0 matrix** used binaries built from `602861d`.
+All tests met their mode-specific criteria. Baseline and stalled-broker PI-only
+trials passed by reproducing a deadline miss. Fixed trials passed by switching
+OFF within 100 ms of stale onset. The normal trial switched ON when dry and OFF
+when wet. [Run manifest and results](evidence/summary/onecpu-20261206/README.md)
 
-| Scenario | Baseline | Resolution |
-|---|---:|---:|
-| CP1 mutex contention | 219.8–229.0 ms | 7.0–9.9 ms |
-| CP2 broker stall | 500.9–502.8 ms | 5.2–9.6 ms |
+| Scenario | Mode | Trials | Stale onset to pump OFF |
+|---|---|---:|---:|
+| CP1 mutex contention | Baseline | 10 | 219.8–229.0 ms |
+| CP1 mutex contention | PI-only | 5 | 25.0–28.2 ms |
+| CP1 mutex contention | IPC-only | 5 | 7.6–10.0 ms |
+| CP1 mutex contention | Resolution | 10 | 7.0–9.9 ms |
+| CP2 broker stall | Baseline | 10 | 500.9–502.8 ms |
+| CP2 broker stall | PI-only | 5 | 501.9–502.9 ms |
+| CP2 auxiliary case without a broker stall | IPC-only | 5 | 7.9–9.4 ms |
+| CP2 broker stall | Resolution | 10 | 5.2–9.6 ms |
 
-The 100 ms shutdown deadline is measured separately from periodic watchdog
-job deadlines. These are measurements on the test VM. The integrated kernel
-traces linked below come from a separate two-vCPU run.
-[One-vCPU results](evidence/summary/onecpu-20261206/README.md) ·
-[Trace and job results](docs/POST_MERGE_ACCEPTANCE.md) ·
-[Test matrix](docs/TEST_MATRIX.md)
+Measure stale onset as the timestamp of the last accepted moisture sample plus
+the configured stale threshold. Then subtract stale onset from the first
+relevant `PUMP_OFF` event using the QNX monotonic clock. Track periodic job
+deadlines separately from this pump deadline. The latency ranges describe the
+tested VM and workload. The linked integrated kernel traces belong to an earlier
+two-vCPU run. [Timing analysis](docs/design/timing_analysis.md) ·
+[Trace and job results](docs/POST_MERGE_ACCEPTANCE.md)
 
 ## Ownership
 
