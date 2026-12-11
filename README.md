@@ -1,175 +1,274 @@
-# QNX Smart Irrigation (SCSE3143 Ubiquitous Computing)
+# QNX Smart Irrigation
 
-QNX-Based Real-Time Smart Irrigation: Secure IPC, Concurrency Resolution and Safety
-Control in Software-in-the-Loop. SDG 2, Target 2.4.
+SCSE3143 Ubiquitous Computing project on QNX Neutrino 8.0. This software-in-the-loop
+prototype adapts a published soil-moisture irrigation system to study how a virtual
+pump behaves when sensor data stops arriving under CPU and IPC contention. It
+models soil moisture, air temperature, and humidity for an application related
+to SDG 2, target 2.4.
 
-The authoritative specification is in [`docs/spec/`](docs/spec/README.md). Read it in
-order before changing code. Coding agents must follow [`AGENTS.md`](AGENTS.md).
+The last accepted moisture sample becomes stale after **350 ms**. From that
+point, the experiment measures whether the virtual pump switches OFF within
+**100 ms**. The sensor, controller, and broker run on a QNX virtual target.
 
-## Status
+[Application and literature background](docs/literature/P1.md) ·
+[P1 contribution record](docs/submission/P1_CONTRIBUTIONS.md)
 
-The integrated tree implements the native IPC broker/client, security codec,
-contention diagnostic, telemetry process, UDP receiver, live/replay dashboard
-and local GenAI adapter. See [IPC tests](docs/design/p3_ipc.md),
-[contention evidence](docs/design/p3_contention.md) and the
-[telemetry/dashboard guide](docs/design/p3_telemetry.md).
-Actual QNX component runs and model responses are retained under `evidence/summary/`.
-The integrated tree includes P1's real sensor and P2's controller/stress implementation
-from team main. Integration fixes publish actual local OFF states to the broker
-and connect the explicit CP1 test harness. The labeled P3 report publisher remains
-component-test infrastructure; it is separate from the real integrated edge.
-The shared Module 4 integration is merged to `main`. A fresh `main` clone
-completed the repeated QNX CP1/CP2 matrix and representative zero-drop trace
-review. See [post-merge acceptance](docs/POST_MERGE_ACCEPTANCE.md) for exact
-results, including observed watchdog job misses, and
-[the earlier branch acceptance](docs/PRE_VIDEO_ACCEPTANCE.md) for comparison.
+## Start here
+
+| If you want to… | Go to… |
+|---|---|
+| Follow the demo | [Watch the demo on YouTube](https://youtu.be/3uvsqer0qKY) and use the [recording walkthrough](docs/submission/DEMO_GUIDE.md). Around 2:00, look for the sensor fault and acknowledgment. Around 6:30, compare the baseline and resolution results. |
+| Review the results | [Recorded QNX results](#recorded-qnx-results) and the [evidence index](#evidence-index). |
+| Inspect the dashboard capture | [Dashboard replay](#replay-a-recorded-component-run). |
+| Build or reproduce a trial | [Build instructions](#build) and [one-vCPU run instructions](#one-vcpu-target-over-ssh-p2-vm). |
+
+## How it works
+
+```mermaid
+flowchart LR
+    subgraph QNX["QNX Neutrino virtual target"]
+        subgraph EDGE["irrigation_edge"]
+            SENSOR["P1 sensor and filter"] -->|Local snapshot| CONTROL["P2 watchdog and virtual actuator"]
+        end
+        BROKER["P3 ipc_security_broker"]
+        TELEMETRY["Module 4 telemetry_genai_client"]
+        CONTROL -->|Sensor and pump reports| BROKER
+        TELEMETRY -->|Authenticated snapshot requests| BROKER
+        BROKER -->|Snapshot replies and event notifications| TELEMETRY
+    end
+    TELEMETRY -->|JSON over UDP| HOST["Read-only host dashboard"]
+    HOST --> ANALYSIS["Host-side GenAI analysis"]
+```
+
+| Component | What to inspect |
+|---|---|
+| Sensor and filter | Monotonic timer pulses, a 64-entry drop-oldest ring, median filtering, and reproducible moisture dropout. [P1 module](src/edge/sensor/README.md) |
+| Watchdog and virtual actuator | Local freshness checks, an OFF latch, and controlled recovery. [P2 controller](docs/design/p2_control.md) |
+| Broker | Native QNX IPC with HMAC authentication, role permissions, and registered event notifications. [P3 IPC](docs/design/p3_ipc.md) |
+| Telemetry | The QNX client queries the authenticated broker, then sends a read-only JSON/UDP feed. The dashboard filters by the configured VM address. [Telemetry design and trust boundaries](docs/design/p3_telemetry.md) |
+
+The watchdog and actuator own the pump state locally. The host dashboard and
+GenAI read telemetry outside the pump-control path.
+
+## Experiment configuration
+
+All three target processes use `--config PATH --run-id ID --mode MODE`. The
+run ID has the form `<u64 nonce>-<name>`, such as `1733000001-baseline-t01`.
+Use the same run ID and mode for the broker, edge, and telemetry in a trial.
+The numeric prefix is the wire nonce and the full ID names the evidence directory.
+
+| Default setting | Value |
+|---|---:|
+| Sensor acquisition period | 100 ms |
+| Watchdog period | 20 ms |
+| Stale threshold and shutdown deadline | 350 ms, then 100 ms |
+| Dry ON and wet OFF thresholds | 20% and 80% |
+| Recovery samples | Three consecutive fresh readings |
+| Planned fault offset | 2,000 ms |
+
+The moisture dropout is the shared trigger. **CP1** reproduces priority inversion
+at the broker audit mutex under CPU load. **CP2** reproduces a watchdog waiting on
+synchronous IPC when the broker stalls. Keep the workload and seed consistent
+across compared modes. [Shared configuration](config/experiment.conf) ·
+[Experiment protocol](docs/spec/04_INTEGRATION_AND_TESTING.md)
+
+| Mode | Intervention |
+|---|---|
+| `normal` | Dry-to-wet demonstration with local pump control and periodic sampling. |
+| `baseline` | No priority inheritance at the audit mutex. The stale watchdog waits for the broker before switching OFF in the controlled trial. |
+| `pi_only` | Enables priority inheritance at the audit mutex while retaining the baseline watchdog wait. |
+| `ipc_only` | Switches OFF locally and uses bounded IPC for notification while the audit mutex uses its baseline protocol. |
+| `resolution` | Combines audit mutex priority inheritance with local pump shutoff and bounded notification. |
+
+Target startup order is broker, edge, then telemetry. The integration drivers
+handle deployment and setup for their respective VMs. [Mode policies](docs/design/p2_control.md#3-behaviour-per-mode-run_mode_policy)
+
+## Recorded QNX results
+
+The **61-trial one-vCPU QNX 8.0 matrix** used binaries built from `602861d`.
+All tests met their mode-specific criteria. Baseline and stalled-broker PI-only
+trials passed by reproducing a deadline miss. Fixed trials passed by switching
+OFF within 100 ms of stale onset. The normal trial switched ON when dry and OFF
+when wet. [Run manifest and results](evidence/summary/onecpu-20261206/README.md)
+
+| Scenario | Mode | Trials | Stale onset to pump OFF |
+|---|---|---:|---:|
+| CP1 mutex contention | Baseline | 10 | 219.8–229.0 ms |
+| CP1 mutex contention | PI-only | 5 | 25.0–28.2 ms |
+| CP1 mutex contention | IPC-only | 5 | 7.6–10.0 ms |
+| CP1 mutex contention | Resolution | 10 | 7.0–9.9 ms |
+| CP2 broker stall | Baseline | 10 | 500.9–502.8 ms |
+| CP2 broker stall | PI-only | 5 | 501.9–502.9 ms |
+| CP2 auxiliary case without a broker stall | IPC-only | 5 | 7.9–9.4 ms |
+| CP2 broker stall | Resolution | 10 | 5.2–9.6 ms |
+
+Measure stale onset as the timestamp of the last accepted moisture sample plus
+the configured stale threshold. Then subtract stale onset from the first
+relevant `PUMP_OFF` event using the QNX monotonic clock. Track periodic job
+deadlines separately from this pump deadline. The latency ranges describe the
+tested VM and workload. The linked integrated kernel traces belong to an earlier
+two-vCPU run. [Timing analysis](docs/design/timing_analysis.md) ·
+[Trace and job results](docs/POST_MERGE_ACCEPTANCE.md)
 
 ## Ownership
 
-| Area | Owner | Branch |
+| Work package | Primary paths | Team branch |
 |---|---|---|
-| `src/edge/sensor/`, sensor tests, `docs/literature/P1.md` | P1 (A) | `feature/p1-sensor` |
-| `src/edge/control/` (incl. `edge_main.c`), `src/stress/`, timing scripts, `docs/literature/P2.md` | P2 (B) | `feature/p2-control` |
-| `src/broker/`, IPC codec/client/security in `src/common/`, `src/telemetry/`, `host/`, `docs/literature/P3.md` | P3 (C) | `feature/p3-ipc-security` |
-| `include/irrigation/` public headers, `config/`, `Makefile`, `tests/integration/` | all (joint review) | PR to `main` |
+| P1 sensor and context | [Sensor source](src/edge/sensor), [portable sensor tests](tests/unit/test_sensor_core.c), [target sensor tests](tests/qnx/p1_sensor_tests.c), [literature](docs/literature/P1.md) | `feature/p1-sensor` |
+| P2 actuator, safety and timing | [Edge control](src/edge/control), [stress harness](src/stress), [timing scripts](scripts), [literature](docs/literature/P2.md) | `feature/p2-control` |
+| P3 broker and telemetry | [Broker](src/broker), [shared IPC implementation](src/common), [telemetry process](src/telemetry), [host tools](host), [literature](docs/literature/P3.md) | `feature/p3-ipc-security` |
+| Joint integration and contract | [Public headers](include/irrigation), [shared configuration](config/experiment.conf), [Makefile](Makefile), [integrated tests](tests/integration) | Pull request to `main` |
 
-Rules: work on your own branch, open a PR, at least one other member reviews, then merge
-to `main`. Do not edit another owner's directory without their review. Changes to
-`include/irrigation/*.h` or `config/experiment.conf` need all three owners to review.
+Open a pull request to `main` and have another team member review it. Get all
+three owners to review changes to the public headers or the shared experiment
+configuration. [Contribution guide](docs/CONTRIBUTING.md)
 
 ## Layout
 
-```
-docs/spec/          specification pack v1.1 (read first)
-docs/literature/    P1/P2/P3 reading notes and synthesis
-docs/design/        diagrams, FR/NFR, timing and decisions
-docs/submission/    report, video outline, reflection, contribution
-include/irrigation/ shared contract headers (frozen contract v1)
-src/common/         config, monotonic clock, RT thread helpers, event log, IPC codec (P3)
-src/edge/sensor/    P1 sensor module (linked into irrigation_edge)
-src/edge/control/   P2 control module + edge_main.c
-src/broker/         P3 ipc_security_broker
-src/telemetry/      P3 telemetry_genai_client (M4)
-src/stress/         P2 CPU stress + experiment harness (linked into telemetry)
-host/               P3 host receiver, dashboard, GenAI
-config/             experiment.conf (shared, frozen before recorded runs)
-tests/unit/         portable host tests (logic only, not QNX evidence)
-tests/qnx/          target tests (qnx_tests binary)
-tests/integration/  joint harness
-scripts/            build/deploy/run/collect/analyze
-evidence/           real run output (raw runs stay local, see evidence/README.md)
-```
+| Path | What it contains |
+|---|---|
+| [docs/spec](docs/spec/README.md) | Requirements, shared contract, component ownership and acceptance criteria. |
+| [docs/design](docs/design) | Implementation details, known timing limits, and integration decisions. |
+| [docs/submission](docs/submission) | Demo guide and contribution evidence for the report. |
+| [tests/unit](tests/unit) · [tests/qnx](tests/qnx) · [tests/integration](tests/integration) | Portable tests, native component tests, and paired scenario drivers. |
+| [evidence](evidence/README.md) | Committed QNX summaries and conventions for local raw artifacts. |
+
+Read the relevant [specification](docs/spec/README.md) and [agent instructions](AGENTS.md)
+before editing shared code.
 
 ## Build
 
-QNX target (requires QNX SDP 8.0 environment sourced, `qcc` on PATH):
+Use QNX SDP 8.0 with the x86-64 toolchain and a QNX Neutrino 8.0 VM for native
+testing. On Windows, a short checkout path and `core.longpaths=true` help when
+checking out deep evidence paths.
+
+Load the SDP environment, confirm `qcc` is on your path, and run from the repo
+root. In Git Bash, source `qnxsdp-env.sh` from your SDP installation first.
 
 ```sh
-make all          # build/qnx/{irrigation_edge,ipc_security_broker,telemetry_genai_client,qnx_tests}
-make test-qnx     # builds build/qnx/qnx_tests (run it on the target)
+command -v qcc
+make all test-qnx
 ```
 
-Host logic tests (any machine with gcc; NOT QNX evidence):
+`make all` builds the three application processes under `build/qnx/`.
+`make test-qnx` also builds the native test runner and helper binaries, including
+`m4_load` for the integrated fault runs. Its name refers to a build target. Run
+the resulting binaries on the QNX guest to collect target results.
+
+### Host checks
+
+The portable C suites require GCC, pthreads, OpenSSL development libraries,
+and a shell with `sh`. The analysis suite uses Python 3.
 
 ```sh
-make test-host    # on Windows/MinGW use: mingw32-make test-host
+make test-host
+make test-scripts
 ```
 
-All three binaries take `--config PATH --run-id ID --mode MODE` where MODE is one of
-`normal`, `baseline`, `pi_only`, `ipc_only`, `resolution`. `ID` is
-`<u64 nonce>-<name>` (for example `1733000001-baseline-t01`); the numeric prefix is the
-run nonce used in the wire protocol and the whole string is the evidence directory name.
+On Windows with MinGW and Python installed, the corresponding commands are
+`mingw32-make test-host` and `mingw32-make test-scripts PYTHON=python`.
+For the native P1 component suite, see the [sensor validation guide](src/edge/sensor/README.md#reproduce-p1-validation).
+For target environment probes, see the [G0 checklist](docs/G0_CHECKLIST.md).
 
-Start order on the target: broker, then edge, then telemetry (see `scripts/`).
+## Dashboard
 
-## Member C dashboard and native telemetry test
+### Replay a recorded component run
 
-Run from the repository on this Windows PC (vm1 and QNX SDP 8.0 required):
-
-```powershell
-python host/setup_local_model.py --model qwen3
-python host/start_local_model.py --background
-python host/run_telemetry_tests.py --target 192.168.56.101 --with-genai
-```
-
-For the actual captured run already in this branch:
+Run this command from the repository root. It uses a captured QNX feed and a
+saved model analysis. The dashboard identifies it as REPLAY and shows its
+COMPONENT_TEST source label.
 
 ```powershell
 python host/telemetry_dashboard.py --http-port 8013 --replay evidence/summary/p3-telemetry-1796458476239583700/host/capture.jsonl --comparison evidence/summary/p3-native-1796399244203901400/contention-summary.json --analysis evidence/summary/p3-telemetry-1796458476239583700/genai-qwen3-attempt-02/display-analysis.json
 ```
 
-Open [the local dashboard](http://127.0.0.1:8013). Replay is visibly labeled
-REPLAY; it uses real captured QNX packets containing explicitly scripted
-COMPONENT_TEST reports. Model/runtime downloads remain in ignored `build/`.
-GenAI is interpretation requiring review and has no pump-control API.
+Open the [local dashboard](http://127.0.0.1:8013). Examine the run ID, source
+label, measured values, pump state, and sample history. The replay preserves
+the original capture.
 
-For actual P1 sensor + P2 control + P3 telemetry integration on this PC/vm1:
+### Receive live telemetry
+
+Use the host interface reachable from the guest and the VM's source address.
+Start the receiver before telemetry. Match the receiver port and interface
+address to a reviewed per-run configuration.
 
 ```powershell
-python host/run_team_integration.py --paired --cpu 1
+$vmIp = '192.168.56.101'
+$hostIp = '192.168.56.1'
+python host/telemetry_dashboard.py --udp-bind $hostIp --udp-port 43143 --allow-source $vmIp --output build/live-dashboard
 ```
 
-This runs native P3 regression, 10 baseline/resolution and 5 auxiliary trials
-per CP on vm1, requests CPU1 and verifies critical RT-thread affinity, captures
-real APPLICATION packets, pauses/restarts the host receiver, and checks
-dashboard pump state against edge OFF-latch logs. The CPU1 choice is based on
-[the timer probe](evidence/summary/pvg0-20261205/summary.json); CPU0 was
-unsuitable on this two-vCPU VM. For the shorter one-trial compatibility smoke,
-omit `--paired`.
+The dashboard displays stale or unavailable values, disconnects, and sequence
+gaps. Use the QNX event logs to verify pump timing. For Qwen setup and the
+native telemetry suite, see the [dashboard and GenAI guide](docs/design/p3_telemetry.md#run-it-on-this-pc).
+
+## Run on a QNX target
 
 ### One-vCPU target over SSH (P2 VM)
 
-The same paired matrix can run on a one-vCPU QNX 8.0 VM, which is the master spec's
-protocol. It uses SSH as `qnxuser` instead of qconn.
+Use a one-vCPU x86-64 QNX 8.0 VM with working SSH key access as `qnxuser`, a
+writable `/data/home/qnxuser`, and about 30 MB free. Stop any previous irrigation
+run before starting. The VM must reach the host address provided to the driver
+for UDP telemetry.
 
-**Prerequisites:**
-* An SSH key for `qnxuser` on the target.
-* `/data/home/qnxuser` writable, with about 30 MB free.
-* No irrigation processes running on the target; the script refuses to start otherwise.
-
-**Steps:**
-
-1. Build with the strict flags from Git Bash, SDP environment sourced:
+1. Build from a clean tree with the SDP environment loaded. The recorded run used
+   strict compiler warnings.
 
    ```sh
    make all test-qnx QNX_CFLAGS="-Vgcc_ntox86_64 -std=gnu11 -Wall -Wextra -Werror -Wno-unused-parameter -O2 -g -Iinclude -D_QNX_SOURCE"
    ```
 
-2. Run the driver:
+2. Run the paired matrix from the repository root with Python 3, `ssh` and `scp`.
+   Replace the sample VM address, host interface address, key path, and SDP path.
 
    ```powershell
-   python scripts/run_onecpu_paired.py --target <vm-ip> --host-ip <host-ip-on-vm-network> --key $HOME/.ssh/qnx_vm --out evidence/summary/onecpu-<date>
+   $vmIp = '192.168.63.128'
+   $hostIp = '192.168.63.1'
+   $sshKey = Join-Path $HOME '.ssh/qnx_vm'
+   $sdpPath = 'C:/qnx800'
+   $outputPath = Join-Path 'build' ('onecpu-' + (Get-Date -Format 'yyyyMMdd-HHmmss'))
+   python scripts/run_onecpu_paired.py --target $vmIp --host-ip $hostIp --key $sshKey --sdp $sdpPath --out $outputPath
    ```
 
-   For a VMware NAT VM, `--host-ip` is the host's VMnet8 address, for example 192.168.63.1.
+The driver stages the binaries, libraries, and test scripts. It writes a
+per-run config, prepares temporary role keys, starts the host receiver and
+uses CPU0 on the one-vCPU guest. It runs native P3 regression, the normal case
+and the four experimental modes for CP1 and CP2. It copies results to
+`--out`, where you can inspect the checkers' outputs and the target archive.
+The driver uses a 40-minute wall-time limit for the remote run.
+[Driver source](scripts/run_onecpu_paired.py)
 
-**What the driver does:**
-* Uploads the binaries, libraries and the committed `tests/integration` scripts.
-* Writes a per-run copy of `config/experiment.conf` with the real host address and port. This
-  replaces the placeholder `host_addr`.
-* Starts P3's dashboard receiver on `--host-ip`.
-* Runs everything under `on -C0` with `IRR_P3_REQUIRE_CPU=0`. Runs:
-  1. native P3 regression;
-  2. CP2: 10 baseline-stall and resolution-stall trials, 5 PI-only-stall and IPC-only trials,
-     1 normal trial;
-  3. CP1: `run_cp1.sh 10 5`.
-* Copies the raw results back into `--out`. Role keys are generated on the target and deleted
-  there.
-* Has a 40-minute wall-time limit.
+### Existing qconn setup
 
-**Checking the results** with the committed checkers:
-* `scripts/integrated_check.py`;
-* `scripts/check_cp1_safety.py`;
-* `scripts/check_integrated_recovery.py`;
-* `scripts/compare_integrity.py`;
-* `scripts/check_telemetry_state.py`.
+The team also ran on a two-vCPU VM using qconn, with the application threads
+pinned to CPU1. The qconn script targets the team's existing VM address and SDK
+layout. Its default run is a shorter integration check. `--paired` runs the
+repeated matrix. [qconn runner](host/run_team_integration.py) ·
+[VM timer probe](evidence/summary/pvg0-20261205/summary.json)
 
-`scripts/cp1_baseline_decompose.py` splits each CP1 baseline latency into the chain and the time
-taken from the M4 burn. For an example of the full set of outputs, see
-[onecpu-20261206](evidence/summary/onecpu-20261206/README.md).
+```powershell
+python host/run_team_integration.py --paired --cpu 1
+```
 
-Use `python host/run_integration_traces.py` for three separate representative
-traced trials. Raw `.kev` files stay in ignored `evidence/raw-traces/`; the
-curated trace summary and timing scope are in the acceptance page. On Windows,
-clone to a short path with `git -c core.longpaths=true clone ...` because older
-evidence filenames exceed the default path length in deep directories.
+On that setup, `python host/run_integration_traces.py` collects three separate
+representative traces. The committed acceptance notes explain what those
+traces show. [Trace runner](host/run_integration_traces.py) ·
+[Trace review](docs/POST_MERGE_ACCEPTANCE.md#representative-kernel-traces)
+
+## Evidence index
+
+| Question | Where to look |
+|---|---|
+| Did the sensor timer, filtering, concurrent readers and fault recovery work on QNX? | [P1 target verdicts, event logs and job logs](evidence/summary/p1-qnx8-20261205/README.md) |
+| How long did the pump take to switch OFF in each trial? | [CP1 safety output](evidence/summary/onecpu-20261206/cp1-safety.json) and [CP2 trial CSV](evidence/summary/onecpu-20261206/integrated-trials.csv) |
+| Did the safety latch clear after three valid readings? | [Recovery checks](evidence/summary/onecpu-20261206/integrated-recovery.json) and [recovery checker](scripts/check_integrated_recovery.py) |
+| Did the host receive a consistent pump state? | [UDP integrity report](evidence/summary/onecpu-20261206/integrity-comparison.json) and [pump-state cross-check](evidence/summary/onecpu-20261206/pump-state-crosscheck.json) |
+| Which binaries and target produced the one-vCPU results? | [Build manifest](evidence/summary/onecpu-20261206/build-manifest.txt) and [target information](evidence/summary/onecpu-20261206/results/target-info.txt) |
+| Where are kernel-level scheduling and IPC observations? | [Trace results and analysis](docs/POST_MERGE_ACCEPTANCE.md#representative-kernel-traces) |
+| How does each test map to a requirement? | [Test matrix](docs/TEST_MATRIX.md) |
+
+Use the committed summaries for review. Keep new raw runs and large `.kev` files
+in the designated local evidence paths. Include the required traces and
+results in the submission ZIP, along with the tested source and Makefile.
+[Evidence layout](evidence/README.md) ·
+[Submission checklist](docs/spec/05_ASSIGNMENT_DELIVERABLES.md)

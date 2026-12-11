@@ -58,6 +58,30 @@ static void simulation(void)
     CHECK(at(&baseline, 3200).moisture_bp <= 2000);
 }
 
+static void dropout_on_scheduled_ticks(void)
+{
+    const run_mode_t modes[] = {
+        RUN_MODE_BASELINE, RUN_MODE_PI_ONLY, RUN_MODE_IPC_ONLY, RUN_MODE_RESOLUTION,
+    };
+    run_config_t cfg = config;
+    cfg.fault_after_ms = 2025;
+    for (unsigned i = 0; i < sizeof modes / sizeof modes[0]; i++) {
+        cfg.mode = modes[i];
+        CHECK(at(&cfg, 2000).has_moisture);
+        CHECK(!at(&cfg, 2100).has_moisture);
+        CHECK(!at(&cfg, 2800).has_moisture);
+        CHECK(at(&cfg, 2900).has_moisture);
+        CHECK(at(&cfg, 3100).moisture_bp <= 2000);
+        CHECK(at(&cfg, 3200).moisture_bp > 10000);
+        CHECK(at(&cfg, 3300).moisture_bp <= 2000);
+    }
+
+    cfg.fault_after_ms = 0;
+    CHECK(!at(&cfg, 100).has_moisture);
+    CHECK(!at(&cfg, 800).has_moisture);
+    CHECK(at(&cfg, 900).has_moisture);
+}
+
 static void filtering(void)
 {
     sensor_filter_t filter = {0};
@@ -124,6 +148,43 @@ static void filtering(void)
     CHECK_EQ(filter.latest.moisture_bp, 0);
 }
 
+static void filter_after_stale_gap(void)
+{
+    const uint64_t stale_ns = 350 * IRR_NS_PER_MS;
+    sensor_filter_t filter = {0};
+    sensor_sample_t sample = { .has_moisture = true, .humidity_bp = 5000, .temp_centi = 2500 };
+
+    for (unsigned i = 1; i <= 3; i++) {
+        sample.seq = i;
+        sample.sampled_ns = i * 100 * IRR_NS_PER_MS;
+        sample.moisture_bp = i * 1000;
+        CHECK_EQ(sensor_filter_sample(&filter, &sample, sample.sampled_ns, stale_ns), SENSOR_ACCEPTED);
+    }
+    const uint64_t last_valid_ns = sample.sampled_ns;
+    const uint64_t stale_at_ns = last_valid_ns + stale_ns;
+    sensor_snapshot_t view = filter.latest;
+    sensor_snapshot_age(&view, stale_at_ns - 1, stale_ns);
+    CHECK_EQ(view.quality_flags, SENSOR_Q_VALID | SENSOR_Q_FILTERED);
+    sensor_snapshot_age(&view, stale_at_ns, stale_ns);
+    CHECK((view.quality_flags & SENSOR_Q_STALE) != 0);
+    CHECK((view.quality_flags & SENSOR_Q_VALID) == 0);
+    CHECK_EQ(view.last_valid_moisture_ns, last_valid_ns);
+
+    sensor_filter_t before_boundary = filter;
+    sample.seq++;
+    sample.moisture_bp = 9000;
+    sample.sampled_ns = stale_at_ns - 1;
+    CHECK_EQ(sensor_filter_sample(&before_boundary, &sample, sample.sampled_ns, stale_ns), SENSOR_ACCEPTED);
+    CHECK_EQ(before_boundary.latest.moisture_bp, 3000);
+    CHECK_EQ(before_boundary.latest.quality_flags, SENSOR_Q_VALID | SENSOR_Q_FILTERED);
+
+    sample.sampled_ns = stale_at_ns;
+    CHECK_EQ(sensor_filter_sample(&filter, &sample, sample.sampled_ns, stale_ns), SENSOR_ACCEPTED);
+    CHECK_EQ(filter.latest.moisture_bp, 9000);
+    CHECK_EQ(filter.latest.quality_flags, SENSOR_Q_VALID);
+    CHECK_EQ(filter.latest.last_valid_moisture_ns, stale_at_ns);
+}
+
 static void overflow(void)
 {
     sensor_ring_t ring = {0};
@@ -145,7 +206,9 @@ static void overflow(void)
 int main(void)
 {
     simulation();
+    dropout_on_scheduled_ticks();
     filtering();
+    filter_after_stale_gap();
     overflow();
     TEST_MAIN_END("test_sensor_core");
 }

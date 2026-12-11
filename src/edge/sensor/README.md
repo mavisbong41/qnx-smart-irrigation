@@ -32,10 +32,11 @@ Normal mode generates dry moisture, moves into the middle band at one quarter of
 the configured duration and reaches wet moisture at half the duration, measured
 from the acquisition epoch. The four experiment
 modes use identical inputs at each scheduled tick for a given seed and config.
-The input stays dry, then stops supplying moisture at the first scheduled release
-at or after `fault_after_ms`. The duration of the dropout is the stale threshold
-plus the shutdown deadline plus three sensor periods. The stream then supplies
-fresh readings. After the configured recovery sample count, it injects one
+The input stays dry until the first scheduled release at or after `fault_after_ms`.
+The dropout lasts from that release for at least the stale threshold plus the
+shutdown deadline plus three sensor periods. Fresh readings resume on the first
+scheduled release at or after the end of that interval. After the configured
+recovery sample count, the stream injects one
 out-of-range moisture reading and resumes. The schedule is relative to the
 acquisition epoch recorded by `SENSOR_RUN_START`. Use the actual monotonic
 `SENSOR_FAULT` and final valid sample timestamps for trial analysis.
@@ -55,8 +56,43 @@ time is the producer's sample time because its work depends on the acquisition.
 A skipped acquisition is counted in `SENSOR_OVERRUN`. Log queue drops appear
 in `LOG_DROP`.
 
-Build with the QNX SDP environment loaded and `make test-qnx`. Copy
-`build/qnx/qnx_tests` to a writable directory on the QNX target and run
-`./qnx_tests p1 --out p1-results.csv` there. The suite creates separate directories
-for the raw event and job logs. Host tests exercise the same portable sensor core
-with `make test-host`.
+## Reproduce P1 validation
+
+1. On the host, load the QNX SDP 8.0 environment and run `make test-qnx`.
+   Copy `build/qnx/qnx_tests` to a new writable directory on the x86-64 QNX
+   target. If the loader reports missing libraries, copy the matching
+   `$QNX_TARGET/x86_64/usr/lib/libcrypto.so.3` and
+   `$QNX_TARGET/x86_64/lib/libsocket.so.4` into `lib/` in that directory.
+2. On the target, change to that directory and run the suite. Run it apart
+   from the integrated harness so T05 can bind the shared test channel.
+
+   ```sh
+   uname -a > p1-target-info.txt
+   pidin info >> p1-target-info.txt
+   export LD_LIBRARY_PATH="$PWD/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+   ./qnx_tests p1 --out p1-results.csv
+   ```
+
+3. Check that the process exits with status 0 and writes four `PASS` rows.
+   The `logs=` fields identify the per-case directories with
+   `events-edge-sensor.csv` and `jobs-edge-sensor.csv`. Copy those directories,
+   the result CSV and the target info back together. Record the tested Git
+   commit and binary hash with the run. See the [evidence layout](../../../evidence/README.md).
+
+| Test | Read the result |
+|---|---|
+| T02 | `max_interval_error_ns` is the largest absolute difference between the observed sample interval and its scheduled interval. Divide by 1,000,000 to report milliseconds. |
+| T03 | Check the expected median, the high-evaporation marker and that rejecting invalid moisture preserves the last valid timestamp. |
+| T04 | Check overflow ordering and that both readers report coherent snapshots. |
+| T05 | Check two stop/start cycles, two anomaly pulses per cycle and acknowledgment of trial 7. In the event CSV, correlate `SENSOR_FAULT` and `FAULT_ACK` by sample sequence and check `rc=0`. `FILTER_PUBLISH` can advance its sequence during the gap while `last_valid` stays fixed. |
+
+The T05 fixture schedules the dropout at 400 ms. The integrated
+[`experiment.conf`](../../../config/experiment.conf) uses 2,000 ms.
+The P1 suite measures sensor behavior. For end-to-end safety, start the timing
+measurement at stale onset (last valid sample plus the configured stale
+threshold) and use the pump OFF event from the integrated trial. See the
+[saved P1 target result](../../../evidence/summary/p1-qnx8-20261205/p1-results.csv)
+and [integrated results](../../../evidence/summary/onecpu-20261206/README.md).
+
+Use `make test-host` to exercise the portable sensor core on the host. Run the
+target suite above to verify native timer pulses, thread scheduling and QNX IPC.
