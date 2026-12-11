@@ -35,3 +35,25 @@ in the suite result CSV. T03 reports its fixture checks in that CSV.
 
 The combined P1/P2 smoke logs remain in the local run directory. See the
 [one-vCPU report](../onecpu-20261206/README.md) for the later integrated trials.
+
+## Timing checks from the saved logs
+
+In T02, the eight `SENSOR_RELEASE` timestamps yield seven adjacent intervals.
+The largest absolute difference between one interval and the nominal 100 ms
+period was **4.367330 ms**, matching the suite result. Use `mono_ns` from the
+event log and divide each timestamp difference by 1,000,000 to get milliseconds.
+
+In T05, match `SENSOR_FAULT` to `FAULT_ACK` by `sample_seq`. Each acknowledgment
+reported `trial=7 rc=0`. Then match the first `SENSOR_RESTORED` after that fault.
+
+| Fault sample sequence | Fault to acknowledgment | Fault to restored moisture |
+|---|---:|---:|
+| 4 | 0.614080 ms | 781.593401 ms |
+| 19 | 0.769395 ms | 799.653120 ms |
+
+Across the three job logs, all 46 acquisition jobs and 46 filter jobs finished
+by their recorded deadlines. The largest logged `cpu_ns` was 0.478491 ms for
+acquisition and 0.129316 ms for filtering. The largest `finish_ns - release_ns`
+was 19.775760 ms for acquisition and 1.269233 ms for filtering. These are
+observed component costs and response times on the two-vCPU VM. The integrated
+report separately measures the stale-onset-to-pump-OFF deadline.
