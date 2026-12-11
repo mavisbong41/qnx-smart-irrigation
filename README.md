@@ -16,17 +16,31 @@ point, the experiment measures whether the virtual pump switches OFF within
 
 ## How it works
 
-| Component | Responsibility |
-|---|---|
-| `irrigation_edge` | P1 publishes timed sensor snapshots and injects a repeatable moisture dropout. P2 runs the watchdog and virtual actuator. |
-| `ipc_security_broker` | P3 authenticates native QNX messages, enforces role permissions and handles event notifications. |
-| `telemetry_genai_client` and host dashboard | Module 4 sends authenticated UDP telemetry to a read-only dashboard. Host GenAI analyzes that data outside the pump-control path. |
+```mermaid
+flowchart LR
+    subgraph QNX["QNX Neutrino virtual target"]
+        subgraph EDGE["irrigation_edge"]
+            SENSOR["P1 sensor and filter"] -->|Local snapshot| CONTROL["P2 watchdog and virtual actuator"]
+        end
+        BROKER["P3 ipc_security_broker"]
+        TELEMETRY["Module 4 telemetry_genai_client"]
+        CONTROL -->|Sensor and pump reports| BROKER
+        TELEMETRY -->|Authenticated snapshot requests| BROKER
+        BROKER -->|Snapshot replies and event notifications| TELEMETRY
+    end
+    TELEMETRY -->|JSON over UDP| HOST["Read-only host dashboard"]
+    HOST --> ANALYSIS["Host-side GenAI analysis"]
+```
 
-**CP1** tests priority inversion at the broker's audit mutex. **CP2** tests
-synchronous IPC blocking when a stalled broker delays the watchdog. Resolution
-combines priority inheritance, bounded IPC and a local pump shutoff. See the
-[design specification](docs/spec/00_MASTER_SPEC.md) and
-[telemetry guide](docs/design/p3_telemetry.md).
+| Component | What to inspect |
+|---|---|
+| Sensor and filter | Monotonic timer pulses, a 64-entry drop-oldest ring, median filtering, and reproducible moisture dropout. [P1 module](src/edge/sensor/README.md) |
+| Watchdog and virtual actuator | Local freshness checks, an OFF latch, and controlled recovery. [P2 controller](docs/design/p2_control.md) |
+| Broker | Native QNX IPC with HMAC authentication, role permissions, and registered event notifications. [P3 IPC](docs/design/p3_ipc.md) |
+| Telemetry | The QNX client queries the authenticated broker, then sends a read-only JSON/UDP feed. The dashboard filters by the configured VM address. [Telemetry design and trust boundaries](docs/design/p3_telemetry.md) |
+
+The watchdog and actuator own the pump state locally. The host dashboard and
+GenAI read telemetry outside the pump-control path.
 
 ## Recorded QNX results
 
