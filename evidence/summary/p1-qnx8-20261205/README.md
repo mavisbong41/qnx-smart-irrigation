@@ -21,6 +21,17 @@ within their deadlines. The P2 watchdog recorded 50 misses, including 46 skipped
 releases. The broker and telemetry were outside this smoke run, and the
 two-vCPU target leaves the single-vCPU baseline and resolution trials open.
 
-The raw target run, event and job CSVs, and combined smoke logs are in the local
-ignored directory `evidence/p1-validation.Ux3xAE/`. Recorded timing trials and
-profiler traces belong to the integrated experiment.
+## Component test logs
+
+The following files were copied from the saved QNX run
+`evidence/p1-validation.Ux3xAE/`. The directory names match the `logs=` fields
+in the suite result CSV. T03 reports its fixture checks in that CSV.
+
+| Test | Event log | Job log |
+|---|---|---|
+| T02 periodic sampling | [Events](p1-periodic-DjhgrK/events-edge-sensor.csv) | [Jobs](p1-periodic-DjhgrK/jobs-edge-sensor.csv) |
+| T04 concurrent readers | [Events](p1-readers-wUyG11/events-edge-sensor.csv) | [Jobs](p1-readers-wUyG11/jobs-edge-sensor.csv) |
+| T05 dropout and recovery | [Events](p1-fault-AkEWiN/events-edge-sensor.csv) | [Jobs](p1-fault-AkEWiN/jobs-edge-sensor.csv) |
+
+The combined P1/P2 smoke logs remain in the local run directory. See the
+[one-vCPU report](../onecpu-20261206/README.md) for the later integrated trials.
