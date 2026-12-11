@@ -46,13 +46,15 @@ sensor_sample_t sensor_simulate(const run_config_t *cfg, uint64_t elapsed_ns,
             sample.moisture_bp = clamp((on + off) / 2 + noise, on + 1, off - 1);
     } else {
         uint64_t fault_ns = cfg->fault_after_ms * IRR_NS_PER_MS;
-        uint64_t restored_ns = fault_ns + (cfg->stale_ms +
-                               (uint64_t)cfg->shutdown_deadline_ms) * IRR_NS_PER_MS +
-                               3 * period_ns;
-        uint64_t outlier_ns = restored_ns + cfg->recovery_samples * period_ns;
-        if (elapsed_ns >= fault_ns && elapsed_ns < restored_ns)
+        uint64_t outage_ns = ((uint64_t)cfg->stale_ms + cfg->shutdown_deadline_ms) * IRR_NS_PER_MS;
+
+        /* Sampling starts at tick 1. Measure the outage from the first missing sample. */
+        uint64_t fault_tick = fault_ns == 0 ? 1 : 1 + (fault_ns - 1) / period_ns;
+        uint64_t outage_ticks = (outage_ns + period_ns - 1) / period_ns + 3;
+        uint64_t restored_tick = fault_tick + outage_ticks;
+        if (tick >= fault_tick && tick < restored_tick)
             sample.has_moisture = false;
-        else if (elapsed_ns >= outlier_ns && elapsed_ns < outlier_ns + period_ns)
+        else if (tick == restored_tick + cfg->recovery_samples)
             sample.moisture_bp = PERCENT_BP + 1 + (int32_t)(bits % 500);
     }
     return sample;

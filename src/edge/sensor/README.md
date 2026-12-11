@@ -32,10 +32,11 @@ Normal mode generates dry moisture, moves into the middle band at one quarter of
 the configured duration and reaches wet moisture at half the duration, measured
 from the acquisition epoch. The four experiment
 modes use identical inputs at each scheduled tick for a given seed and config.
-The input stays dry, then stops supplying moisture at the first scheduled release
-at or after `fault_after_ms`. The duration of the dropout is the stale threshold
-plus the shutdown deadline plus three sensor periods. The stream then supplies
-fresh readings. After the configured recovery sample count, it injects one
+The input stays dry until the first scheduled release at or after `fault_after_ms`.
+The dropout lasts from that release for at least the stale threshold plus the
+shutdown deadline plus three sensor periods. Fresh readings resume on the first
+scheduled release at or after the end of that interval. After the configured
+recovery sample count, the stream injects one
 out-of-range moisture reading and resumes. The schedule is relative to the
 acquisition epoch recorded by `SENSOR_RUN_START`. Use the actual monotonic
 `SENSOR_FAULT` and final valid sample timestamps for trial analysis.

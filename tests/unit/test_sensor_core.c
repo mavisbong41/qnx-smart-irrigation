@@ -58,6 +58,30 @@ static void simulation(void)
     CHECK(at(&baseline, 3200).moisture_bp <= 2000);
 }
 
+static void dropout_on_scheduled_ticks(void)
+{
+    const run_mode_t modes[] = {
+        RUN_MODE_BASELINE, RUN_MODE_PI_ONLY, RUN_MODE_IPC_ONLY, RUN_MODE_RESOLUTION,
+    };
+    run_config_t cfg = config;
+    cfg.fault_after_ms = 2025;
+    for (unsigned i = 0; i < sizeof modes / sizeof modes[0]; i++) {
+        cfg.mode = modes[i];
+        CHECK(at(&cfg, 2000).has_moisture);
+        CHECK(!at(&cfg, 2100).has_moisture);
+        CHECK(!at(&cfg, 2800).has_moisture);
+        CHECK(at(&cfg, 2900).has_moisture);
+        CHECK(at(&cfg, 3100).moisture_bp <= 2000);
+        CHECK(at(&cfg, 3200).moisture_bp > 10000);
+        CHECK(at(&cfg, 3300).moisture_bp <= 2000);
+    }
+
+    cfg.fault_after_ms = 0;
+    CHECK(!at(&cfg, 100).has_moisture);
+    CHECK(!at(&cfg, 800).has_moisture);
+    CHECK(at(&cfg, 900).has_moisture);
+}
+
 static void filtering(void)
 {
     sensor_filter_t filter = {0};
@@ -145,6 +169,7 @@ static void overflow(void)
 int main(void)
 {
     simulation();
+    dropout_on_scheduled_ticks();
     filtering();
     overflow();
     TEST_MAIN_END("test_sensor_core");
