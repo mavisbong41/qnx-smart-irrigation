@@ -1,28 +1,45 @@
-# QNX Smart Irrigation (SCSE3143 Ubiquitous Computing)
+# QNX Smart Irrigation
 
-QNX-Based Real-Time Smart Irrigation: Secure IPC, Concurrency Resolution and Safety
-Control in Software-in-the-Loop. SDG 2, Target 2.4.
+SCSE3143 Ubiquitous Computing group project. This software-in-the-loop prototype
+runs a virtual irrigation pump on QNX Neutrino 8.0. It adapts a published
+soil-moisture irrigation system to a virtual target for SDG 2, target 2.4.
+Simulated moisture, temperature and humidity feed the controller. When the last
+valid moisture reading is 350 ms old, the safety requirement is to turn the
+virtual pump OFF within a further 100 ms.
+[Application and literature background](docs/literature/P1.md)
 
-The authoritative specification is in [`docs/spec/`](docs/spec/README.md). Read it in
-order before changing code. Coding agents must follow [`AGENTS.md`](AGENTS.md).
+## How it works
 
-## Status
+| Component | Responsibility |
+|---|---|
+| `irrigation_edge` | P1 publishes timed sensor snapshots and injects a repeatable moisture dropout. P2 runs the watchdog and virtual actuator. |
+| `ipc_security_broker` | P3 authenticates native QNX messages, enforces role permissions and handles event notifications. |
+| `telemetry_genai_client` and host dashboard | Module 4 sends authenticated UDP telemetry to a read-only dashboard. Host GenAI analyzes that data outside the pump-control path. |
 
-The integrated tree implements the native IPC broker/client, security codec,
-contention diagnostic, telemetry process, UDP receiver, live/replay dashboard
-and local GenAI adapter. See [IPC tests](docs/design/p3_ipc.md),
-[contention evidence](docs/design/p3_contention.md) and the
-[telemetry/dashboard guide](docs/design/p3_telemetry.md).
-Actual QNX component runs and model responses are retained under `evidence/summary/`.
-The integrated tree includes P1's real sensor and P2's controller/stress implementation
-from team main. Integration fixes publish actual local OFF states to the broker
-and connect the explicit CP1 test harness. The labeled P3 report publisher remains
-component-test infrastructure; it is separate from the real integrated edge.
-The shared Module 4 integration is merged to `main`. A fresh `main` clone
-completed the repeated QNX CP1/CP2 matrix and representative zero-drop trace
-review. See [post-merge acceptance](docs/POST_MERGE_ACCEPTANCE.md) for exact
-results, including observed watchdog job misses, and
-[the earlier branch acceptance](docs/PRE_VIDEO_ACCEPTANCE.md) for comparison.
+**CP1** tests priority inversion at the broker's audit mutex. **CP2** tests
+synchronous IPC blocking when a stalled broker delays the watchdog. Resolution
+combines priority inheritance, bounded IPC and a local pump shutoff. See the
+[design specification](docs/spec/00_MASTER_SPEC.md) and
+[telemetry guide](docs/design/p3_telemetry.md).
+
+## Recorded QNX results
+
+The one-vCPU QNX 8.0 matrix matched its mode-specific expectations in **61 of 61
+trials**. This includes baseline trials designed to reproduce a deadline miss
+and a normal trial that observed dry-to-wet switching. The table shows elapsed
+time from stale onset to pump OFF, with ten trials per listed mode.
+
+| Scenario | Baseline | Resolution |
+|---|---:|---:|
+| CP1 mutex contention | 219.8–229.0 ms | 7.0–9.9 ms |
+| CP2 broker stall | 500.9–502.8 ms | 5.2–9.6 ms |
+
+The 100 ms shutdown deadline is measured separately from periodic watchdog
+job deadlines. These are measurements on the test VM. The integrated kernel
+traces linked below come from a separate two-vCPU run.
+[One-vCPU results](evidence/summary/onecpu-20261206/README.md) ·
+[Trace and job results](docs/POST_MERGE_ACCEPTANCE.md) ·
+[Test matrix](docs/TEST_MATRIX.md)
 
 ## Ownership
 
@@ -33,9 +50,9 @@ results, including observed watchdog job misses, and
 | `src/broker/`, IPC codec/client/security in `src/common/`, `src/telemetry/`, `host/`, `docs/literature/P3.md` | P3 (C) | `feature/p3-ipc-security` |
 | `include/irrigation/` public headers, `config/`, `Makefile`, `tests/integration/` | all (joint review) | PR to `main` |
 
-Rules: work on your own branch, open a PR, at least one other member reviews, then merge
-to `main`. Do not edit another owner's directory without their review. Changes to
-`include/irrigation/*.h` or `config/experiment.conf` need all three owners to review.
+The [contribution guide](docs/CONTRIBUTING.md) covers branch and review rules.
+Read the [specification pack](docs/spec/README.md) and [agent instructions](AGENTS.md)
+before changing shared interfaces or implementation.
 
 ## Layout
 
@@ -62,17 +79,19 @@ evidence/           real run output (raw runs stay local, see evidence/README.md
 
 ## Build
 
-QNX target (requires QNX SDP 8.0 environment sourced, `qcc` on PATH):
+Load the QNX SDP 8.0 environment, then cross-build the x86-64 application and
+test binaries, including the integration load driver `m4_load`:
 
 ```sh
-make all          # build/qnx/{irrigation_edge,ipc_security_broker,telemetry_genai_client,qnx_tests}
-make test-qnx     # builds build/qnx/qnx_tests (run it on the target)
+make all test-qnx   # outputs are under build/qnx/; execute them on the QNX VM
 ```
 
-Host logic tests (any machine with gcc; NOT QNX evidence):
+Host logic tests require GCC, pthreads and the OpenSSL development libraries.
+Use a shell with `sh` available for the Makefile's test loop.
 
 ```sh
 make test-host    # on Windows/MinGW use: mingw32-make test-host
+make test-scripts # Python 3 analysis-script tests
 ```
 
 All three binaries take `--config PATH --run-id ID --mode MODE` where MODE is one of
