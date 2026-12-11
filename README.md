@@ -256,3 +256,21 @@ On that setup, `python host/run_integration_traces.py` collects three separate
 representative traces. The committed acceptance notes explain what those
 traces show. [Trace runner](host/run_integration_traces.py) ·
 [Trace review](docs/POST_MERGE_ACCEPTANCE.md#representative-kernel-traces)
+
+## Evidence index
+
+| Question | Where to look |
+|---|---|
+| Did the sensor timer, filtering, concurrent readers and fault recovery work on QNX? | [P1 target verdicts, event logs and job logs](evidence/summary/p1-qnx8-20261205/README.md) |
+| How long did the pump take to switch OFF in each trial? | [CP1 safety output](evidence/summary/onecpu-20261206/cp1-safety.json) and [CP2 trial CSV](evidence/summary/onecpu-20261206/integrated-trials.csv) |
+| Did the safety latch clear after three valid readings? | [Recovery checks](evidence/summary/onecpu-20261206/integrated-recovery.json) and [recovery checker](scripts/check_integrated_recovery.py) |
+| Did the host receive a consistent pump state? | [UDP integrity report](evidence/summary/onecpu-20261206/integrity-comparison.json) and [pump-state cross-check](evidence/summary/onecpu-20261206/pump-state-crosscheck.json) |
+| Which binaries and target produced the one-vCPU results? | [Build manifest](evidence/summary/onecpu-20261206/build-manifest.txt) and [target information](evidence/summary/onecpu-20261206/results/target-info.txt) |
+| Where are kernel-level scheduling and IPC observations? | [Trace results and analysis](docs/POST_MERGE_ACCEPTANCE.md#representative-kernel-traces) |
+| How does each test map to a requirement? | [Test matrix](docs/TEST_MATRIX.md) |
+
+Use the committed summaries for review. Keep new raw runs and large `.kev` files
+in the designated local evidence paths. Include the required traces and
+results in the submission ZIP, along with the tested source and Makefile.
+[Evidence layout](evidence/README.md) ·
+[Submission checklist](docs/spec/05_ASSIGNMENT_DELIVERABLES.md)
