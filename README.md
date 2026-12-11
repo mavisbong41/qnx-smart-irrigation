@@ -8,7 +8,8 @@ valid moisture reading is 350 ms old, the safety requirement is to turn the
 virtual pump OFF within a further 100 ms.
 [Application and literature background](docs/literature/P1.md)
 
-[Recorded demo guide](docs/submission/DEMO_GUIDE.md)
+[Recorded demo guide](docs/submission/DEMO_GUIDE.md) ·
+[P1 contribution record](docs/submission/P1_CONTRIBUTIONS.md)
 
 ## How it works
 
