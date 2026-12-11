@@ -11,8 +11,16 @@ point, the experiment measures whether the virtual pump switches OFF within
 **100 ms**. The sensor, controller, and broker run on a QNX virtual target.
 
 [Application and literature background](docs/literature/P1.md) ·
-[Recorded demo guide](docs/submission/DEMO_GUIDE.md) ·
 [P1 contribution record](docs/submission/P1_CONTRIBUTIONS.md)
+
+## Start here
+
+| If you want to… | Go to… |
+|---|---|
+| Follow the demo | [Recording walkthrough](docs/submission/DEMO_GUIDE.md). Around 2:00, look for the sensor fault and acknowledgment. Around 6:30, compare the baseline and resolution results. |
+| Review the results | [Recorded QNX results](#recorded-qnx-results) and the [evidence index](#evidence-index). |
+| Inspect the dashboard capture | [Dashboard replay](#replay-a-recorded-component-run). |
+| Build or reproduce a trial | [Build instructions](#build) and [one-vCPU run instructions](#one-vcpu-target-over-ssh-p2-vm). |
 
 ## How it works
 
