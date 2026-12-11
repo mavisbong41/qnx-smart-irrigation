@@ -172,40 +172,37 @@ On Windows with MinGW and Python installed, the corresponding commands are
 For the native P1 component suite, see the [sensor validation guide](src/edge/sensor/README.md#reproduce-p1-validation).
 For target environment probes, see the [G0 checklist](docs/G0_CHECKLIST.md).
 
-## Member C dashboard and native telemetry test
+## Dashboard
 
-Run from the repository on this Windows PC (vm1 and QNX SDP 8.0 required):
+### Replay a recorded component run
 
-```powershell
-python host/setup_local_model.py --model qwen3
-python host/start_local_model.py --background
-python host/run_telemetry_tests.py --target 192.168.56.101 --with-genai
-```
-
-For the actual captured run already in this branch:
+Run this command from the repository root. It uses a captured QNX feed and a
+saved model analysis. The dashboard identifies it as REPLAY and shows its
+COMPONENT_TEST source label.
 
 ```powershell
 python host/telemetry_dashboard.py --http-port 8013 --replay evidence/summary/p3-telemetry-1796458476239583700/host/capture.jsonl --comparison evidence/summary/p3-native-1796399244203901400/contention-summary.json --analysis evidence/summary/p3-telemetry-1796458476239583700/genai-qwen3-attempt-02/display-analysis.json
 ```
 
-Open [the local dashboard](http://127.0.0.1:8013). Replay is visibly labeled
-REPLAY; it uses real captured QNX packets containing explicitly scripted
-COMPONENT_TEST reports. Model/runtime downloads remain in ignored `build/`.
-GenAI is interpretation requiring review and has no pump-control API.
+Open the [local dashboard](http://127.0.0.1:8013). Examine the run ID, source
+label, measured values, pump state, and sample history. The replay preserves
+the original capture.
 
-For actual P1 sensor + P2 control + P3 telemetry integration on this PC/vm1:
+### Receive live telemetry
+
+Use the host interface reachable from the guest and the VM's source address.
+Start the receiver before telemetry. Match the receiver port and interface
+address to a reviewed per-run configuration.
 
 ```powershell
-python host/run_team_integration.py --paired --cpu 1
+$vmIp = '192.168.56.101'
+$hostIp = '192.168.56.1'
+python host/telemetry_dashboard.py --udp-bind $hostIp --udp-port 43143 --allow-source $vmIp --output build/live-dashboard
 ```
 
-This runs native P3 regression, 10 baseline/resolution and 5 auxiliary trials
-per CP on vm1, requests CPU1 and verifies critical RT-thread affinity, captures
-real APPLICATION packets, pauses/restarts the host receiver, and checks
-dashboard pump state against edge OFF-latch logs. The CPU1 choice is based on
-[the timer probe](evidence/summary/pvg0-20261205/summary.json); CPU0 was
-unsuitable on this two-vCPU VM. For the shorter one-trial compatibility smoke,
-omit `--paired`.
+The dashboard displays stale or unavailable values, disconnects, and sequence
+gaps. Use the QNX event logs to verify pump timing. For Qwen setup and the
+native telemetry suite, see the [dashboard and GenAI guide](docs/design/p3_telemetry.md#run-it-on-this-pc).
 
 ## Run on a QNX target
 
