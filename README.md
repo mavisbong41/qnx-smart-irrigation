@@ -104,39 +104,29 @@ two-vCPU run. [Timing analysis](docs/design/timing_analysis.md) ·
 
 ## Ownership
 
-| Area | Owner | Branch |
+| Work package | Primary paths | Team branch |
 |---|---|---|
-| `src/edge/sensor/`, sensor tests, `docs/literature/P1.md` | P1 (A) | `feature/p1-sensor` |
-| `src/edge/control/` (incl. `edge_main.c`), `src/stress/`, timing scripts, `docs/literature/P2.md` | P2 (B) | `feature/p2-control` |
-| `src/broker/`, IPC codec/client/security in `src/common/`, `src/telemetry/`, `host/`, `docs/literature/P3.md` | P3 (C) | `feature/p3-ipc-security` |
-| `include/irrigation/` public headers, `config/`, `Makefile`, `tests/integration/` | all (joint review) | PR to `main` |
+| P1 sensor and context | [Sensor source](src/edge/sensor), [portable sensor tests](tests/unit/test_sensor_core.c), [target sensor tests](tests/qnx/p1_sensor_tests.c), [literature](docs/literature/P1.md) | `feature/p1-sensor` |
+| P2 actuator, safety and timing | [Edge control](src/edge/control), [stress harness](src/stress), [timing scripts](scripts), [literature](docs/literature/P2.md) | `feature/p2-control` |
+| P3 broker and telemetry | [Broker](src/broker), [shared IPC implementation](src/common), [telemetry process](src/telemetry), [host tools](host), [literature](docs/literature/P3.md) | `feature/p3-ipc-security` |
+| Joint integration and contract | [Public headers](include/irrigation), [shared configuration](config/experiment.conf), [Makefile](Makefile), [integrated tests](tests/integration) | Pull request to `main` |
 
-The [contribution guide](docs/CONTRIBUTING.md) covers branch and review rules.
-Read the [specification pack](docs/spec/README.md) and [agent instructions](AGENTS.md)
-before changing shared interfaces or implementation.
+Open a pull request to `main` and have another team member review it. Get all
+three owners to review changes to the public headers or the shared experiment
+configuration. [Contribution guide](docs/CONTRIBUTING.md)
 
 ## Layout
 
-```
-docs/spec/          specification pack v1.1 (read first)
-docs/literature/    P1/P2/P3 reading notes and synthesis
-docs/design/        diagrams, FR/NFR, timing and decisions
-docs/submission/    report, video outline, reflection, contribution
-include/irrigation/ shared contract headers (frozen contract v1)
-src/common/         config, monotonic clock, RT thread helpers, event log, IPC codec (P3)
-src/edge/sensor/    P1 sensor module (linked into irrigation_edge)
-src/edge/control/   P2 control module + edge_main.c
-src/broker/         P3 ipc_security_broker
-src/telemetry/      P3 telemetry_genai_client (M4)
-src/stress/         P2 CPU stress + experiment harness (linked into telemetry)
-host/               P3 host receiver, dashboard, GenAI
-config/             experiment.conf (shared, frozen before recorded runs)
-tests/unit/         portable host tests (logic only, not QNX evidence)
-tests/qnx/          target tests (qnx_tests binary)
-tests/integration/  joint harness
-scripts/            build/deploy/run/collect/analyze
-evidence/           real run output (raw runs stay local, see evidence/README.md)
-```
+| Path | What it contains |
+|---|---|
+| [docs/spec](docs/spec/README.md) | Requirements, shared contract, component ownership and acceptance criteria. |
+| [docs/design](docs/design) | Implementation details, known timing limits, and integration decisions. |
+| [docs/submission](docs/submission) | Demo guide and contribution evidence for the report. |
+| [tests/unit](tests/unit) · [tests/qnx](tests/qnx) · [tests/integration](tests/integration) | Portable tests, native component tests, and paired scenario drivers. |
+| [evidence](evidence/README.md) | Committed QNX summaries and conventions for local raw artifacts. |
+
+Read the relevant [specification](docs/spec/README.md) and [agent instructions](AGENTS.md)
+before editing shared code.
 
 ## Build
 
