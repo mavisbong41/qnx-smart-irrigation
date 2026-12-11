@@ -38,6 +38,20 @@ The combined P1/P2 smoke logs remain in the local run directory. See the
 
 ## Timing checks from the saved logs
 
+Run the [P1 evidence checker](../../../src/edge/sensor/check_evidence.py) from
+the repository root to recalculate the timer and dropout values below.
+
+```sh
+python src/edge/sensor/check_evidence.py evidence/summary/p1-qnx8-20261205/p1-results.csv
+```
+
+For a fresh capture, pass its `p1-results.csv` and keep the event-log
+directories beside it under the names recorded in `logs=`. The checker emits
+T02 and T05 timing in nanoseconds and returns a nonzero exit code when the
+release times, acknowledgment, or restoration records disagree. Use the
+[target validation steps](../../../src/edge/sensor/README.md#reproduce-p1-validation)
+to capture new QNX results.
+
 In T02, the eight `SENSOR_RELEASE` timestamps yield seven adjacent intervals.
 The largest absolute difference between one interval and the nominal 100 ms
 period was **4.367330 ms**, matching the suite result. Use `mono_ns` from the
