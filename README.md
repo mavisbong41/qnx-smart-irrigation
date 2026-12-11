@@ -140,27 +140,37 @@ evidence/           real run output (raw runs stay local, see evidence/README.md
 
 ## Build
 
-Load the QNX SDP 8.0 environment, then cross-build the x86-64 application and
-test binaries, including the integration load driver `m4_load`:
+Use QNX SDP 8.0 with the x86-64 toolchain and a QNX Neutrino 8.0 VM for native
+testing. On Windows, a short checkout path and `core.longpaths=true` help when
+checking out deep evidence paths.
+
+Load the SDP environment, confirm `qcc` is on your path, and run from the repo
+root. In Git Bash, source `qnxsdp-env.sh` from your SDP installation first.
 
 ```sh
-make all test-qnx   # outputs are under build/qnx/; execute them on the QNX VM
+command -v qcc
+make all test-qnx
 ```
 
-Host logic tests require GCC, pthreads and the OpenSSL development libraries.
-Use a shell with `sh` available for the Makefile's test loop.
+`make all` builds the three application processes under `build/qnx/`.
+`make test-qnx` also builds the native test runner and helper binaries, including
+`m4_load` for the integrated fault runs. Its name refers to a build target. Run
+the resulting binaries on the QNX guest to collect target results.
+
+### Host checks
+
+The portable C suites require GCC, pthreads, OpenSSL development libraries,
+and a shell with `sh`. The analysis suite uses Python 3.
 
 ```sh
-make test-host    # on Windows/MinGW use: mingw32-make test-host
-make test-scripts # Python 3 analysis-script tests
+make test-host
+make test-scripts
 ```
 
-All three binaries take `--config PATH --run-id ID --mode MODE` where MODE is one of
-`normal`, `baseline`, `pi_only`, `ipc_only`, `resolution`. `ID` is
-`<u64 nonce>-<name>` (for example `1733000001-baseline-t01`); the numeric prefix is the
-run nonce used in the wire protocol and the whole string is the evidence directory name.
-
-Start order on the target: broker, then edge, then telemetry (see `scripts/`).
+On Windows with MinGW and Python installed, the corresponding commands are
+`mingw32-make test-host` and `mingw32-make test-scripts PYTHON=python`.
+For the native P1 component suite, see the [sensor validation guide](src/edge/sensor/README.md#reproduce-p1-validation).
+For target environment probes, see the [G0 checklist](docs/G0_CHECKLIST.md).
 
 ## Member C dashboard and native telemetry test
 
