@@ -1,13 +1,16 @@
 # QNX Smart Irrigation
 
-SCSE3143 Ubiquitous Computing group project. This software-in-the-loop prototype
-runs a virtual irrigation pump on QNX Neutrino 8.0. It adapts a published
-soil-moisture irrigation system to a virtual target for SDG 2, target 2.4.
-Simulated moisture, temperature and humidity feed the controller. When the last
-valid moisture reading is 350 ms old, the safety requirement is to turn the
-virtual pump OFF within a further 100 ms.
-[Application and literature background](docs/literature/P1.md)
+SCSE3143 Ubiquitous Computing project on QNX Neutrino 8.0. This software-in-the-loop
+prototype adapts a published soil-moisture irrigation system to study how a virtual
+pump behaves when sensor data stops arriving under CPU and IPC contention. It
+models soil moisture, air temperature, and humidity for an application related
+to SDG 2, target 2.4.
 
+The last accepted moisture sample becomes stale after **350 ms**. From that
+point, the experiment measures whether the virtual pump switches OFF within
+**100 ms**. The sensor, controller, and broker run on a QNX virtual target.
+
+[Application and literature background](docs/literature/P1.md) ·
 [Recorded demo guide](docs/submission/DEMO_GUIDE.md) ·
 [P1 contribution record](docs/submission/P1_CONTRIBUTIONS.md)
 
