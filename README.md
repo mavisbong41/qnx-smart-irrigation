@@ -10,8 +10,7 @@ The last accepted moisture sample becomes stale after **350 ms**. From that
 point, the experiment measures whether the virtual pump switches OFF within
 **100 ms**. The sensor, controller, and broker run on a QNX virtual target.
 
-[Application and literature background](docs/literature/P1.md) ·
-[P1 contribution record](docs/submission/P1_CONTRIBUTIONS.md)
+[Application and literature background](docs/literature/P1.md)
 
 ## Start here
 
@@ -21,6 +20,7 @@ point, the experiment measures whether the virtual pump switches OFF within
 | Review the results | [Recorded QNX results](#recorded-qnx-results) and the [evidence index](#evidence-index). |
 | Inspect the dashboard capture | [Dashboard replay](#replay-a-recorded-component-run). |
 | Build or reproduce a trial | [Build instructions](#build) and [one-vCPU run instructions](#one-vcpu-target-over-ssh-p2-vm). |
+| Review individual contributions | [P1 contribution record](docs/submission/P1_CONTRIBUTIONS.md), [P2 contribution record](docs/submission/P2_CONTRIBUTIONS.md), and [P3 contribution record](docs/submission/P3_CONTRIBUTIONS.md). |
 
 ## How it works
 
