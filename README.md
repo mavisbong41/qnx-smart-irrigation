@@ -42,6 +42,39 @@ flowchart LR
 The watchdog and actuator own the pump state locally. The host dashboard and
 GenAI read telemetry outside the pump-control path.
 
+## Experiment configuration
+
+All three target processes use `--config PATH --run-id ID --mode MODE`. The
+run ID has the form `<u64 nonce>-<name>`, such as `1733000001-baseline-t01`.
+Use the same run ID and mode for the broker, edge, and telemetry in a trial.
+The numeric prefix is the wire nonce and the full ID names the evidence directory.
+
+| Default setting | Value |
+|---|---:|
+| Sensor acquisition period | 100 ms |
+| Watchdog period | 20 ms |
+| Stale threshold and shutdown deadline | 350 ms, then 100 ms |
+| Dry ON and wet OFF thresholds | 20% and 80% |
+| Recovery samples | Three consecutive fresh readings |
+| Planned fault offset | 2,000 ms |
+
+The moisture dropout is the shared trigger. **CP1** reproduces priority inversion
+at the broker audit mutex under CPU load. **CP2** reproduces a watchdog waiting on
+synchronous IPC when the broker stalls. Keep the workload and seed consistent
+across compared modes. [Shared configuration](config/experiment.conf) ·
+[Experiment protocol](docs/spec/04_INTEGRATION_AND_TESTING.md)
+
+| Mode | Intervention |
+|---|---|
+| `normal` | Dry-to-wet demonstration with local pump control and periodic sampling. |
+| `baseline` | No priority inheritance at the audit mutex. The stale watchdog waits for the broker before switching OFF in the controlled trial. |
+| `pi_only` | Enables priority inheritance at the audit mutex while retaining the baseline watchdog wait. |
+| `ipc_only` | Switches OFF locally and uses bounded IPC for notification while the audit mutex uses its baseline protocol. |
+| `resolution` | Combines audit mutex priority inheritance with local pump shutoff and bounded notification. |
+
+Target startup order is broker, edge, then telemetry. The integration drivers
+handle deployment and setup for their respective VMs. [Mode policies](docs/design/p2_control.md#3-behaviour-per-mode-run_mode_policy)
+
 ## Recorded QNX results
 
 The one-vCPU QNX 8.0 matrix matched its mode-specific expectations in **61 of 61
